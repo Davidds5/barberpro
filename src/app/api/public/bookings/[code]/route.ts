@@ -1,0 +1,66 @@
+import { NextRequest, NextResponse } from "next/server";
+import { db } from "@/lib/db";
+import { getHoursDifference, getZonedTimeParts } from "@/lib/timezone";
+
+export async function GET(
+  _request: NextRequest,
+  { params }: { params: Promise<{ code: string }> }
+) {
+  const { code } = await params;
+
+  if (!code) {
+    return NextResponse.json({ error: "Código não fornecido" }, { status: 400 });
+  }
+
+  const booking = await db.booking.findUnique({
+    where: { cancellationCode: code },
+    include: {
+      service: {
+        select: { name: true, duration: true, price: true },
+      },
+      barber: {
+        select: { name: true, phone: true, minCancelHours: true, timezone: true },
+      },
+    },
+  });
+
+  if (!booking) {
+    return NextResponse.json({ error: "Agendamento não encontrado" }, { status: 404 });
+  }
+
+  const timeZone = booking.barber.timezone || "America/Sao_Paulo";
+  const startParts = getZonedTimeParts(booking.startTime, timeZone);
+  const hoursUntilStart = getHoursDifference(booking.startTime, new Date());
+  const canCancel = booking.status === "CONFIRMED" && hoursUntilStart >= booking.barber.minCancelHours;
+
+  const cleanPhone = (booking.barber.phone || "").replace(/\D/g, "");
+  const phoneWithDDI = cleanPhone.startsWith("55") ? cleanPhone : `55${cleanPhone}`;
+  const whatsappUrl = `https://wa.me/${phoneWithDDI}?text=${encodeURIComponent(
+    `Olá ${booking.barber.name}, preciso falar sobre meu agendamento (${booking.service.name} em ${startParts.dateString} às ${startParts.timeString}).`
+  )}`;
+
+  return NextResponse.json({
+    booking: {
+      id: booking.id,
+      clientName: booking.clientName,
+      serviceName: booking.service.name,
+      price: booking.service.price,
+      duration: booking.service.duration,
+      date: startParts.dateString,
+      time: startParts.timeString,
+      status: booking.status,
+      cancellationCode: booking.cancellationCode,
+    },
+    barber: {
+      name: booking.barber.name,
+      phone: booking.barber.phone,
+      minCancelHours: booking.barber.minCancelHours,
+      whatsappUrl,
+    },
+    policy: {
+      canCancel,
+      hoursUntilStart: Math.max(0, Math.round(hoursUntilStart * 10) / 10),
+      minCancelHours: booking.barber.minCancelHours,
+    },
+  });
+}

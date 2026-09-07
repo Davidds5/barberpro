@@ -1,0 +1,106 @@
+// Prisma schema para o Barbearia / Salão SaaS (Single-Tenant)
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Barber {
+  id                        String         @id @default(uuid())
+  email                     String         @unique
+  password                  String
+  name                      String
+  phone                     String?
+  // Segurança (Padrão ObraSync)
+  tokenVersion              Int            @default(1)
+  // Regras de Negócio
+  minCancelHours            Int            @default(2) // Prazo mínimo em horas para o cliente cancelar
+  bufferMinutes             Int            @default(0) // Intervalo entre atendimentos (0, 5, 10, 15 min)
+  maxActiveBookingsPerPhone Int            @default(2) // Limite anti-spam de agendamentos futuros por telefone
+  timezone                  String         @default("America/Sao_Paulo")
+  createdAt                 DateTime       @default(now())
+  updatedAt                 DateTime       @updatedAt
+
+  services                  Service[]
+  availabilities            Availability[]
+  dateBlocks                DateBlock[]
+  bookings                  Booking[]
+  auditLogs                 AdminAuditLog[]
+}
+
+model Service {
+  id          String    @id @default(uuid())
+  barberId    String
+  barber      Barber    @relation(fields: [barberId], references: [id], onDelete: Cascade)
+  name        String
+  description String?
+  duration    Int       // Duração em minutos (ex: 30, 45, 60)
+  price       Float     // Preço em Reais (ex: 45.00)
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  bookings    Booking[]
+
+  @@index([barberId])
+}
+
+model Availability {
+  id        String   @id @default(uuid())
+  barberId  String
+  barber    Barber   @relation(fields: [barberId], references: [id], onDelete: Cascade)
+  weekday   Int      // 0 = Domingo, 1 = Segunda, ..., 6 = Sábado
+  startTime String   // Formato "HH:mm", ex: "09:00"
+  endTime   String   // Formato "HH:mm", ex: "19:00"
+  isActive  Boolean  @default(true)
+
+  @@unique([barberId, weekday])
+}
+
+model DateBlock {
+  id        String   @id @default(uuid())
+  barberId  String
+  barber    Barber   @relation(fields: [barberId], references: [id], onDelete: Cascade)
+  date      String   // Data no formato YYYY-MM-DD
+  reason    String?
+  createdAt DateTime @default(now())
+
+  @@index([barberId, date])
+}
+
+model Booking {
+  id               String    @id @default(uuid())
+  barberId         String
+  barber           Barber    @relation(fields: [barberId], references: [id], onDelete: Cascade)
+  serviceId        String
+  service          Service   @relation(fields: [serviceId], references: [id])
+  clientName       String
+  clientPhone      String
+  startTime        DateTime  // Data e hora de início
+  endTime          DateTime  // Data e hora de término (com base na duração)
+  status           String    @default("CONFIRMED") // CONFIRMED | CANCELLED | COMPLETED | PENDING
+  notes            String?
+  // Código seguro para cancelamento público pelo cliente sem login
+  cancellationCode String    @unique @default(uuid())
+  // Data de expiração para reservas temporárias/pendentes (ex: 5 minutos)
+  expiresAt        DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@index([barberId, startTime])
+  @@index([clientPhone, status, startTime])
+}
+
+model AdminAuditLog {
+  id        String   @id @default(uuid())
+  barberId  String
+  barber    Barber   @relation(fields: [barberId], references: [id], onDelete: Cascade)
+  action    String   // CANCEL_BOOKING | BLOCK_DATE | UNBLOCK_DATE | DELETE_SERVICE | UPDATE_SERVICE | UPDATE_SETTINGS | REVOKE_SESSIONS
+  details   String?
+  ip        String?
+  createdAt DateTime @default(now())
+
+  @@index([barberId, createdAt])
+}
