@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
 import { BookingPublicSchema } from "@/lib/validations";
 import { parseZonedTimeToUtc, getZonedTimeParts, DEFAULT_TIMEZONE } from "@/lib/timezone";
@@ -91,47 +92,72 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // 7. Transação Atômica com db.$transaction: Elimina qualquer condição de corrida
-    const result = await db.$transaction(async (tx) => {
-      // Reverificação atômica de sobreposição considerando a margem do buffer configurado
-      const overlappingBooking = await tx.booking.findFirst({
-        where: {
-          barberId: barber.id,
-          status: "CONFIRMED",
-          AND: [
-            { startTime: { lt: endTimeWithBuffer } },
-            { endTime: { gt: startTime } },
-          ],
-        },
-      });
+    // 7. Transação Atômica com Isolamento SERIALIZABLE: Elimina 100% das condições de corrida
+    const result = await db
+      .$transaction(
+        async (tx) => {
+          // Reverificação atômica de data bloqueada
+          const dateBlock = await tx.dateBlock.findFirst({
+            where: {
+              barberId: barber.id,
+              date,
+            },
+          });
 
-      if (overlappingBooking) {
-        throw new Error("OVERLAP_DETECTED");
-      }
+          if (dateBlock) {
+            throw new Error("DATE_BLOCKED");
+          }
 
-      // Criar o agendamento seguro
-      return tx.booking.create({
-        data: {
-          barberId: barber.id,
-          serviceId: service.id,
-          clientName: clientName.trim(),
-          clientPhone,
-          startTime,
-          endTime,
-          status: "CONFIRMED",
-          notes: notes?.trim() || null,
+          // Reverificação atômica de sobreposição considerando a margem do buffer configurado
+          const overlappingBooking = await tx.booking.findFirst({
+            where: {
+              barberId: barber.id,
+              status: "CONFIRMED",
+              AND: [
+                { startTime: { lt: endTimeWithBuffer } },
+                { endTime: { gt: startTime } },
+              ],
+            },
+          });
+
+          if (overlappingBooking) {
+            throw new Error("OVERLAP_DETECTED");
+          }
+
+          // Criar o agendamento seguro
+          return tx.booking.create({
+            data: {
+              barberId: barber.id,
+              serviceId: service.id,
+              clientName: clientName.trim(),
+              clientPhone,
+              startTime,
+              endTime,
+              status: "CONFIRMED",
+              notes: notes?.trim() || null,
+            },
+            include: {
+              service: true,
+              barber: true,
+            },
+          });
         },
-        include: {
-          service: true,
-          barber: true,
-        },
+        {
+          isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
+          maxWait: 5000,
+          timeout: 10000,
+        }
+      )
+      .catch((err: any) => {
+        if (
+          err.message === "OVERLAP_DETECTED" ||
+          err.message === "DATE_BLOCKED" ||
+          err.code === "P2034"
+        ) {
+          return null;
+        }
+        throw err;
       });
-    }).catch((err) => {
-      if (err.message === "OVERLAP_DETECTED") {
-        return null;
-      }
-      throw err;
-    });
 
     if (!result) {
       return NextResponse.json(
