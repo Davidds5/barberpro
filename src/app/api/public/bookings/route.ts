@@ -92,11 +92,28 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // 7. Transação Atômica com Isolamento SERIALIZABLE: Elimina 100% das condições de corrida
+    // 7. Transação Atômica com Isolamento SERIALIZABLE: Elimina condições de corrida e garante anti-spam multi-réplicas
+    let transactionError = "";
+    let statusCode = 409;
+
     const result = await db
       .$transaction(
         async (tx) => {
-          // Reverificação atômica de data bloqueada
+          // 7.1. Validação Atômica Anti-Spam persistente no banco (sobrevive a múltiplas réplicas da Vercel)
+          const activeCount = await tx.booking.count({
+            where: {
+              barberId: barber.id,
+              clientPhone,
+              status: "CONFIRMED",
+              startTime: { gte: new Date() },
+            },
+          });
+
+          if (activeCount >= maxActive) {
+            throw new Error("MAX_ACTIVE_BOOKINGS_REACHED");
+          }
+
+          // 7.2. Reverificação atômica de data bloqueada
           const dateBlock = await tx.dateBlock.findFirst({
             where: {
               barberId: barber.id,
@@ -108,7 +125,7 @@ export async function POST(request: NextRequest) {
             throw new Error("DATE_BLOCKED");
           }
 
-          // Reverificação atômica de sobreposição considerando a margem do buffer configurado
+          // 7.3. Reverificação atômica de sobreposição considerando o buffer
           const overlappingBooking = await tx.booking.findFirst({
             where: {
               barberId: barber.id,
@@ -124,7 +141,7 @@ export async function POST(request: NextRequest) {
             throw new Error("OVERLAP_DETECTED");
           }
 
-          // Criar o agendamento seguro
+          // 7.4. Criar o agendamento seguro
           return tx.booking.create({
             data: {
               barberId: barber.id,
@@ -149,11 +166,19 @@ export async function POST(request: NextRequest) {
         }
       )
       .catch((err: any) => {
-        if (
-          err.message === "OVERLAP_DETECTED" ||
-          err.message === "DATE_BLOCKED" ||
-          err.code === "P2034"
-        ) {
+        if (err.message === "MAX_ACTIVE_BOOKINGS_REACHED") {
+          transactionError = `Limite atingido: você já possui ${maxActive} agendamento(s) ativo(s). Conclua ou cancele um agendamento anterior antes de marcar outro.`;
+          statusCode = 400;
+          return null;
+        }
+        if (err.message === "DATE_BLOCKED") {
+          transactionError = "Esta data não está disponível para novos agendamentos.";
+          statusCode = 400;
+          return null;
+        }
+        if (err.message === "OVERLAP_DETECTED" || err.code === "P2034") {
+          transactionError = "Desculpe, este horário acabou de ser preenchido por outro cliente. Por favor, escolha outro horário livre.";
+          statusCode = 409;
           return null;
         }
         throw err;
@@ -161,11 +186,8 @@ export async function POST(request: NextRequest) {
 
     if (!result) {
       return NextResponse.json(
-        {
-          error:
-            "Desculpe, este horário acabou de ser preenchido por outro cliente. Por favor, escolha outro horário livre.",
-        },
-        { status: 409 }
+        { error: transactionError || "Não foi possível confirmar o agendamento." },
+        { status: statusCode }
       );
     }
 
