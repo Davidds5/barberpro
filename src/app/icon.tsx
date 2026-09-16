@@ -16,28 +16,17 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#0f0d0b",
+          backgroundColor: "#140e0a",
           borderRadius: "16px",
-          border: "2px solid #d4af37",
+          border: "2px solid #f5c542",
+          color: "#f5c542",
+          fontWeight: 900,
+          fontSize: "28px",
+          fontFamily: "serif",
+          letterSpacing: "1px",
         }}
       >
-        <svg
-          width="40"
-          height="40"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="#f5c542"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          {/* Tesoura de Barbeiro */}
-          <circle cx="6" cy="6" r="3" />
-          <circle cx="6" cy="18" r="3" />
-          <line x1="20" y1="4" x2="8.12" y2="15.88" />
-          <line x1="14.47" y1="14.48" x2="20" y2="20" />
-          <line x1="8.12" y1="8.12" x2="12" y2="12" />
-        </svg>
+        WC
       </div>
     ),
     {

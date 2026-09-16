@@ -17,28 +17,17 @@ export default function AppleIcon() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#0d0d0e",
-          border: "4px solid #d4af37",
-          borderRadius: "36px",
-          padding: "20px",
+          backgroundColor: "#140e0a",
+          border: "6px solid #f5c542",
+          borderRadius: "44px",
+          color: "#f5c542",
+          fontWeight: 900,
+          fontSize: "76px",
+          fontFamily: "serif",
+          letterSpacing: "3px",
         }}
       >
-        <svg
-          width="96"
-          height="96"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="#f5c542"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <circle cx="6" cy="6" r="3" />
-          <circle cx="6" cy="18" r="3" />
-          <line x1="20" y1="4" x2="8.12" y2="15.88" />
-          <line x1="14.47" y1="14.48" x2="20" y2="20" />
-          <line x1="8.12" y1="8.12" x2="12" y2="12" />
-        </svg>
+        WC
       </div>
     ),
     {

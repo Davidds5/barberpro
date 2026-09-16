@@ -14,53 +14,47 @@ export default function OpenGraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
           backgroundColor: "#0a0a0b",
-          backgroundImage:
-            "radial-gradient(circle at 50% 50%, #1e140d 0%, #0a0a0b 100%)",
-          border: "12px solid #f5c542",
-          padding: "40px",
           position: "relative",
-          fontFamily: "sans-serif",
         }}
       >
-        {/* Central Bold High-Contrast Barber Emblem */}
+        {/*
+          IMPORTANTE: O WhatsApp recorta um quadrado 1:1 no centro da imagem (630x630).
+          Todo o monograma 'WC' fica contido dentro de 480x480 no centro exato para NUNCA cortar!
+        */}
         <div
           style={{
+            width: "460px",
+            height: "460px",
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
-            backgroundColor: "#16100b",
-            border: "4px solid #f5c542",
-            borderRadius: "40px",
-            padding: "36px 80px",
-            boxShadow: "0 20px 50px rgba(0,0,0,0.9)",
+            backgroundColor: "#140e0a",
+            border: "8px solid #f5c542",
+            borderRadius: "50%",
+            boxShadow: "0 0 60px rgba(245, 197, 66, 0.25), inset 0 0 40px rgba(0, 0, 0, 0.8)",
+            position: "relative",
           }}
         >
-          {/* Giant Scissors & Comb SVG */}
+          {/* Tesoura minimalista dourada no topo do emblema */}
           <div
             style={{
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              width: "110px",
-              height: "110px",
-              borderRadius: "50%",
-              backgroundColor: "#2a1c10",
-              border: "4px solid #f5c542",
-              marginBottom: "16px",
+              marginBottom: "4px",
             }}
           >
             <svg
-              width="64"
-              height="64"
+              width="44"
+              height="44"
               viewBox="0 0 24 24"
               fill="none"
               stroke="#f5c542"
-              strokeWidth="2.5"
+              strokeWidth="2.2"
               strokeLinecap="round"
               strokeLinejoin="round"
             >
@@ -72,39 +66,48 @@ export default function OpenGraphImage() {
             </svg>
           </div>
 
-          {/* Super Bold Large Title */}
+          {/* MONOGRAMA CENTRAL GIGANTE 'WC' */}
           <div
             style={{
-              fontSize: "72px",
+              fontSize: "150px",
               fontWeight: 900,
-              letterSpacing: "6px",
-              textTransform: "uppercase",
-              color: "#ffffff",
-              margin: "0 0 8px 0",
-              lineHeight: 1,
-              textShadow: "0 6px 20px rgba(0,0,0,0.9)",
+              letterSpacing: "4px",
+              lineHeight: "120px",
+              color: "#f5c542",
+              fontFamily: "serif",
+              textShadow: "0 4px 15px rgba(0, 0, 0, 0.9)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
             }}
           >
-            WESLEY BARBER
+            WC
           </div>
 
-          {/* Subtitle Badge */}
+          {/* Faixa inferior do selo */}
           <div
             style={{
               display: "flex",
               alignItems: "center",
-              backgroundColor: "#f5c542",
-              color: "#0a0a0b",
-              fontWeight: 900,
-              fontSize: "26px",
-              letterSpacing: "4px",
-              textTransform: "uppercase",
-              padding: "8px 32px",
-              borderRadius: "12px",
-              marginTop: "8px",
+              justifyContent: "center",
+              backgroundColor: "#2a1c11",
+              border: "2px solid #8a652a",
+              borderRadius: "999px",
+              padding: "6px 24px",
+              marginTop: "12px",
             }}
           >
-            BARBEARIA & AGENDAMENTO ONLINE
+            <span
+              style={{
+                color: "#ffffff",
+                fontSize: "18px",
+                fontWeight: 800,
+                letterSpacing: "3px",
+                textTransform: "uppercase",
+              }}
+            >
+              BARBEARIA
+            </span>
           </div>
         </div>
       </div>
