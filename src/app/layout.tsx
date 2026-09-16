@@ -8,16 +8,46 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "BarberPro | Agendamento Online",
-  description: "Agende seu horário com os melhores profissionais de forma rápida e prática.",
-  keywords: ["barbearia", "cabeleireiro", "agendamento", "corte de cabelo", "barba", "degradê"],
-  authors: [{ name: "Wesley" }],
+  metadataBase: new URL("https://barberpro-rose.vercel.app"),
+  title: {
+    default: "✂️ Wesley Barber | Agendamento Online & Barbearia Clássica",
+    template: "%s | Wesley Barber",
+  },
+  description:
+    "Cortes degradê de alta precisão, barba na toalha quente e atendimento exclusivo. Garanta seu horário em 30 segundos sem filas!",
+  keywords: [
+    "Wesley Barber",
+    "barbearia sao paulo",
+    "corte de cabelo masculino",
+    "barba terapia",
+    "degradê",
+    "agendamento barbearia",
+    "barbeiro zona leste",
+  ],
+  authors: [{ name: "Wesley Barber" }],
+  creator: "Wesley Barber",
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    url: "https://barberpro-rose.vercel.app",
+    siteName: "Wesley Barber",
+    title: "✂️ Wesley Barber — Barbearia & Agendamento Online",
+    description:
+      "Cortes na régua, barba na toalha quente e atendimento exclusivo. Escolha seu horário e garanta sua cadeira sem filas!",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "✂️ Wesley Barber — Barbearia & Agendamento Online",
+    description:
+      "Cortes na régua, barba na toalha quente e atendimento exclusivo. Agende online sem filas!",
+  },
 };
 
 export const viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
+  themeColor: "#d4af37",
 };
 
 export default function RootLayout({
