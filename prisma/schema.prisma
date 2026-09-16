@@ -90,6 +90,7 @@ model Booking {
   updatedAt        DateTime  @updatedAt
 
   @@index([barberId, startTime])
+  @@index([barberId, status, startTime, endTime])
   @@index([clientPhone, status, startTime])
 }
 
