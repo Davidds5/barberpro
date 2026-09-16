@@ -56,6 +56,13 @@ export async function POST(
       );
     }
 
+    if (booking.startTime.getTime() < new Date().getTime()) {
+      return NextResponse.json(
+        { error: "Não é possível cancelar um agendamento cujo horário já passou." },
+        { status: 400 }
+      );
+    }
+
     // Validação estrita do prazo mínimo de cancelamento
     const hoursUntilStart = getHoursDifference(booking.startTime, new Date());
     const minHours = booking.barber.minCancelHours;

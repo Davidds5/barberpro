@@ -39,10 +39,26 @@ export async function GET(
     `Olá ${booking.barber.name}, preciso falar sobre meu agendamento (${booking.service.name} em ${startParts.dateString} às ${startParts.timeString}).`
   )}`;
 
+  // Expirar o link 24 horas após o término do atendimento
+  const isPastExpiry = new Date().getTime() > booking.endTime.getTime() + 24 * 60 * 60 * 1000;
+  if (isPastExpiry) {
+    return NextResponse.json(
+      { error: "Este link expirou pois o atendimento já ocorreu." },
+      { status: 410 }
+    );
+  }
+
+  // Mascarar o nome do cliente para privacidade LGPD (ex: "David S.")
+  const nameParts = booking.clientName.trim().split(" ");
+  const maskedName =
+    nameParts.length > 1
+      ? `${nameParts[0]} ${nameParts[1].charAt(0)}.`
+      : nameParts[0];
+
   return NextResponse.json({
     booking: {
       id: booking.id,
-      clientName: booking.clientName,
+      clientName: maskedName,
       serviceName: booking.service.name,
       price: booking.service.price,
       duration: booking.service.duration,
