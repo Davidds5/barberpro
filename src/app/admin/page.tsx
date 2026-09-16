@@ -25,6 +25,7 @@ import {
   History,
   ShieldAlert,
   KeyRound,
+  Download,
 } from "lucide-react";
 import BarberPole from "@/components/BarberPole";
 import { MustacheIcon, RazorIcon } from "@/components/BarberIcons";
@@ -671,14 +672,38 @@ export default function AdminDashboardPage() {
                 </button>
               </div>
 
-              <button
-                onClick={() => loadBookings()}
-                disabled={loadingBookings}
-                className="flex items-center gap-1.5 text-xs text-zinc-400 hover:text-white bg-[#141824] border border-zinc-800 py-1.5 px-3 rounded-lg transition-colors"
-              >
-                <RefreshCw className={`w-3.5 h-3.5 ${loadingBookings ? "animate-spin" : ""}`} />
-                <span>Atualizar</span>
-              </button>
+              <div className="flex items-center gap-2">
+                <a
+                  href="/api/admin/reports/export?type=bookings"
+                  download
+                  title="Baixar histórico completo de agendamentos e faturamento em CSV/Excel"
+                  className="flex items-center gap-1.5 text-xs text-zinc-300 hover:text-white bg-[#141824] hover:bg-[#1a2030] border border-zinc-700/80 py-1.5 px-3 rounded-lg transition-colors font-bold"
+                >
+                  <Download className="w-3.5 h-3.5 text-emerald-400" />
+                  <span className="hidden sm:inline">Exportar Cortes (CSV)</span>
+                  <span className="sm:hidden">Cortes CSV</span>
+                </a>
+
+                <a
+                  href="/api/admin/reports/export?type=clients"
+                  download
+                  title="Baixar lista consolidada de clientes e gastos em CSV/Excel"
+                  className="flex items-center gap-1.5 text-xs text-zinc-300 hover:text-white bg-[#141824] hover:bg-[#1a2030] border border-zinc-700/80 py-1.5 px-3 rounded-lg transition-colors font-bold"
+                >
+                  <Users className="w-3.5 h-3.5 text-amber-400" />
+                  <span className="hidden sm:inline">Base de Clientes (CSV)</span>
+                  <span className="sm:hidden">Clientes CSV</span>
+                </a>
+
+                <button
+                  onClick={() => loadBookings()}
+                  disabled={loadingBookings}
+                  className="flex items-center gap-1.5 text-xs text-zinc-400 hover:text-white bg-[#141824] border border-zinc-800 py-1.5 px-3 rounded-lg transition-colors"
+                >
+                  <RefreshCw className={`w-3.5 h-3.5 ${loadingBookings ? "animate-spin" : ""}`} />
+                  <span>Atualizar</span>
+                </button>
+              </div>
             </div>
 
             {/* Lista de Agendamentos */}
