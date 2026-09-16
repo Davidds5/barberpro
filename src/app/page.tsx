@@ -910,6 +910,17 @@ export default function BookingPage() {
                     </div>
                   )}
 
+                  {/* Aviso de Privacidade e Consentimento LGPD */}
+                  <div className="flex items-start gap-2.5 px-2 py-1 text-[11px] text-[#a89785] leading-relaxed bg-[#140e0a] rounded-lg border border-[#36271a]">
+                    <ShieldCheck className="w-4 h-4 text-[#f5c542] shrink-0 mt-0.5" />
+                    <span>
+                      Ao confirmar, você autoriza o uso do seu nome e WhatsApp exclusivamente para a gestão e lembretes deste horário. Seus dados estão seguros e nunca serão compartilhados.{" "}
+                      <Link href="/privacidade" className="text-[#f5c542] hover:underline font-bold">
+                        Saiba mais (LGPD)
+                      </Link>
+                    </span>
+                  </div>
+
                   <button
                     type="submit"
                     disabled={submitting}
@@ -948,7 +959,10 @@ export default function BookingPage() {
       <footer className="border-t border-[#36271a] bg-[#0c0a08] py-8 text-center text-xs text-[#a89785] mt-16">
         <div className="max-w-4xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p>© {new Date().getFullYear()} {barber?.name || "Wesley"} — Cortes Masculinos & Atendimento com Hora Marcada.</p>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-5">
+            <Link href="/privacidade" className="hover:text-[#f5c542] transition-colors">
+              Privacidade & LGPD
+            </Link>
             <Link href="/admin/login" className="hover:text-[#f5c542] transition-colors font-oswald uppercase text-xs font-bold">
               Área do Barbeiro
             </Link>
