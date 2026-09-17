@@ -216,7 +216,7 @@ body::before {
   background: linear-gradient(180deg, #f7e09e 0%, #d4af37 45%, #a67c1e 100%) !important;
   color: #0d0a07 !important;
   border: 2px solid #000000 !important;
-  border-radius: 4px !important;
+  border-radius: 12px !important;
   box-shadow: 4px 4px 0px #000000 !important;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
   white-space: nowrap !important;
@@ -231,7 +231,7 @@ body::before {
   inset: 2px;
   border: 1px solid rgba(255, 255, 255, 0.45);
   pointer-events: none;
-  border-radius: 2px;
+  border-radius: 10px;
 }
 
 /* Afundamento mecânico tátil no hover e clique */
