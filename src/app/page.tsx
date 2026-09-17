@@ -387,38 +387,38 @@ export default function BookingPage() {
       {/* Friso Clássico Superior de Madeira Nobre e Ouro Velho */}
       <div className="h-2 w-full vintage-trim"></div>
 
-      {/* Header Fixo de Alto Contraste */}
+      {/* Header Fixo de Alto Contraste Otimizado para Mobile */}
       <header
         className={`sticky top-0 z-50 transition-all duration-200 border-b ${
           isScrolled
-            ? "bg-[#110f0d]/95 backdrop-blur-md shadow-2xl border-[#4a3625] py-2.5"
-            : "bg-[#110f0d] border-[#36271a] py-3.5"
+            ? "bg-[#110f0d]/95 backdrop-blur-md shadow-2xl border-[#4a3625] py-2 sm:py-2.5"
+            : "bg-[#110f0d] border-[#36271a] py-2 sm:py-3"
         }`}
       >
-        <div className="max-w-4xl mx-auto px-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <BarberEmblem size={isScrolled ? 38 : 46} />
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-condensed text-2xl sm:text-3xl font-black tracking-wider text-white uppercase leading-none">
+        <div className="max-w-4xl mx-auto px-3 sm:px-4 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <BarberEmblem size={isScrolled ? 32 : 38} />
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <span className="font-condensed text-lg sm:text-2xl md:text-3xl font-black tracking-wider text-white uppercase leading-none truncate">
                   {barber?.name || "Wesley"}
                 </span>
                 <span className="hidden sm:inline-block text-[10px] font-oswald tracking-widest px-2 py-0.5 border border-[#8a652a] bg-[#24170e] text-[#f5c542] uppercase rounded font-bold">
                   EST. 2024
                 </span>
               </div>
-              <p className="text-xs text-[#c4b5a5] font-serif-vintage italic mt-0.5">
-                Cortes Masculinos & Atendimento com Hora Marcada
+              <p className="text-[10px] sm:text-xs text-[#c4b5a5] font-serif-vintage italic mt-0.5 truncate">
+                Cortes Masculinos & Hora Marcada
               </p>
             </div>
           </div>
 
           <Link
             href="/admin/login"
-            className="flex items-center gap-1.5 text-xs text-[#f5c542] hover:text-white transition-colors py-2 px-3.5 rounded-lg border border-[#8a652a] bg-[#22160d] hover:bg-[#332013] font-bold shadow-md"
+            className="flex items-center gap-1.5 text-[10px] sm:text-xs text-[#f5c542] hover:text-white transition-colors py-1.5 sm:py-2 px-2.5 sm:px-3.5 rounded-lg border border-[#8a652a] bg-[#22160d] hover:bg-[#332013] font-bold shadow-md shrink-0"
           >
-            <ShieldCheck className="w-4 h-4 text-[#f5c542]" />
-            <span className="font-oswald tracking-wider uppercase text-xs">Área do Barbeiro</span>
+            <ShieldCheck className="w-3.5 h-3.5 text-[#f5c542]" />
+            <span className="font-oswald tracking-wider uppercase text-[10px] sm:text-xs">Área do Barbeiro</span>
           </Link>
         </div>
       </header>
@@ -526,42 +526,42 @@ export default function BookingPage() {
               <div className="absolute inset-1.5 border border-[#d4af37]/25 pointer-events-none" />
 
               {/* Conteúdo do Hero com Diagramação Deslocada */}
-              <div className="relative z-10 p-6 sm:p-10 md:p-12">
+              <div className="relative z-10 p-4 sm:p-8 md:p-12">
                 
                 {/* Header Superior do Hero com elemento desalinhado */}
-                <div className="flex items-start justify-between gap-4 flex-wrap mb-8">
-                  <div className="inline-flex items-center gap-2.5 px-3 py-1 bg-[#1a1410] border border-[#5a402a] text-[#e8c872] text-[11px] font-condensed tracking-[0.2em] uppercase shadow-[2px_2px_0px_#000]">
+                <div className="flex items-start justify-between gap-2.5 sm:gap-4 flex-wrap mb-6 sm:mb-8">
+                  <div className="inline-flex items-center gap-2 px-2.5 sm:px-3 py-1 bg-[#1a1410] border border-[#5a402a] text-[#e8c872] text-[10px] sm:text-[11px] font-condensed tracking-[0.15em] sm:tracking-[0.2em] uppercase shadow-[2px_2px_0px_#000]">
                     <span className="w-1.5 h-1.5 bg-[#d4af37] rotate-45" />
                     <span>Terça a Sábado • 09:00 às 20:00</span>
                   </div>
 
                   {/* Elemento Desalinhado: Carimbo Vintage com rotação proposital */}
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#2a170d] border-2 border-[#d4af37] text-[#f4ede2] text-[10px] font-cinzel font-bold tracking-widest uppercase -rotate-2 shadow-[3px_3px_0px_#000] hover:rotate-0 transition-transform duration-200 cursor-default">
+                  <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1 sm:py-1.5 bg-[#2a170d] border-2 border-[#d4af37] text-[#f4ede2] text-[9px] sm:text-[10px] font-cinzel font-bold tracking-wider sm:tracking-widest uppercase -rotate-1 sm:-rotate-2 shadow-[3px_3px_0px_#000] hover:rotate-0 transition-transform duration-200 cursor-default">
                     <span className="text-[#d4af37]">★</span>
-                    <span>Cadeira Exclusiva • Sem Fila de Espera</span>
+                    <span>Cadeira Exclusiva • Sem Fila</span>
                     <span className="text-[#d4af37]">★</span>
                   </div>
                 </div>
 
                 {/* PONTO 3: Título do Hero estritamente alinhado à esquerda com amplo respiro à direita */}
-                <div className="max-w-lg space-y-4 mb-8 text-left mr-auto">
+                <div className="max-w-lg space-y-3 sm:space-y-4 mb-6 sm:mb-8 text-left mr-auto">
                   <div>
-                    <span className="text-xs font-oswald text-[#b89343] tracking-[0.3em] uppercase block mb-1.5">
+                    <span className="text-[11px] sm:text-xs font-oswald text-[#b89343] tracking-[0.25em] sm:tracking-[0.3em] uppercase block mb-1">
                       Navalha Afiada • Toalha Quente • Tradição
                     </span>
-                    <h2 className="font-serif-vintage text-3xl sm:text-5xl md:text-6xl font-black text-[#fbf7f0] leading-[1.08] tracking-tight">
+                    <h2 className="font-serif-vintage text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-[#fbf7f0] leading-[1.12] sm:leading-[1.08] tracking-tight">
                       Corte clássico, barba na navalha e pontualidade britânica.
                     </h2>
                   </div>
-                  <p className="text-sm sm:text-base text-[#cfbeae] leading-relaxed font-normal">
+                  <p className="text-xs sm:text-sm md:text-base text-[#cfbeae] leading-relaxed font-normal">
                     Sem atrasos e sem cadeiras lotadas. Escolha seu serviço, reserve seu horário e tenha a bancada reservada exclusivamente para você com o Wesley.
                   </p>
                 </div>
 
-                {/* PONTO 2: Tabela da Bancada com cabeçalho integrado dentro do card (sem flutuar solto por cima) */}
-                <div className="relative max-w-lg mb-9 bg-[#15100c]/95 border border-[#3d2b1d] rounded-[4px] shadow-[4px_4px_0px_#000000] overflow-hidden mr-auto">
+                {/* PONTO 2: Tabela da Bancada com cabeçalho integrado dentro do card */}
+                <div className="relative max-w-lg mb-8 bg-[#15100c]/95 border border-[#3d2b1d] rounded-[4px] shadow-[4px_4px_0px_#000000] overflow-hidden mr-auto w-full">
                   {/* Cabeçalho integrado na estrutura do card */}
-                  <div className="px-5 py-2.5 bg-[#1c140f] border-b border-[#3d2b1d] flex items-center justify-between">
+                  <div className="px-3.5 sm:px-5 py-2.5 bg-[#1c140f] border-b border-[#3d2b1d] flex items-center justify-between">
                     <span className="font-condensed text-xs font-bold tracking-[0.2em] text-[#d4af37] uppercase">
                       Menu da Bancada
                     </span>
@@ -570,27 +570,27 @@ export default function BookingPage() {
                     </span>
                   </div>
 
-                  <div className="p-5 sm:p-6 space-y-3.5">
+                  <div className="p-3.5 sm:p-5 space-y-2.5 sm:space-y-3.5">
                     {services.slice(0, 4).map((svc, idx) => (
                       <button
                         key={svc.id}
                         type="button"
                         onClick={() => scrollToBookingFlow(svc)}
-                        className="w-full flex items-baseline justify-between text-left group transition-colors cursor-pointer"
+                        className="w-full flex items-center justify-between text-left group transition-colors cursor-pointer py-1"
                       >
-                        <div className="flex items-baseline gap-2 shrink-0">
-                          <span className="font-cinzel text-xs text-[#8a6834] font-bold">
+                        <div className="flex items-baseline gap-1.5 sm:gap-2 min-w-0 flex-1">
+                          <span className="font-cinzel text-xs text-[#8a6834] font-bold shrink-0">
                             0{idx + 1}.
                           </span>
-                          <span className="font-oswald text-sm sm:text-base text-[#eee3d5] group-hover:text-[#f3d898] transition-colors uppercase tracking-wider font-semibold">
+                          <span className="font-oswald text-xs sm:text-sm md:text-base text-[#eee3d5] group-hover:text-[#f3d898] transition-colors uppercase tracking-wide font-semibold truncate">
                             {svc.name}
                           </span>
                         </div>
 
                         {/* Linha pontilhada conectando nome ao preço */}
-                        <span className="flex-1 mx-3 border-b border-dashed border-[#443021] group-hover:border-[#d4af37]/50 transition-colors" />
+                        <span className="flex-1 mx-2 sm:mx-3 border-b border-dashed border-[#443021] group-hover:border-[#d4af37]/50 transition-colors shrink min-w-[8px]" />
 
-                        <span className="font-serif-vintage font-black text-base sm:text-lg text-[#d4af37] group-hover:text-[#f8e3a8] transition-colors shrink-0">
+                        <span className="font-serif-vintage font-black text-sm sm:text-base md:text-lg text-[#d4af37] group-hover:text-[#f8e3a8] transition-colors shrink-0 whitespace-nowrap ml-1 sm:ml-2">
                           {formatCurrency(svc.price)}
                         </span>
                       </button>
@@ -598,35 +598,35 @@ export default function BookingPage() {
                   </div>
                 </div>
 
-                {/* PONTO 1: CTA com sombra offset sólida (4px 4px 0 #000), borda 2px, cantos max 4px e deslocamento no hover */}
-                <div className="pt-1 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                {/* PONTO 1: CTA com sombra offset sólida e largura adaptada ao mobile */}
+                <div className="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
                   <button
                     type="button"
                     onClick={() => scrollToBookingFlow()}
-                    className="btn-barber-brass inline-flex items-center justify-center px-8 py-3.5 font-oswald text-sm sm:text-base font-black tracking-[0.14em] uppercase cursor-pointer"
+                    className="btn-barber-brass w-full sm:w-auto inline-flex items-center justify-center px-5 sm:px-8 py-3.5 font-oswald text-xs sm:text-sm md:text-base font-black tracking-[0.1em] sm:tracking-[0.14em] uppercase cursor-pointer"
                   >
                     <span>GARANTIR HORÁRIO NA BANCADA</span>
                   </button>
 
-                  <span className="text-xs text-[#a89582] font-condensed tracking-wider uppercase pl-1">
+                  <span className="text-[11px] sm:text-xs text-[#a89582] font-condensed tracking-wider uppercase text-center sm:text-left pl-0 sm:pl-1">
                     • Confirmação direta sem cadastro prévio
                   </span>
                 </div>
 
                 {/* Rodapé do Hero com Ícones Desenhados à Mão */}
-                <div className="mt-10 pt-5 border-t border-[#2d1e14] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#b5a28f]">
-                  <div className="flex items-center gap-3">
-                    <div className="p-1.5 bg-[#1a130e] border border-[#4d3624] text-[#d4af37]">
+                <div className="mt-8 sm:mt-10 pt-4 sm:pt-5 border-t border-[#2d1e14] flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 text-xs text-[#b5a28f]">
+                  <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                    <div className="p-1.5 bg-[#1a130e] border border-[#4d3624] text-[#d4af37] shrink-0">
                       <VintagePinIcon className="w-4 h-4" />
                     </div>
-                    <span>Av. Principal, 1000 — Centro, São Paulo</span>
+                    <span className="truncate sm:whitespace-normal">Av. Principal, 1000 — Centro, São Paulo</span>
                   </div>
                   
-                  <div className="flex items-center gap-3">
-                    <div className="p-1.5 bg-[#1a130e] border border-[#4d3624] text-[#d4af37]">
+                  <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+                    <div className="p-1.5 bg-[#1a130e] border border-[#4d3624] text-[#d4af37] shrink-0">
                       <VintagePhoneIcon className="w-4 h-4" />
                     </div>
-                    <span className="font-medium">
+                    <span className="font-medium whitespace-nowrap">
                       WhatsApp: {barber?.phone ? maskPhone(barber.phone) : "(11) 99999-8888"}
                     </span>
                   </div>
