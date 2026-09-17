@@ -603,9 +603,9 @@ export default function BookingPage() {
                   <button
                     type="button"
                     onClick={() => scrollToBookingFlow()}
-                    className="btn-hero-cta relative inline-flex items-center justify-center px-7 py-4 bg-[#d4af37] text-[#0d0a07] font-oswald text-base sm:text-lg font-bold tracking-[0.16em] uppercase cursor-pointer"
+                    className="btn-barber-brass inline-flex items-center justify-center px-8 py-3.5 font-oswald text-sm sm:text-base font-black tracking-[0.14em] uppercase cursor-pointer"
                   >
-                    <span>GARANTIR MEU HORÁRIO NA BANCADA</span>
+                    <span>GARANTIR HORÁRIO NA BANCADA</span>
                   </button>
 
                   <span className="text-xs text-[#a89582] font-condensed tracking-wider uppercase pl-1">

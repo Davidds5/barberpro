@@ -211,22 +211,40 @@ body::before {
   box-shadow: 1px 1px 0px #5c381e;
 }
 
-/* CTA Principal com Sombra Offset Sólida e Afundamento Físico */
-.btn-hero-cta {
+/* CTA Principal em Placa de Latão Escovado / Ouro Nobre da Barbearia */
+.btn-barber-brass {
+  background: linear-gradient(180deg, #f7e09e 0%, #d4af37 45%, #a67c1e 100%) !important;
+  color: #0d0a07 !important;
+  border: 2px solid #000000 !important;
   border-radius: 4px !important;
-  box-shadow: 4px 4px 0 #000 !important;
-  border: 2px solid #000 !important;
+  box-shadow: 4px 4px 0px #000000 !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+  white-space: nowrap !important;
   transition: transform 0.08s ease, box-shadow 0.08s ease;
+  position: relative;
 }
 
-.btn-hero-cta:hover {
-  transform: translate(4px, 4px) !important;
-  box-shadow: 0 0 0 #000 !important;
+/* Friso interno luminoso de metal chanfrado */
+.btn-barber-brass::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+  border-radius: 2px;
 }
 
-.btn-hero-cta:active {
-  transform: translate(4px, 4px) !important;
-  box-shadow: 0 0 0 #000 !important;
+/* Afundamento mecânico tátil no hover e clique */
+.btn-barber-brass:hover {
+  transform: translate(3px, 3px) !important;
+  box-shadow: 1px 1px 0px #000000 !important;
+  background: linear-gradient(180deg, #fae7af 0%, #dcba48 45%, #b58928 100%) !important;
 }
+
+.btn-barber-brass:active {
+  transform: translate(4px, 4px) !important;
+  box-shadow: 0 0 0px #000000 !important;
+}
+
 
 
