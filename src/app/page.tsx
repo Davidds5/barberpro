@@ -15,6 +15,7 @@ import {
   ShieldCheck,
   MapPin,
   Sparkles,
+  X,
 } from "lucide-react";
 import BarberEmblem from "@/components/BarberEmblem";
 import {
@@ -152,6 +153,15 @@ export default function BookingPage() {
     cancellationCode: string;
     cancelLink: string;
   } | null>(null);
+
+  // Auto-dismiss do aviso após 9 segundos
+  useEffect(() => {
+    if (!errorMessage) return;
+    const timer = setTimeout(() => {
+      setErrorMessage("");
+    }, 9000);
+    return () => clearTimeout(timer);
+  }, [errorMessage]);
 
   // Monitorar scroll para compactar o header
   useEffect(() => {
@@ -337,6 +347,38 @@ export default function BookingPage() {
 
   return (
     <div className="min-h-screen bg-[#0d0d0e] text-[#f5ede0] flex flex-col relative selection:bg-[#d4af37] selection:text-[#0a0a0b]">
+      {/* NOTIFICAÇÃO FLUTUANTE DE ALTO IMPACTO (TOAST / BANNER NO TOPO) */}
+      {errorMessage && (
+        <div className="fixed top-5 left-1/2 -translate-x-1/2 z-[999] w-[92%] max-w-lg animate-bounce-subtle pointer-events-auto transition-all">
+          <div className="p-4 sm:p-5 rounded-2xl bg-[#1c0c0e]/95 backdrop-blur-xl border-2 border-rose-500 shadow-[0_10px_40px_rgba(244,63,94,0.4)] ring-4 ring-rose-500/20 text-white flex items-start gap-3.5 relative">
+            <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 shrink-0">
+              <AlertCircle className="w-6 h-6 animate-pulse" />
+            </div>
+            <div className="flex-1 pr-6 space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="font-oswald uppercase tracking-wider text-sm font-bold text-rose-300">
+                  Aviso do Sistema
+                </span>
+                <span className="text-[10px] px-2 py-0.5 rounded-full bg-rose-500/30 text-rose-200 border border-rose-500/40 font-bold uppercase tracking-wider">
+                  Atenção
+                </span>
+              </div>
+              <p className="text-xs sm:text-sm text-rose-100/90 leading-relaxed font-medium">
+                {errorMessage}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setErrorMessage("")}
+              className="absolute top-3.5 right-3.5 p-1.5 rounded-lg text-rose-300 hover:text-white hover:bg-rose-500/25 transition-all cursor-pointer"
+              title="Fechar aviso"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Friso Clássico Superior de Madeira Nobre e Ouro Velho */}
       <div className="h-2 w-full vintage-trim"></div>
 
@@ -561,17 +603,6 @@ export default function BookingPage() {
                 </div>
               </div>
             </div>
-
-            {/* ERRO GERAL */}
-            {errorMessage && (
-              <div className="p-4 rounded-xl bg-[#3d1217] border border-[#8a2430] text-[#fca5a5] text-sm flex items-start gap-3 shadow-lg">
-                <AlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-rose-400" />
-                <div>
-                  <p className="font-bold">Aviso</p>
-                  <p>{errorMessage}</p>
-                </div>
-              </div>
-            )}
 
             {/* FLUXO PASSO A PASSO COM ALTO CONTRASTE */}
             <div id="fluxo-agendamento" className="space-y-10 pt-4">
