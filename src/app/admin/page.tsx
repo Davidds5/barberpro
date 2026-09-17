@@ -170,6 +170,21 @@ export default function AdminDashboardPage() {
   // Toast
   const [toastMessage, setToastMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
 
+  // Modal de Confirmação Customizado (Substitui confirm nativo)
+  const [confirmDialog, setConfirmDialog] = useState<{
+    isOpen: boolean;
+    title: string;
+    description: string;
+    confirmText?: string;
+    confirmVariant?: "danger" | "warning";
+    onConfirm: () => void;
+  }>({
+    isOpen: false,
+    title: "",
+    description: "",
+    onConfirm: () => {},
+  });
+
   const showToast = (text: string, type: "success" | "error" = "success") => {
     setToastMessage({ text, type });
     setTimeout(() => setToastMessage(null), 4000);
@@ -305,15 +320,7 @@ export default function AdminDashboardPage() {
   };
 
   // Revogação de Sessões (Padrão ObraSync)
-  const handleRevokeSessions = async () => {
-    if (
-      !confirm(
-        "Deseja desconectar todas as outras sessões ativas? Quaisquer dispositivos ou celulares logados anteriormente serão desconectados na hora."
-      )
-    ) {
-      return;
-    }
-
+  const executeRevokeSessions = async () => {
     try {
       setRevokingSessions(true);
       const res = await fetch("/api/admin/auth/revoke-sessions", { method: "POST" });
@@ -329,6 +336,17 @@ export default function AdminDashboardPage() {
     } finally {
       setRevokingSessions(false);
     }
+  };
+
+  const handleRevokeSessions = () => {
+    setConfirmDialog({
+      isOpen: true,
+      title: "Revogar Todas as Outras Sessões?",
+      description: "Deseja desconectar todas as outras sessões ativas? Quaisquer dispositivos ou celulares logados anteriormente serão desconectados na hora.",
+      confirmText: "Derrubar Sessões",
+      confirmVariant: "danger",
+      onConfirm: executeRevokeSessions,
+    });
   };
 
   useEffect(() => {
@@ -402,8 +420,7 @@ export default function AdminDashboardPage() {
     }
   };
 
-  const handleDeleteService = async (id: string) => {
-    if (!confirm("Deseja realmente desativar/excluir este serviço?")) return;
+  const executeDeleteService = async (id: string) => {
     try {
       const res = await fetch(`/api/admin/services/${id}`, { method: "DELETE" });
       if (res.ok) {
@@ -415,6 +432,17 @@ export default function AdminDashboardPage() {
     } catch {
       showToast("Erro de rede", "error");
     }
+  };
+
+  const handleDeleteService = (id: string, name?: string) => {
+    setConfirmDialog({
+      isOpen: true,
+      title: "Excluir / Desativar Serviço?",
+      description: `Deseja realmente desativar o serviço ${name ? `"${name}"` : ""} da bancada?`,
+      confirmText: "Excluir Serviço",
+      confirmVariant: "danger",
+      onConfirm: () => executeDeleteService(id),
+    });
   };
 
   const handleSaveWeekSchedule = async () => {
@@ -498,6 +526,47 @@ export default function AdminDashboardPage() {
             <AlertCircle className="w-4 h-4 text-rose-400" />
           )}
           <span>{toastMessage.text}</span>
+        </div>
+      )}
+
+      {/* MODAL DE CONFIRMAÇÃO ESTILIZADO (Substitui confirm nativo do navegador) */}
+      {confirmDialog.isOpen && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in">
+          <div className="w-full max-w-md bg-[#161210] border-2 border-[#5a422d] rounded-2xl p-6 sm:p-7 shadow-2xl space-y-5 text-left relative animate-in zoom-in-95 duration-150">
+            <div className="flex items-start gap-3.5">
+              <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-400 shrink-0">
+                <AlertCircle className="w-6 h-6" />
+              </div>
+              <div className="space-y-1 pr-2">
+                <h3 className="font-oswald text-lg font-bold uppercase text-white tracking-wide">
+                  {confirmDialog.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-[#d4c7b8] leading-relaxed">
+                  {confirmDialog.description}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#36271a]">
+              <button
+                type="button"
+                onClick={() => setConfirmDialog((prev) => ({ ...prev, isOpen: false }))}
+                className="py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider text-[#c4b5a5] hover:text-white hover:bg-[#251b14] border border-[#4a3625] transition-colors cursor-pointer"
+              >
+                Voltar
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  confirmDialog.onConfirm();
+                  setConfirmDialog((prev) => ({ ...prev, isOpen: false }));
+                }}
+                className="py-2.5 px-5 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-rose-600 hover:bg-rose-500 shadow-lg shadow-rose-950/40 transition-all cursor-pointer"
+              >
+                {confirmDialog.confirmText || "Confirmar"}
+              </button>
+            </div>
+          </div>
         </div>
       )}
 
@@ -820,11 +889,16 @@ export default function AdminDashboardPage() {
 
                           <button
                             onClick={() => {
-                              if (confirm(`Cancelar o agendamento de ${b.clientName}?`)) {
-                                handleUpdateBookingStatus(b.id, "CANCELLED");
-                              }
+                              setConfirmDialog({
+                                isOpen: true,
+                                title: "Cancelar Agendamento?",
+                                description: `Deseja realmente cancelar o agendamento de "${b.clientName}" marcado para ${b.time}? Essa ação liberará o horário na agenda pública.`,
+                                confirmText: "Sim, Cancelar Agendamento",
+                                confirmVariant: "danger",
+                                onConfirm: () => handleUpdateBookingStatus(b.id, "CANCELLED"),
+                              });
                             }}
-                            className="py-2 px-3.5 rounded-lg text-xs font-bold uppercase tracking-wider bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 transition-colors"
+                            className="py-2 px-3.5 rounded-lg text-xs font-bold uppercase tracking-wider bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 transition-colors cursor-pointer"
                           >
                             Cancelar
                           </button>

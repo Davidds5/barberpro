@@ -51,6 +51,7 @@ export default function CancelBookingPage({
   const [cancelling, setCancelling] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
+  const [showConfirmModal, setShowConfirmModal] = useState(false);
 
   const fetchDetails = useCallback(async () => {
     try {
@@ -79,11 +80,8 @@ export default function CancelBookingPage({
     };
   }, [fetchDetails]);
 
-  const handleCancelBooking = async () => {
-    if (!confirm("Tem certeza que deseja cancelar seu horário? Essa ação liberará o horário na agenda.")) {
-      return;
-    }
-
+  const executeCancelBooking = async () => {
+    setShowConfirmModal(false);
     try {
       setCancelling(true);
       setErrorMsg("");
@@ -228,9 +226,10 @@ export default function CancelBookingPage({
                     </div>
 
                     <button
-                      onClick={handleCancelBooking}
+                      type="button"
+                      onClick={() => setShowConfirmModal(true)}
                       disabled={cancelling}
-                      className="w-full py-3.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-sm uppercase tracking-wider transition-all shadow-lg shadow-rose-950/40 disabled:opacity-50"
+                      className="w-full py-3.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-sm uppercase tracking-wider transition-all shadow-lg shadow-rose-950/40 disabled:opacity-50 cursor-pointer"
                     >
                       {cancelling ? "Cancelando..." : "Cancelar Meu Agendamento"}
                     </button>
@@ -308,6 +307,45 @@ export default function CancelBookingPage({
           </div>
         ) : null}
       </div>
+
+      {/* MODAL DE CONFIRMAÇÃO ESTILIZADO DE CANCELAMENTO */}
+      {showConfirmModal && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in">
+          <div className="w-full max-w-md bg-[#161210] border-2 border-[#5a422d] rounded-2xl p-6 sm:p-7 shadow-2xl space-y-5 text-left relative animate-in zoom-in-95 duration-150">
+            <div className="flex items-start gap-3.5">
+              <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-400 shrink-0">
+                <AlertCircle className="w-6 h-6" />
+              </div>
+              <div className="space-y-1.5 pr-2">
+                <h3 className="font-oswald text-lg font-bold uppercase text-white tracking-wide">
+                  Confirmar Cancelamento?
+                </h3>
+                <p className="text-xs sm:text-sm text-[#d4c7b8] leading-relaxed">
+                  Tem certeza que deseja cancelar seu horário? Essa ação é imediata e liberará o horário na agenda da barbearia.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#36271a]">
+              <button
+                type="button"
+                onClick={() => setShowConfirmModal(false)}
+                className="py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider text-[#c4b5a5] hover:text-white hover:bg-[#251b14] border border-[#4a3625] transition-colors cursor-pointer"
+              >
+                Voltar / Manter
+              </button>
+              <button
+                type="button"
+                onClick={executeCancelBooking}
+                disabled={cancelling}
+                className="py-2.5 px-5 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-rose-600 hover:bg-rose-500 shadow-lg shadow-rose-950/40 transition-all cursor-pointer disabled:opacity-50"
+              >
+                {cancelling ? "Cancelando..." : "Sim, Cancelar"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

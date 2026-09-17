@@ -192,7 +192,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // 8. Montar mensagem formatada do WhatsApp com link de cancelamento e aviso de reagendamento
+    // 8. Montar mensagem formatada do WhatsApp com layout VIP e organizado
     const [year, month, day] = date.split("-");
     const formattedDate = `${day}/${month}/${year}`;
     const formattedPrice = Number(service.price).toLocaleString("pt-BR", {
@@ -200,28 +200,31 @@ export async function POST(request: NextRequest) {
       currency: "BRL",
     });
 
-    // Descobrir a URL base da aplicação
-    const origin = request.nextUrl.origin || "http://localhost:3000";
+    const origin = process.env.NEXT_PUBLIC_APP_URL || request.nextUrl.origin || "https://barberpro-rose.vercel.app";
     const cancelLink = `${origin}/cancelar/${result.cancellationCode}`;
+
+    const formattedClientPhone = clientPhone.length === 11
+      ? `(${clientPhone.slice(0, 2)}) ${clientPhone.slice(2, 7)}-${clientPhone.slice(7)}`
+      : clientPhone;
 
     const rawMessage = [
       `✂️ *AGENDAMENTO CONFIRMADO!*`,
+      `━━━━━━━━━━━━━━━━━━━━━`,
+      `💈 *Barbearia:* ${barber.name}`,
       ``,
-      `*Cliente:* ${result.clientName}`,
-      `*Telefone:* ${clientPhone}`,
-      `*Serviço:* ${service.name} (${service.duration} min)`,
-      `*Data:* ${formattedDate}`,
-      `*Horário:* ${time}`,
-      `*Valor:* ${formattedPrice}`,
-      notes ? `*Observação:* ${notes}` : null,
-      ``,
-      `*Precisa cancelar? Acesse:*`,
+      `👤 *Cliente:* ${result.clientName}`,
+      `📱 *WhatsApp:* ${formattedClientPhone}`,
+      `✂️ *Serviço:* ${service.name} (${service.duration} min)`,
+      `📅 *Data:* ${formattedDate}`,
+      `⏰ *Horário:* ${time}`,
+      `💰 *Valor no local:* ${formattedPrice}`,
+      notes ? `📝 *Observação:* ${notes}` : null,
+      `━━━━━━━━━━━━━━━━━━━━━`,
+      `🔗 *Link para Cancelar / Gerenciar:*`,
       `${cancelLink}`,
-      `(Cancelamento online permitido até ${barber.minCancelHours}h antes do horário)`,
-      ``,
-      `*Precisa mudar o horário?* Cancele no link acima e agende de novo, ou fale comigo aqui!`,
-      ``,
-      `Agendado via ${barber.name} Barbearia.`,
+      `_(Cancelamento online grátis até ${barber.minCancelHours}h antes do horário)_`,
+      `━━━━━━━━━━━━━━━━━━━━━`,
+      `Te esperamos na cadeira! 👊💈`,
     ]
       .filter(Boolean)
       .join("\n");
