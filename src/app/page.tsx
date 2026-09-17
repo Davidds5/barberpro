@@ -24,6 +24,11 @@ import {
   ShearsIcon,
   BeardBrushIcon,
   ClipperIcon,
+  VintagePinIcon,
+  VintagePhoneIcon,
+  VintagePocketWatchIcon,
+  VintageRazorIcon,
+  VintageBrushIcon,
 } from "@/components/BarberIcons";
 import { formatCurrency, maskPhone, formatDateToBR } from "@/lib/utils";
 
@@ -331,18 +336,18 @@ export default function BookingPage() {
   const getServiceIcon = (name: string) => {
     const lower = name.toLowerCase();
     if (lower.includes("barba") && !lower.includes("corte")) {
-      return <BeardBrushIcon className="w-6 h-6 text-[#f5c542]" />;
+      return <VintageBrushIcon className="w-6 h-6 text-[#d4af37]" />;
     }
     if (lower.includes("combo") || (lower.includes("cabelo") && lower.includes("barba"))) {
-      return <MustacheIcon className="w-6 h-6 text-[#f5c542]" />;
+      return <VintageRazorIcon className="w-6 h-6 text-[#d4af37]" />;
     }
     if (lower.includes("navalha") || lower.includes("pezinho") || lower.includes("acabamento") || lower.includes("sobrancelha")) {
-      return <RazorIcon className="w-6 h-6 text-[#f5c542]" />;
+      return <RazorIcon className="w-6 h-6 text-[#d4af37]" />;
     }
     if (lower.includes("máquina") || lower.includes("maquina") || lower.includes("pigmenta")) {
-      return <ClipperIcon className="w-6 h-6 text-[#f5c542]" />;
+      return <ClipperIcon className="w-6 h-6 text-[#d4af37]" />;
     }
-    return <ShearsIcon className="w-6 h-6 text-[#f5c542]" />;
+    return <ShearsIcon className="w-6 h-6 text-[#d4af37]" />;
   };
 
   return (
@@ -497,181 +502,284 @@ export default function BookingPage() {
             </button>
           </div>
         ) : (
-          /* FLUXO PRINCIPAL: HERO ESTILO TEMPLATE DE BARBEARIA + AGENDAMENTO */
+          /* FLUXO PRINCIPAL: HERO ARTESANAL DE BARBEARIA + AGENDAMENTO */
           <div className="space-y-10">
-            {/* HERO COM FOTO REAL CLARAMENTE VISÍVEL, WORDMARK CONDENSADO E LISTA DE PREÇOS */}
-            <div className="relative rounded-2xl overflow-hidden border-2 border-[#5a422d] shadow-2xl bg-[#120f0c] animate-vintage-fade">
-              {/* Foto Real de Fundo: Barbeiro em atendimento com tesoura e pente (ILUMINAÇÃO CLARA) */}
-              <div className="absolute inset-0 z-0">
+            {/* HERO COM BLEED DE IMAGEM, CARIMBO DESALINHADO E CTA COM OFFSET SHADOW */}
+            <div className="relative border-2 border-[#422e1f] bg-[#120e0b] shadow-[0_20px_50px_rgba(0,0,0,0.95)] overflow-hidden animate-vintage-fade">
+              
+              {/* Camada de Foto com 'Bleed' e Iluminação Direcionada */}
+              <div className="absolute inset-0 z-0 pointer-events-none">
                 <Image
                   src="/images/barber-action.jpg"
                   alt="Barbeiro profissional atendendo na barbearia clássica"
                   fill
                   priority
-                  className="object-cover object-center filter brightness-[0.72] contrast-[1.08]"
+                  className="object-cover object-right sm:object-center opacity-35 mix-blend-luminosity scale-105 filter contrast-125"
                 />
-                {/* Degradê sutil para destacar os textos mantendo a foto 100% nítida */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#110e0b] via-[#110e0b]/75 to-[#110e0b]/40" />
-                <div className="absolute inset-0 bg-gradient-to-r from-[#110e0b]/85 via-[#110e0b]/55 to-transparent" />
+                {/* Vinheta escura e gradiente direcional de couro & carvão */}
+                <div className="absolute inset-0 bg-gradient-to-r from-[#0d0a08] via-[#0d0a08]/90 to-transparent sm:w-3/4" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0d0a08] via-transparent to-[#0d0a08]/70" />
+                <div className="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#d4af37_1px,transparent_1px)] [background-size:16px_16px]" />
               </div>
 
-              {/* Borda interna artesanal em ouro velho */}
-              <div className="absolute inset-2 border border-[#d4af37]/30 pointer-events-none rounded-xl" />
+              {/* Moldura interna dupla clássica */}
+              <div className="absolute inset-1.5 border border-[#d4af37]/25 pointer-events-none" />
 
-              {/* Conteúdo do Hero */}
-              <div className="relative z-10 p-5 sm:p-8 md:p-10 space-y-6">
-                {/* Faixa superior do Hero: Badges informativos limpos */}
-                <div className="flex items-center justify-between flex-wrap gap-2.5">
-                  <div className="inline-flex items-center gap-2 bg-[#d4af37] text-[#0d0d0e] font-semibold px-3 py-1 text-xs rounded-md shadow-md">
-                    <span className="w-2 h-2 rounded-full bg-[#0d0d0e] animate-pulse" />
-                    <span className="tracking-wide">Terça a Sábado • 09h às 20h</span>
+              {/* Conteúdo do Hero com Diagramação Deslocada */}
+              <div className="relative z-10 p-6 sm:p-10 md:p-12">
+                
+                {/* Header Superior do Hero com elemento desalinhado */}
+                <div className="flex items-start justify-between gap-4 flex-wrap mb-8">
+                  <div className="inline-flex items-center gap-2.5 px-3 py-1 bg-[#1a1410] border border-[#5a402a] text-[#e8c872] text-[11px] font-condensed tracking-[0.2em] uppercase shadow-[2px_2px_0px_#000]">
+                    <span className="w-1.5 h-1.5 bg-[#d4af37] rotate-45" />
+                    <span>Terça a Sábado • 09:00 às 20:00</span>
                   </div>
 
-                  <div className="inline-flex items-center gap-1.5 text-[#d4af37] text-xs font-medium bg-[#1c1510]/90 border border-[#4a3625] px-3 py-1 rounded-md">
-                    <Sparkles className="w-3.5 h-3.5 text-[#d4af37]" />
-                    <span>Atendimento individual com hora marcada</span>
+                  {/* Elemento Desalinhado: Carimbo Vintage com rotação proposital */}
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#2a170d] border-2 border-[#d4af37] text-[#f4ede2] text-[10px] font-cinzel font-bold tracking-widest uppercase -rotate-2 shadow-[3px_3px_0px_#000] hover:rotate-0 transition-transform duration-200 cursor-default">
+                    <span className="text-[#d4af37]">★</span>
+                    <span>Cadeira Exclusiva • Sem Fila de Espera</span>
+                    <span className="text-[#d4af37]">★</span>
                   </div>
                 </div>
 
-                {/* Título de Posicionamento Direto */}
-                <div className="space-y-2">
-                  <h2 className="font-serif-vintage text-3xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight leading-tight">
-                    Corte clássico, barba na navalha e pontualidade.
-                  </h2>
-                  <p className="text-sm sm:text-base text-[#d4c7b8] max-w-xl leading-relaxed">
-                    Reserve sua cadeira em menos de um minuto e seja atendido sem espera.
+                {/* Título de Posicionamento com Tipografia Intencional */}
+                <div className="max-w-2xl space-y-4 mb-8">
+                  <div>
+                    <span className="text-xs font-oswald text-[#b89343] tracking-[0.3em] uppercase block mb-1.5">
+                      Navalha Afiada • Toalha Quente • Tradição
+                    </span>
+                    <h2 className="font-serif-vintage text-3xl sm:text-5xl md:text-6xl font-black text-[#fbf7f0] leading-[1.08] tracking-tight">
+                      Corte clássico, barba na navalha e pontualidade britânica.
+                    </h2>
+                  </div>
+                  <p className="text-sm sm:text-base text-[#cfbeae] max-w-lg leading-relaxed font-normal">
+                    Sem atrasos e sem cadeiras lotadas. Escolha seu serviço, reserve seu horário e tenha a bancada reservada exclusivamente para você com o Wesley.
                   </p>
                 </div>
 
-                {/* Tabela de Preços Direta no Hero (Menu Board da Bancada) */}
-                <div className="bg-[#14100c]/95 backdrop-blur-md rounded-xl p-4 sm:p-5 border border-[#4a3625] space-y-3 max-w-xl shadow-2xl">
-                  <div className="flex items-center justify-between border-b border-[#2d1e14] pb-2 mb-1">
-                    <span className="font-semibold text-xs text-[#d4af37] tracking-wider uppercase">
-                      Serviços Principais
-                    </span>
-                    <span className="text-xs text-[#a3968a]">
-                      Toque para selecionar
-                    </span>
+                {/* Tabela da Bancada / Menu Board com estética tipográfica vintage */}
+                <div className="relative max-w-xl mb-9">
+                  <div className="absolute -top-3.5 right-4 z-20 px-2.5 py-0.5 bg-[#0e0c0a] border border-[#d4af37]/60 text-[10px] font-condensed tracking-widest text-[#d4af37] uppercase shadow-[2px_2px_0px_#000]">
+                    Menu da Bancada
                   </div>
 
-                  <div className="space-y-2.5">
-                    {services.slice(0, 4).map((svc) => (
-                      <button
-                        key={svc.id}
-                        type="button"
-                        onClick={() => scrollToBookingFlow(svc)}
-                        className="w-full flex items-center justify-between text-left group hover:text-[#d4af37] transition-colors py-0.5 cursor-pointer"
-                      >
-                        <span className="font-medium text-sm sm:text-base text-white group-hover:text-[#d4af37] transition-colors">
-                          {svc.name}
-                        </span>
-                        {/* Linha pontilhada conectando nome ao preço */}
-                        <span className="flex-1 mx-3 border-b border-dotted border-[#4a3625] group-hover:border-[#d4af37]/60 transition-colors" />
-                        <span className="font-semibold text-base sm:text-lg text-[#d4af37] shrink-0">
-                          {formatCurrency(svc.price)}
-                        </span>
-                      </button>
-                    ))}
+                  <div className="bg-[#15100c]/90 border border-[#3d2b1d] p-5 sm:p-6 shadow-[6px_6px_0px_#0a0806]">
+                    <div className="space-y-3.5">
+                      {services.slice(0, 4).map((svc, idx) => (
+                        <button
+                          key={svc.id}
+                          type="button"
+                          onClick={() => scrollToBookingFlow(svc)}
+                          className="w-full flex items-baseline justify-between text-left group transition-colors cursor-pointer"
+                        >
+                          <div className="flex items-baseline gap-2 shrink-0">
+                            <span className="font-cinzel text-xs text-[#8a6834] font-bold">
+                              0{idx + 1}.
+                            </span>
+                            <span className="font-oswald text-sm sm:text-base text-[#eee3d5] group-hover:text-[#f3d898] transition-colors uppercase tracking-wider font-semibold">
+                              {svc.name}
+                            </span>
+                          </div>
+
+                          {/* Linha pontilhada conectando nome ao preço */}
+                          <span className="flex-1 mx-3 border-b border-dashed border-[#443021] group-hover:border-[#d4af37]/50 transition-colors" />
+
+                          <span className="font-serif-vintage font-black text-base sm:text-lg text-[#d4af37] group-hover:text-[#f8e3a8] transition-colors shrink-0">
+                            {formatCurrency(svc.price)}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
-                {/* CTA Tátil de Alta Presença */}
-                <div className="pt-2">
+                {/* CTA PRINCIPAL: TÁTIL COM OFFSET SHADOW E MICRO-INTERAÇÃO ANALÓGICA */}
+                <div className="pt-1 flex flex-col sm:flex-row items-start sm:items-center gap-4">
                   <button
                     type="button"
                     onClick={() => scrollToBookingFlow()}
-                    className="w-full sm:w-auto min-w-[280px] py-3.5 px-7 rounded-xl bg-[#d4af37] hover:bg-[#e2c158] active:scale-[0.985] text-[#0d0d0e] font-bold text-base tracking-wide shadow-xl flex items-center justify-center gap-2.5 transition-all cursor-pointer"
+                    className="relative group inline-flex items-center justify-center px-8 py-4 bg-gradient-to-b from-[#e5c158] via-[#d4af37] to-[#aa8022] text-[#0d0a07] font-oswald text-base sm:text-lg font-bold tracking-[0.16em] uppercase border-2 border-[#fff3cc] shadow-[4px_4px_0px_#5c381e,8px_8px_0px_#000000] transition-all duration-150 ease-out hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_#7c4c2a,10px_10px_0px_#000000] active:translate-x-1 active:translate-y-1 active:shadow-[1px_1px_0px_#5c381e] cursor-pointer"
                   >
-                    <span>Garantir meu horário</span>
+                    <span className="absolute inset-1 border border-[#6d5118]/40 pointer-events-none" />
+                    
+                    <span className="relative flex items-center gap-3">
+                      <span className="w-2 h-2 bg-[#0d0a07] rotate-45 transition-transform group-hover:rotate-90 duration-300" />
+                      <span>Garantir Meu Horário na Cadeira</span>
+                      <span className="w-2 h-2 bg-[#0d0a07] rotate-45 transition-transform group-hover:rotate-90 duration-300" />
+                    </span>
                   </button>
+
+                  <span className="text-xs text-[#a89582] font-condensed tracking-wider uppercase pl-1">
+                    • Confirmação direta sem cadastro prévio
+                  </span>
                 </div>
 
-                {/* Bloco de Endereço / Localização */}
-                <div className="pt-3 border-t border-[#2d1e14] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#a3968a]">
-                  <div className="flex items-center gap-2">
-                    <MapPin className="w-4 h-4 text-[#d4af37] shrink-0" />
+                {/* Rodapé do Hero com Ícones Desenhados à Mão */}
+                <div className="mt-10 pt-5 border-t border-[#2d1e14] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#b5a28f]">
+                  <div className="flex items-center gap-3">
+                    <div className="p-1.5 bg-[#1a130e] border border-[#4d3624] text-[#d4af37]">
+                      <VintagePinIcon className="w-4 h-4" />
+                    </div>
                     <span>Av. Principal, 1000 — Centro, São Paulo</span>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <Phone className="w-4 h-4 text-[#d4af37] shrink-0" />
-                    <span>WhatsApp: {barber?.phone ? maskPhone(barber.phone) : "(11) 99999-8888"}</span>
+                  
+                  <div className="flex items-center gap-3">
+                    <div className="p-1.5 bg-[#1a130e] border border-[#4d3624] text-[#d4af37]">
+                      <VintagePhoneIcon className="w-4 h-4" />
+                    </div>
+                    <span className="font-medium">
+                      WhatsApp: {barber?.phone ? maskPhone(barber.phone) : "(11) 99999-8888"}
+                    </span>
                   </div>
                 </div>
+
               </div>
             </div>
 
-            {/* FLUXO PASSO A PASSO COM ALTO CONTRASTE */}
+            {/* FLUXO PASSO A PASSO COM GRID ASSIMÉTRICO */}
             <div id="fluxo-agendamento" className="space-y-10 pt-4">
-              {/* PASSO 1: ESCOLHER SERVIÇO */}
-              <section className="space-y-4 animate-vintage-fade">
-                <div className="relative flex items-center justify-between pb-1 border-b border-[#36271a]">
-                  <div className="flex items-baseline gap-3">
-                    <span className="step-watermark text-4xl sm:text-5xl text-[#d4af37]/35 font-black">01</span>
+              {/* PASSO 1: ESCOLHER SERVIÇO COM VARIAÇÃO VISUAL ORGÂNICA */}
+              <section className="space-y-5 animate-vintage-fade">
+                <div className="relative flex items-center justify-between pb-2 border-b-2 border-[#382618]">
+                  <div className="flex items-baseline gap-3.5">
+                    <span className="font-cinzel text-4xl sm:text-5xl text-[#d4af37]/35 font-black">
+                      01
+                    </span>
                     <div>
-                      <h3 className="font-condensed text-2xl sm:text-3xl font-black text-white tracking-wider uppercase">
+                      <h3 className="font-oswald text-2xl sm:text-3xl font-bold text-[#f5ede0] tracking-wider uppercase">
                         Escolha o Serviço
                       </h3>
-                      <p className="text-xs text-[#c4b5a5] font-oswald uppercase tracking-wide">
-                        Selecione o corte ou procedimento na bancada
+                      <p className="text-xs text-[#b8aba0] font-condensed tracking-widest uppercase">
+                        Procedimentos executados na bancada do Wesley
                       </p>
                     </div>
                   </div>
 
                   {selectedService && (
-                    <span className="text-xs sm:text-sm text-[#f5c542] font-bold border border-[#8a652a] px-3 py-1 rounded bg-[#22160d]">
-                      {selectedService.name}
-                    </span>
+                    <div className="hidden sm:inline-flex items-center gap-1.5 text-xs text-[#f3d898] font-bold border border-[#7d5724] px-3 py-1 bg-[#1a120c]">
+                      <span>✓ SELECIONADO:</span>
+                      <span className="text-white">{selectedService.name}</span>
+                    </div>
                   )}
                 </div>
 
+                {/* GRID ASSIMÉTRICO: COMBO EXPANDIDO + SERVIÇOS TRADICIONAIS VARIADOS */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {services.map((svc) => {
                     const isSelected = selectedService?.id === svc.id;
+                    const isCombo = svc.name.toLowerCase().includes("combo") || (svc.name.toLowerCase().includes("cabelo") && svc.name.toLowerCase().includes("barba"));
+                    const isQuick = svc.name.toLowerCase().includes("acabamento") || svc.name.toLowerCase().includes("pezinho");
+
+                    // CASO 1: COMBO COMPLETO — DESTAQUE EXPANDIDO (COL-SPAN TOTAL)
+                    if (isCombo) {
+                      return (
+                        <div
+                          key={svc.id}
+                          onClick={() => setSelectedService(svc)}
+                          className={`col-span-1 sm:col-span-2 p-6 cursor-pointer transition-all duration-150 relative text-left ${
+                            isSelected
+                              ? "bg-[#22160e] border-2 border-[#d4af37] shadow-[6px_6px_0px_#5c381e]"
+                              : "bg-[#140f0c] border border-[#4a3424] hover:border-[#8f662b] hover:bg-[#1c140f]"
+                          }`}
+                        >
+                          {/* Etiqueta costurada artesanal no topo */}
+                          <div className="absolute -top-3 left-6 px-3 py-0.5 bg-[#822424] border border-[#d4af37] text-[10px] font-condensed tracking-[0.2em] font-bold text-white uppercase shadow-[2px_2px_0px_#000]">
+                            ★ O Mais Pedido da Bancada ★
+                          </div>
+
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 mt-1">
+                            <div className="space-y-2 max-w-lg">
+                              <div className="flex items-center gap-3">
+                                <div className="p-2.5 bg-[#0b0907] border border-[#5e422c] text-[#d4af37]">
+                                  <VintageRazorIcon className="w-6 h-6" />
+                                </div>
+                                <div>
+                                  <h4 className="font-oswald text-xl sm:text-2xl font-bold text-white uppercase tracking-wide">
+                                    {svc.name}
+                                  </h4>
+                                  <span className="inline-flex items-center gap-1.5 text-xs text-[#d4af37] font-medium">
+                                    <VintagePocketWatchIcon className="w-3.5 h-3.5" />
+                                    {svc.duration} minutos de atendimento completo
+                                  </span>
+                                </div>
+                              </div>
+
+                              <p className="text-xs sm:text-sm text-[#c8b6a4] leading-relaxed">
+                                {svc.description || "A experiência completa: corte com tesoura e máquina + barba terapia com toalha aquecida e navalha."}
+                              </p>
+                            </div>
+
+                            {/* Bloco de Preço e Seleção */}
+                            <div className="flex sm:flex-col items-center sm:items-end justify-between border-t sm:border-t-0 border-[#332215] pt-3 sm:pt-0 shrink-0">
+                              <span className="font-serif-vintage text-3xl sm:text-4xl font-black text-[#f3d898]">
+                                {formatCurrency(svc.price)}
+                              </span>
+                              <span
+                                className={`mt-2 px-4 py-1.5 text-xs font-condensed font-bold tracking-widest uppercase border transition-all ${
+                                  isSelected
+                                    ? "bg-[#d4af37] text-[#0d0a07] border-[#fff1bd] shadow-[2px_2px_0px_#000]"
+                                    : "bg-[#24170e] text-[#d4af37] border-[#684920]"
+                                }`}
+                              >
+                                {isSelected ? "HORÁRIO SELECIONADO ✓" : "ESCOLHER ESTE"}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    }
+
+                    // CASO 2: SERVIÇOS INDIVIDUAIS E EXPRESS
                     return (
                       <div
                         key={svc.id}
                         onClick={() => setSelectedService(svc)}
-                        className={`p-5 rounded-xl cursor-pointer transition-all duration-200 text-left flex flex-col justify-between relative shadow-lg ${
+                        className={`p-5 cursor-pointer transition-all duration-150 flex flex-col justify-between relative ${
+                          isQuick ? "border-dashed border-[#4a3424]" : "border-[#3d2b1d]"
+                        } ${
                           isSelected
-                            ? "bg-[#251a11] border-2 border-[#f5c542] shadow-2xl shadow-black ring-2 ring-[#f5c542]/20"
-                            : "bg-[#18130f] border border-[#4a3625] hover:border-[#8a652a] hover:bg-[#201813]"
+                            ? "bg-[#22160e] border-2 border-[#d4af37] shadow-[4px_4px_0px_#5c381e]"
+                            : "bg-[#130f0c] border hover:border-[#7c5625] hover:bg-[#1a130f]"
                         }`}
                       >
                         <div>
-                          <div className="flex items-start justify-between gap-3 mb-2">
-                            <div className="flex items-center gap-3">
-                              <div className="p-2.5 rounded-lg bg-[#0e0b08] border border-[#5a422d] shrink-0">
+                          <div className="flex items-start justify-between gap-2 mb-2.5">
+                            <div className="flex items-center gap-2.5">
+                              <div className="p-2 bg-[#0a0806] border border-[#4a3424] text-[#d4af37] shrink-0">
                                 {getServiceIcon(svc.name)}
                               </div>
-                              <h4 className="font-oswald font-bold text-white text-base sm:text-lg leading-snug uppercase tracking-wide">
+                              <h4 className="font-oswald text-base sm:text-lg font-bold text-white uppercase tracking-wider">
                                 {svc.name}
                               </h4>
                             </div>
-                            <span className="text-[#f5c542] font-extrabold text-lg sm:text-xl shrink-0 font-serif-vintage">
+
+                            <span className="font-serif-vintage text-xl font-bold text-[#d4af37] shrink-0">
                               {formatCurrency(svc.price)}
                             </span>
                           </div>
 
                           {svc.description && (
-                            <p className="text-xs sm:text-sm text-[#d4c7b8] line-clamp-2 my-2.5 pl-0.5 leading-relaxed">
+                            <p className="text-xs text-[#b8aba0] line-clamp-2 mb-4 leading-relaxed pl-1">
                               {svc.description}
                             </p>
                           )}
                         </div>
 
-                        <div className="flex items-center justify-between text-xs pt-3 border-t border-[#36271a] mt-2.5 text-[#a89785]">
-                          <span className="inline-flex items-center gap-1.5 font-semibold text-white">
-                            <Clock className="w-4 h-4 text-[#f5c542]" />
-                            {svc.duration} minutos
+                        <div className="flex items-center justify-between text-xs pt-3 border-t border-[#26190f] text-[#8e7e70]">
+                          <span className="inline-flex items-center gap-1.5 font-medium">
+                            <VintagePocketWatchIcon className="w-3.5 h-3.5 text-[#d4af37]" />
+                            {svc.duration} min
                           </span>
+
                           <span
-                            className={`text-xs font-condensed font-black uppercase tracking-wider px-3 py-1 rounded ${
+                            className={`text-[11px] font-condensed font-bold tracking-wider px-2.5 py-0.5 border ${
                               isSelected
-                                ? "bg-[#f5c542] text-black"
-                                : "text-[#f5c542] bg-[#22160d] border border-[#685023]"
+                                ? "bg-[#d4af37] text-black border-[#ffe394]"
+                                : "bg-[#1c130d] text-[#cfba95] border-[#443021]"
                             }`}
                           >
-                            {isSelected ? "SELECIONADO ✓" : "SELECIONAR"}
+                            {isSelected ? "SELECIONADO" : "SELECIONAR"}
                           </span>
                         </div>
                       </div>

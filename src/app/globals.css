@@ -178,3 +178,36 @@ body {
 .animate-vintage-fade-delay-3 {
   animation: vintageFadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.24s backwards;
 }
+
+/* Camada de Grão Analógico (Noise Texture de filme fotográfico e papel envelhecido) */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Botão de metal dourado com acabamento artesanal e sombra física dura */
+.btn-artisan-gold {
+  background: linear-gradient(180deg, #f0d588 0%, #d4af37 50%, #9e751d 100%);
+  border: 2px solid #fff1c2;
+  box-shadow: 4px 4px 0px #5c381e, 8px 8px 0px #000000;
+  transition: transform 0.12s ease-out, box-shadow 0.12s ease-out;
+}
+
+.btn-artisan-gold:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #7c4c2a, 10px 10px 0px #000000;
+}
+
+.btn-artisan-gold:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #5c381e;
+}
+
