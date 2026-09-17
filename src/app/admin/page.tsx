@@ -28,6 +28,7 @@ import {
   Download,
 } from "lucide-react";
 import BarberPole from "@/components/BarberPole";
+import BarberEmblem from "@/components/BarberEmblem";
 import { formatCurrency, maskPhone, formatDateToBR } from "@/lib/utils";
 
 interface Service {
@@ -507,34 +508,34 @@ export default function AdminDashboardPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0c0e12] text-[#f1f5f9] flex flex-col">
-      {/* Faixa superior no estilo Barber Pole */}
-      <div className="h-1.5 w-full barber-pole-animated"></div>
+    <div className="min-h-screen bg-[#0b0907] text-[#f5ede0] flex flex-col selection:bg-[#d4af37] selection:text-[#0a0a0b]">
+      {/* Friso Clássico Superior de Madeira Nobre e Ouro Velho (mesmo da landing page) */}
+      <div className="h-2 w-full vintage-trim"></div>
 
       {/* Toast flutuante */}
       {toastMessage && (
         <div
           className={`fixed top-4 right-4 z-50 py-2.5 px-4 rounded-xl shadow-xl text-sm font-medium border flex items-center gap-2 animate-in fade-in slide-in-from-top-4 ${
             toastMessage.type === "success"
-              ? "bg-emerald-950/90 text-emerald-200 border-emerald-500/40"
-              : "bg-rose-950/90 text-rose-200 border-rose-500/40"
+              ? "bg-[#142214]/95 text-[#9ed487] border-[#385628]"
+              : "bg-[#271315]/95 text-[#e58a8d] border-[#5a2529]"
           }`}
         >
           {toastMessage.type === "success" ? (
-            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+            <CheckCircle2 className="w-4 h-4 text-[#86bf6c]" />
           ) : (
-            <AlertCircle className="w-4 h-4 text-rose-400" />
+            <AlertCircle className="w-4 h-4 text-[#e58a8d]" />
           )}
           <span>{toastMessage.text}</span>
         </div>
       )}
 
-      {/* MODAL DE CONFIRMAÇÃO ESTILIZADO (Substitui confirm nativo do navegador) */}
+      {/* MODAL DE CONFIRMAÇÃO ESTILIZADO */}
       {confirmDialog.isOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in">
-          <div className="w-full max-w-md bg-[#161210] border-2 border-[#5a422d] rounded-2xl p-6 sm:p-7 shadow-2xl space-y-5 text-left relative animate-in zoom-in-95 duration-150">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-in fade-in">
+          <div className="w-full max-w-md bg-[#16120e] border-2 border-[#5a422d] p-6 sm:p-7 shadow-[0_20px_60px_rgba(0,0,0,0.95)] space-y-5 text-left relative animate-in zoom-in-95 duration-150">
             <div className="flex items-start gap-3.5">
-              <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-400 shrink-0">
+              <div className="p-3 bg-[#261416] border border-[#5a2529] text-[#e58a8d] shrink-0">
                 <AlertCircle className="w-6 h-6" />
               </div>
               <div className="space-y-1 pr-2">
@@ -551,7 +552,7 @@ export default function AdminDashboardPage() {
               <button
                 type="button"
                 onClick={() => setConfirmDialog((prev) => ({ ...prev, isOpen: false }))}
-                className="py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider text-[#c4b5a5] hover:text-white hover:bg-[#251b14] border border-[#4a3625] transition-colors cursor-pointer"
+                className="py-2.5 px-4 text-xs font-oswald font-bold uppercase tracking-wider text-[#c4b5a5] hover:text-white hover:bg-[#251b14] border border-[#4a3625] transition-colors cursor-pointer"
               >
                 Voltar
               </button>
@@ -561,7 +562,7 @@ export default function AdminDashboardPage() {
                   confirmDialog.onConfirm();
                   setConfirmDialog((prev) => ({ ...prev, isOpen: false }));
                 }}
-                className="py-2.5 px-5 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-rose-600 hover:bg-rose-500 shadow-lg shadow-rose-950/40 transition-all cursor-pointer"
+                className="py-2.5 px-5 text-xs font-oswald font-bold uppercase tracking-wider text-[#0d0a08] bg-gradient-to-b from-[#e5c158] via-[#d4af37] to-[#aa8022] border border-[#fff3cc] shadow-[2px_2px_0px_#000] hover:brightness-110 transition-all cursor-pointer"
               >
                 {confirmDialog.confirmText || "Confirmar"}
               </button>
@@ -570,36 +571,45 @@ export default function AdminDashboardPage() {
         </div>
       )}
 
-      {/* Header Administrativo Retrô */}
-      <header className="border-b border-[#222a3d] bg-[#11141c] sticky top-0 z-40">
+      {/* Header Administrativo Unificado com Brasão BarberPro */}
+      <header className="border-b border-[#36271a] bg-[#110e0c]/95 backdrop-blur-md sticky top-0 z-40 shadow-2xl">
         <div className="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <BarberPole size="sm" />
+          
+          {/* Brasão Oficial + Identidade Wesley EST. 2024 */}
+          <div className="flex items-center gap-3.5">
+            <BarberEmblem size={42} />
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="font-extrabold text-base uppercase text-white font-serif tracking-tight">
+                <span className="font-condensed text-2xl sm:text-3xl font-black uppercase text-white tracking-wider leading-none">
                   Wesley
-                </h1>
-                <span className="text-[10px] uppercase font-black tracking-wider px-2 py-0.5 rounded bg-red-600/20 text-red-400 border border-red-500/30">
-                  Painel de Controle
+                </span>
+                <span className="text-[10px] uppercase font-cinzel font-bold tracking-widest px-2 py-0.5 bg-[#24170e] text-[#f3d898] border border-[#6b4e2a]">
+                  EST. 2024
+                </span>
+                <span className="hidden sm:inline-block text-[10px] uppercase font-condensed font-bold tracking-wider px-2 py-0.5 bg-[#1b140f] text-[#d4af37] border border-[#523b26]">
+                  Bancada Master
                 </span>
               </div>
+              <p className="text-[11px] text-[#b8aba0] font-serif-vintage italic mt-0.5">
+                Painel de Controle • Gestão da Barbearia
+              </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          {/* Ações do Topo */}
+          <div className="flex items-center gap-2.5">
             <Link
               href="/"
               target="_blank"
-              className="flex items-center gap-1.5 text-xs text-zinc-300 hover:text-white py-1.5 px-3 rounded-lg border border-zinc-700/80 bg-[#161b26] transition-colors"
+              className="flex items-center gap-1.5 text-xs text-[#f3d898] hover:text-white py-2 px-3.5 border border-[#6b4e2a] bg-[#1a130e] hover:bg-[#291b12] font-semibold transition-all shadow-sm"
             >
-              <ExternalLink className="w-3.5 h-3.5 text-red-400" />
+              <ExternalLink className="w-3.5 h-3.5 text-[#d4af37]" />
               <span>Ver Site Público</span>
             </Link>
 
             <button
               onClick={handleLogout}
-              className="flex items-center gap-1.5 text-xs text-rose-400 hover:text-rose-300 py-1.5 px-3 rounded-lg border border-rose-900/40 bg-rose-950/20 transition-colors"
+              className="flex items-center gap-1.5 text-xs text-[#df8286] hover:text-rose-200 py-2 px-3.5 border border-[#4d1f22] bg-[#241113] hover:bg-[#381619] font-semibold transition-all cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>Sair</span>
@@ -607,53 +617,53 @@ export default function AdminDashboardPage() {
           </div>
         </div>
 
-        {/* Abas de Navegação */}
-        <div className="max-w-6xl mx-auto px-4 flex gap-1 border-t border-zinc-800/80 overflow-x-auto">
+        {/* Abas de Navegação com Destaque Ouro Velho */}
+        <div className="max-w-6xl mx-auto px-4 flex gap-1 border-t border-[#26190f] overflow-x-auto scrollbar-none">
           <button
             onClick={() => setCurrentTab("agenda")}
-            className={`py-3 px-4 text-xs font-bold uppercase tracking-wider border-b-2 flex items-center gap-2 transition-colors shrink-0 ${
+            className={`py-3 px-4 text-xs font-oswald uppercase tracking-wider border-b-2 flex items-center gap-2 transition-all shrink-0 cursor-pointer ${
               currentTab === "agenda"
-                ? "border-red-600 text-red-400"
-                : "border-transparent text-zinc-400 hover:text-zinc-200"
+                ? "border-[#d4af37] text-[#f3d898] font-bold bg-[#1a140f]/70"
+                : "border-transparent text-[#9c8b7c] hover:text-[#e8d8c8] hover:bg-[#16100c]/40"
             }`}
           >
-            <CalendarIcon className="w-4 h-4" />
+            <CalendarIcon className="w-4 h-4 text-[#d4af37]" />
             <span>Agenda & Clientes</span>
           </button>
 
           <button
             onClick={() => setCurrentTab("servicos")}
-            className={`py-3 px-4 text-xs font-bold uppercase tracking-wider border-b-2 flex items-center gap-2 transition-colors shrink-0 ${
+            className={`py-3 px-4 text-xs font-oswald uppercase tracking-wider border-b-2 flex items-center gap-2 transition-all shrink-0 cursor-pointer ${
               currentTab === "servicos"
-                ? "border-red-600 text-red-400"
-                : "border-transparent text-zinc-400 hover:text-zinc-200"
+                ? "border-[#d4af37] text-[#f3d898] font-bold bg-[#1a140f]/70"
+                : "border-transparent text-[#9c8b7c] hover:text-[#e8d8c8] hover:bg-[#16100c]/40"
             }`}
           >
-            <Scissors className="w-4 h-4" />
+            <Scissors className="w-4 h-4 text-[#d4af37]" />
             <span>Serviços & Preços</span>
           </button>
 
           <button
             onClick={() => setCurrentTab("disponibilidade")}
-            className={`py-3 px-4 text-xs font-bold uppercase tracking-wider border-b-2 flex items-center gap-2 transition-colors shrink-0 ${
+            className={`py-3 px-4 text-xs font-oswald uppercase tracking-wider border-b-2 flex items-center gap-2 transition-all shrink-0 cursor-pointer ${
               currentTab === "disponibilidade"
-                ? "border-red-600 text-red-400"
-                : "border-transparent text-zinc-400 hover:text-zinc-200"
+                ? "border-[#d4af37] text-[#f3d898] font-bold bg-[#1a140f]/70"
+                : "border-transparent text-[#9c8b7c] hover:text-[#e8d8c8] hover:bg-[#16100c]/40"
             }`}
           >
-            <Clock className="w-4 h-4" />
+            <Clock className="w-4 h-4 text-[#d4af37]" />
             <span>Horários & Bloqueios</span>
           </button>
 
           <button
             onClick={() => setCurrentTab("configuracoes")}
-            className={`py-3 px-4 text-xs font-bold uppercase tracking-wider border-b-2 flex items-center gap-2 transition-colors shrink-0 ${
+            className={`py-3 px-4 text-xs font-oswald uppercase tracking-wider border-b-2 flex items-center gap-2 transition-all shrink-0 cursor-pointer ${
               currentTab === "configuracoes"
-                ? "border-red-600 text-red-400"
-                : "border-transparent text-zinc-400 hover:text-zinc-200"
+                ? "border-[#d4af37] text-[#f3d898] font-bold bg-[#1a140f]/70"
+                : "border-transparent text-[#9c8b7c] hover:text-[#e8d8c8] hover:bg-[#16100c]/40"
             }`}
           >
-            <ShieldCheck className="w-4 h-4" />
+            <ShieldCheck className="w-4 h-4 text-[#d4af37]" />
             <span>Regras & Segurança</span>
           </button>
         </div>
@@ -664,76 +674,118 @@ export default function AdminDashboardPage() {
         {/* ================= ABA 1: AGENDA ================= */}
         {currentTab === "agenda" && (
           <div className="space-y-6">
-            {/* Cards de Métricas */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-              <div className="bg-[#121622] border border-[#222a3d] rounded-xl p-4">
-                <div className="flex items-center justify-between text-zinc-400 mb-1">
-                  <span className="text-xs font-semibold uppercase tracking-wider">Faturamento</span>
-                  <DollarSign className="w-4 h-4 text-emerald-400" />
+            {/* Cards de Métricas com Hierarquia Real e Paleta Preto/Dourado */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              
+              {/* CARD HERO: FATURAMENTO (CARD ÂNCORA EM COURO E OURO) */}
+              <div className="relative bg-gradient-to-br from-[#1f150e] via-[#140e0a] to-[#0d0907] border-2 border-[#d4af37] p-5 shadow-[4px_4px_0px_#422b19] sm:col-span-2 lg:col-span-1">
+                <div className="absolute inset-1 border border-[#d4af37]/20 pointer-events-none" />
+                
+                <div className="flex items-center justify-between text-[#d4af37] mb-2">
+                  <span className="text-[11px] font-condensed font-bold uppercase tracking-[0.2em] text-[#e8c872]">
+                    Faturamento
+                  </span>
+                  <div className="w-7 h-7 bg-[#2e1d11] border border-[#d4af37]/60 flex items-center justify-center shadow-inner">
+                    <span className="font-cinzel text-xs font-bold text-[#f3d898]">R$</span>
+                  </div>
                 </div>
-                <div className="text-xl font-black text-white">
+
+                <div className="text-2xl sm:text-3xl font-black font-serif-vintage text-[#fef9f0] tracking-tight mt-1">
                   {formatCurrency(stats.revenue)}
                 </div>
-                <p className="text-[11px] text-zinc-500 mt-1">Previsto no período</p>
+                
+                <div className="flex items-center justify-between mt-2 pt-2 border-t border-[#3d2b1d]">
+                  <p className="text-[11px] text-[#baa490] font-medium">Previsto no período</p>
+                  <span className="text-[10px] font-cinzel font-bold text-[#d4af37] uppercase">
+                    {stats.confirmed} Cortes
+                  </span>
+                </div>
               </div>
 
-              <div className="bg-[#121622] border border-[#222a3d] rounded-xl p-4">
-                <div className="flex items-center justify-between text-zinc-400 mb-1">
-                  <span className="text-xs font-semibold uppercase tracking-wider">Total Clientes</span>
-                  <Users className="w-4 h-4 text-blue-400" />
+              {/* CARD 2: TOTAL CLIENTES */}
+              <div className="bg-[#140f0c] border border-[#3d2b1d] p-5 relative shadow-[2px_2px_0px_#000]">
+                <div className="flex items-center justify-between text-[#a89582] mb-2">
+                  <span className="text-[11px] font-condensed font-bold uppercase tracking-[0.18em]">
+                    Total Clientes
+                  </span>
+                  <div className="p-1.5 bg-[#1f1610] border border-[#4a3424] text-[#d4af37]">
+                    <Users className="w-4 h-4" />
+                  </div>
                 </div>
-                <div className="text-xl font-black text-white">{stats.total}</div>
-                <p className="text-[11px] text-zinc-500 mt-1">Neste filtro</p>
+                <div className="text-2xl font-black font-oswald text-white tracking-wide">
+                  {stats.total}
+                </div>
+                <p className="text-[11px] text-[#8c7a6b] mt-2 pt-2 border-t border-[#24170e]">
+                  Registrados no filtro
+                </p>
               </div>
 
-              <div className="bg-[#121622] border border-[#222a3d] rounded-xl p-4">
-                <div className="flex items-center justify-between text-zinc-400 mb-1">
-                  <span className="text-xs font-semibold uppercase tracking-wider">Confirmados</span>
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+              {/* CARD 3: CONFIRMADOS NA CADEIRA */}
+              <div className="bg-[#140f0c] border border-[#3d2b1d] p-5 relative shadow-[2px_2px_0px_#000]">
+                <div className="flex items-center justify-between text-[#a89582] mb-2">
+                  <span className="text-[11px] font-condensed font-bold uppercase tracking-[0.18em]">
+                    Confirmados
+                  </span>
+                  <div className="p-1.5 bg-[#172013] border border-[#374e2d] text-[#86bf6c]">
+                    <CheckCircle2 className="w-4 h-4" />
+                  </div>
                 </div>
-                <div className="text-xl font-black text-emerald-400">{stats.confirmed}</div>
-                <p className="text-[11px] text-zinc-500 mt-1">Aguardando na cadeira</p>
+                <div className="text-2xl font-black font-oswald text-[#a4d48f] tracking-wide">
+                  {stats.confirmed}
+                </div>
+                <p className="text-[11px] text-[#8c7a6b] mt-2 pt-2 border-t border-[#24170e]">
+                  Aguardando na cadeira
+                </p>
               </div>
 
-              <div className="bg-[#121622] border border-[#222a3d] rounded-xl p-4">
-                <div className="flex items-center justify-between text-zinc-400 mb-1">
-                  <span className="text-xs font-semibold uppercase tracking-wider">Cancelados</span>
-                  <XCircle className="w-4 h-4 text-rose-400" />
+              {/* CARD 4: HORÁRIOS LIBERADOS / CANCELADOS */}
+              <div className="bg-[#140f0c] border border-[#3d2b1d] p-5 relative shadow-[2px_2px_0px_#000]">
+                <div className="flex items-center justify-between text-[#a89582] mb-2">
+                  <span className="text-[11px] font-condensed font-bold uppercase tracking-[0.18em]">
+                    Cancelados
+                  </span>
+                  <div className="p-1.5 bg-[#241415] border border-[#522527] text-[#d87c80]">
+                    <XCircle className="w-4 h-4" />
+                  </div>
                 </div>
-                <div className="text-xl font-black text-rose-400">{stats.cancelled}</div>
-                <p className="text-[11px] text-zinc-500 mt-1">Horários liberados</p>
+                <div className="text-2xl font-black font-oswald text-[#d87c80] tracking-wide">
+                  {stats.cancelled}
+                </div>
+                <p className="text-[11px] text-[#8c7a6b] mt-2 pt-2 border-t border-[#24170e]">
+                  Horários liberados
+                </p>
               </div>
             </div>
 
-            {/* Filtro de Período */}
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-1.5 bg-[#121622] border border-[#222a3d] p-1 rounded-xl">
+            {/* Filtro de Período & Exportação */}
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <div className="flex items-center gap-1.5 bg-[#140f0c] border border-[#382618] p-1 shadow-[2px_2px_0px_#000]">
                 <button
                   onClick={() => setPeriod("today")}
-                  className={`py-1.5 px-3 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors ${
+                  className={`py-1.5 px-3.5 text-xs font-oswald uppercase tracking-wider transition-all cursor-pointer ${
                     period === "today"
-                      ? "bg-red-600 text-white shadow-md shadow-red-950/40"
-                      : "text-zinc-400 hover:text-white"
+                      ? "bg-[#291b11] text-[#f3d898] border border-[#7d5628] font-bold shadow-sm"
+                      : "text-[#9c8b7c] hover:text-white"
                   }`}
                 >
                   Hoje
                 </button>
                 <button
                   onClick={() => setPeriod("week")}
-                  className={`py-1.5 px-3 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors ${
+                  className={`py-1.5 px-3.5 text-xs font-oswald uppercase tracking-wider transition-all cursor-pointer ${
                     period === "week"
-                      ? "bg-red-600 text-white shadow-md shadow-red-950/40"
-                      : "text-zinc-400 hover:text-white"
+                      ? "bg-[#291b11] text-[#f3d898] border border-[#7d5628] font-bold shadow-sm"
+                      : "text-[#9c8b7c] hover:text-white"
                   }`}
                 >
                   Esta Semana
                 </button>
                 <button
                   onClick={() => setPeriod("all")}
-                  className={`py-1.5 px-3 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors ${
+                  className={`py-1.5 px-3.5 text-xs font-oswald uppercase tracking-wider transition-all cursor-pointer ${
                     period === "all"
-                      ? "bg-red-600 text-white shadow-md shadow-red-950/40"
-                      : "text-zinc-400 hover:text-white"
+                      ? "bg-[#291b11] text-[#f3d898] border border-[#7d5628] font-bold shadow-sm"
+                      : "text-[#9c8b7c] hover:text-white"
                   }`}
                 >
                   Todos
@@ -745,9 +797,9 @@ export default function AdminDashboardPage() {
                   href="/api/admin/reports/export?type=bookings"
                   download
                   title="Baixar histórico completo de agendamentos e faturamento em CSV/Excel"
-                  className="flex items-center gap-1.5 text-xs text-zinc-300 hover:text-white bg-[#141824] hover:bg-[#1a2030] border border-zinc-700/80 py-1.5 px-3 rounded-lg transition-colors font-bold"
+                  className="flex items-center gap-1.5 text-xs text-[#d8c7b5] hover:text-white bg-[#1a130e] hover:bg-[#261b14] border border-[#4a3424] py-2 px-3.5 font-bold transition-all shadow-[2px_2px_0px_#000]"
                 >
-                  <Download className="w-3.5 h-3.5 text-emerald-400" />
+                  <Download className="w-3.5 h-3.5 text-[#d4af37]" />
                   <span className="hidden sm:inline">Exportar Cortes (CSV)</span>
                   <span className="sm:hidden">Cortes CSV</span>
                 </a>
@@ -756,9 +808,9 @@ export default function AdminDashboardPage() {
                   href="/api/admin/reports/export?type=clients"
                   download
                   title="Baixar lista consolidada de clientes e gastos em CSV/Excel"
-                  className="flex items-center gap-1.5 text-xs text-zinc-300 hover:text-white bg-[#141824] hover:bg-[#1a2030] border border-zinc-700/80 py-1.5 px-3 rounded-lg transition-colors font-bold"
+                  className="flex items-center gap-1.5 text-xs text-[#d8c7b5] hover:text-white bg-[#1a130e] hover:bg-[#261b14] border border-[#4a3424] py-2 px-3.5 font-bold transition-all shadow-[2px_2px_0px_#000]"
                 >
-                  <Users className="w-3.5 h-3.5 text-amber-400" />
+                  <Users className="w-3.5 h-3.5 text-[#d4af37]" />
                   <span className="hidden sm:inline">Base de Clientes (CSV)</span>
                   <span className="sm:hidden">Clientes CSV</span>
                 </a>
@@ -766,7 +818,7 @@ export default function AdminDashboardPage() {
                 <button
                   onClick={() => loadBookings()}
                   disabled={loadingBookings}
-                  className="flex items-center gap-1.5 text-xs text-zinc-400 hover:text-white bg-[#141824] border border-zinc-800 py-1.5 px-3 rounded-lg transition-colors"
+                  className="flex items-center gap-1.5 text-xs text-[#b09e8d] hover:text-white bg-[#1a130e] border border-[#4a3424] py-2 px-3.5 transition-colors cursor-pointer"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${loadingBookings ? "animate-spin" : ""}`} />
                   <span>Atualizar</span>
@@ -776,16 +828,16 @@ export default function AdminDashboardPage() {
 
             {/* Lista de Agendamentos */}
             {loadingBookings ? (
-              <div className="py-16 text-center text-zinc-500 text-sm flex flex-col items-center gap-2">
-                <div className="w-6 h-6 border-2 border-red-500 border-t-transparent rounded-full animate-spin"></div>
-                <span>Carregando agenda...</span>
+              <div className="py-16 text-center text-[#9c8b7c] text-sm flex flex-col items-center gap-2">
+                <div className="w-6 h-6 border-2 border-[#d4af37] border-t-transparent rounded-full animate-spin"></div>
+                <span className="font-oswald uppercase tracking-wider text-xs">Carregando agenda...</span>
               </div>
             ) : bookings.length === 0 ? (
-              <div className="bg-[#121622] border border-[#222a3d] rounded-xl p-12 text-center text-zinc-400">
-                <CalendarIcon className="w-10 h-10 mx-auto mb-3 text-zinc-600" />
-                <p className="font-bold text-white text-base">Nenhum agendamento encontrado</p>
-                <p className="text-xs text-zinc-500 mt-1">
-                  Não há horários marcados para o filtro selecionado.
+              <div className="bg-[#140f0c] border border-[#3d2b1d] p-12 text-center text-[#9c8b7c] shadow-[2px_2px_0px_#000]">
+                <CalendarIcon className="w-10 h-10 mx-auto mb-3 text-[#5a422d]" />
+                <p className="font-bold text-white text-base font-oswald uppercase tracking-wide">Nenhum agendamento encontrado</p>
+                <p className="text-xs text-[#8c7a6b] mt-1">
+                  Não há horários marcados para o filtro selecionado na bancada.
                 </p>
               </div>
             ) : (
@@ -812,55 +864,55 @@ export default function AdminDashboardPage() {
                   return (
                     <div
                       key={b.id}
-                      className={`p-4 sm:p-5 rounded-xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+                      className={`p-4 sm:p-5 border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[2px_2px_0px_#000] ${
                         isCancelled
-                          ? "bg-[#10131a]/60 border-zinc-900 opacity-60"
+                          ? "bg-[#110d0a]/60 border-[#2d1e15] opacity-50"
                           : isCompleted
-                          ? "bg-[#111624] border-zinc-800"
-                          : "bg-[#131722] border-[#22293c] hover:border-zinc-700"
+                          ? "bg-[#120f0d] border-[#38281d]"
+                          : "bg-[#17110d] border-[#443021] hover:border-[#6e4e28]"
                       }`}
                     >
                       {/* Horário e Dados do Cliente */}
                       <div className="flex items-start gap-3.5">
-                        <div className="text-center bg-[#1a2030] border border-zinc-800 rounded-xl p-2.5 min-w-[76px]">
-                          <span className="block text-xs text-zinc-400 uppercase font-bold">
+                        <div className="text-center bg-[#0d0a08] border border-[#3d2b1d] p-2.5 min-w-[76px]">
+                          <span className="block text-xs text-[#a89582] uppercase font-bold font-oswald">
                             {dateFormatted.slice(0, 5)}
                           </span>
-                          <span className="block text-lg font-black text-red-400 mt-0.5">
+                          <span className="block text-lg font-black text-[#d4af37] mt-0.5 font-oswald">
                             {timeFormatted}
                           </span>
                         </div>
 
                         <div>
                           <div className="flex items-center gap-2">
-                            <h3 className="font-extrabold text-white text-base font-serif">{b.clientName}</h3>
+                            <h3 className="font-extrabold text-white text-base font-serif-vintage tracking-wide">{b.clientName}</h3>
                             <span
-                              className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-full ${
+                              className={`text-[10px] font-black uppercase px-2 py-0.5 border ${
                                 isCancelled
-                                  ? "bg-rose-500/10 text-rose-400 border border-rose-500/20"
+                                  ? "bg-[#2b1618] text-[#e07578] border-[#5a2729]"
                                   : isCompleted
-                                  ? "bg-sky-500/10 text-sky-400 border border-sky-500/20"
-                                  : "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
+                                  ? "bg-[#162128] text-[#74b3d8] border-[#294252]"
+                                  : "bg-[#192416] text-[#86c06a] border-[#385628]"
                               }`}
                             >
                               {isCancelled ? "Cancelado" : isCompleted ? "Concluído" : "Confirmado"}
                             </span>
                           </div>
 
-                          <p className="text-xs text-amber-400/90 font-medium mt-0.5">
+                          <p className="text-xs text-[#e8c872] font-medium mt-0.5">
                             ✂️ {b.service?.name} ({b.service?.duration} min) •{" "}
-                            <strong className="text-white">
+                            <strong className="text-white font-serif-vintage">
                               {formatCurrency(b.service?.price || 0)}
                             </strong>
                           </p>
 
                           {/* WhatsApp do Cliente */}
-                          <div className="flex items-center gap-3 mt-2 text-xs text-zinc-400">
+                          <div className="flex items-center gap-3 mt-2 text-xs">
                             <a
                               href={waUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-semibold transition-colors"
+                              className="inline-flex items-center gap-1.5 text-[#86c06a] hover:text-[#a5e088] font-semibold transition-colors"
                             >
                               <MessageSquare className="w-3.5 h-3.5" />
                               <span>{maskPhone(b.clientPhone)} (Abrir WhatsApp)</span>
@@ -868,20 +920,20 @@ export default function AdminDashboardPage() {
                           </div>
 
                           {b.notes && (
-                            <p className="text-xs text-zinc-400 italic mt-1.5 bg-zinc-900/50 p-1.5 rounded">
+                            <p className="text-xs text-[#a89582] italic mt-1.5 bg-[#0e0b08] p-1.5 border border-[#2d1e15]">
                               Nota: {b.notes}
                             </p>
                           )}
                         </div>
                       </div>
 
-                      {/* Ações */}
+                      {/* Ações (CONCLUIR e CANCELAR com acabamento sóbrio e elegante) */}
                       {!isCancelled && (
-                        <div className="flex items-center gap-2 self-end sm:self-center">
+                        <div className="flex items-center gap-2.5 self-end sm:self-center">
                           {!isCompleted && (
                             <button
                               onClick={() => handleUpdateBookingStatus(b.id, "COMPLETED")}
-                              className="py-2 px-3.5 rounded-lg text-xs font-bold uppercase tracking-wider bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 transition-colors"
+                              className="py-2 px-4 text-xs font-oswald uppercase tracking-wider bg-[#182414] hover:bg-[#23331d] text-[#9ed487] border border-[#3e5930] transition-all shadow-[2px_2px_0px_#000] cursor-pointer font-bold"
                             >
                               Concluir
                             </button>
@@ -898,7 +950,7 @@ export default function AdminDashboardPage() {
                                 onConfirm: () => handleUpdateBookingStatus(b.id, "CANCELLED"),
                               });
                             }}
-                            className="py-2 px-3.5 rounded-lg text-xs font-bold uppercase tracking-wider bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 transition-colors cursor-pointer"
+                            className="py-2 px-4 text-xs font-oswald uppercase tracking-wider bg-[#261416] hover:bg-[#381c1f] text-[#e58a8d] border border-[#5a2529] transition-all shadow-[2px_2px_0px_#000] cursor-pointer font-bold"
                           >
                             Cancelar
                           </button>
@@ -909,6 +961,70 @@ export default function AdminDashboardPage() {
                 })}
               </div>
             )}
+
+            {/* PAINEL INFERIOR DE OCUPAÇÃO & BANCADA (Aproveitando o espaço vazio) */}
+            <div className="mt-8 pt-6 border-t-2 border-[#2b1c12] grid grid-cols-1 md:grid-cols-3 gap-4">
+              {/* Box 1: Encaixe Rápido na Cadeira */}
+              <div className="bg-[#140f0c] border border-[#3d2b1d] p-5 shadow-[3px_3px_0px_#000] space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="font-oswald text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                    <Clock className="w-4 h-4 text-[#d4af37]" />
+                    Encaixe Rápido de Balcão
+                  </span>
+                  <span className="text-[10px] px-2 py-0.5 bg-[#24170e] text-[#f3d898] border border-[#6b4e2a] font-cinzel font-bold">
+                    HOJE
+                  </span>
+                </div>
+                <p className="text-xs text-[#b8aba0] leading-relaxed">
+                  Cliente chegou sem agendar? Acesse a página pública para conferir as brechas de horários calculadas em tempo real na bancada.
+                </p>
+                <Link
+                  href="/"
+                  target="_blank"
+                  className="inline-flex items-center gap-2 text-xs text-[#d4af37] hover:text-[#f8e3a8] font-oswald uppercase font-bold tracking-wider pt-1 hover:underline"
+                >
+                  <span>Ver horários livres na agenda pública</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+
+              {/* Box 2: Indicador de Eficiência */}
+              <div className="bg-[#140f0c] border border-[#3d2b1d] p-5 shadow-[3px_3px_0px_#000] space-y-3">
+                <span className="font-oswald text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                  <Scissors className="w-4 h-4 text-[#d4af37]" />
+                  Ritmo de Cadeira
+                </span>
+                <div className="flex items-baseline justify-between pt-1">
+                  <span className="text-xs text-[#8f7e70]">Tempo estimado na bancada:</span>
+                  <span className="font-oswald text-base font-bold text-[#f3d898]">
+                    {stats.confirmed * 35} min
+                  </span>
+                </div>
+                <div className="flex items-baseline justify-between pt-1 border-t border-[#24170e]">
+                  <span className="text-xs text-[#8f7e70]">Ticket médio estimado:</span>
+                  <span className="font-serif-vintage text-base font-bold text-white">
+                    {stats.confirmed > 0 ? formatCurrency(stats.revenue / stats.confirmed) : "R$ 0,00"}
+                  </span>
+                </div>
+              </div>
+
+              {/* Box 3: Regra de Tolerância e Cancelamento */}
+              <div className="bg-[#140f0c] border border-[#3d2b1d] p-5 shadow-[3px_3px_0px_#000] space-y-2.5">
+                <span className="font-oswald text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-[#d4af37]" />
+                  Política Ativa da Bancada
+                </span>
+                <p className="text-xs text-[#b8aba0] leading-relaxed">
+                  Cancelamentos automáticos online permitidos com até <strong>2h de antecedência</strong>. Vagas canceladas são reabertas instantaneamente na agenda.
+                </p>
+                <button
+                  onClick={() => setCurrentTab("configuracoes")}
+                  className="text-xs text-[#d4af37] hover:text-[#f8e3a8] font-oswald uppercase font-bold tracking-wider pt-1 hover:underline cursor-pointer block text-left"
+                >
+                  Ajustar tempo mínimo de cancelamento →
+                </button>
+              </div>
+            </div>
           </div>
         )}
 

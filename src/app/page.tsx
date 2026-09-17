@@ -543,8 +543,8 @@ export default function BookingPage() {
                   </div>
                 </div>
 
-                {/* Título de Posicionamento com Tipografia Intencional */}
-                <div className="max-w-2xl space-y-4 mb-8">
+                {/* PONTO 3: Título do Hero estritamente alinhado à esquerda com amplo respiro à direita */}
+                <div className="max-w-lg space-y-4 mb-8 text-left mr-auto">
                   <div>
                     <span className="text-xs font-oswald text-[#b89343] tracking-[0.3em] uppercase block mb-1.5">
                       Navalha Afiada • Toalha Quente • Tradição
@@ -553,61 +553,59 @@ export default function BookingPage() {
                       Corte clássico, barba na navalha e pontualidade britânica.
                     </h2>
                   </div>
-                  <p className="text-sm sm:text-base text-[#cfbeae] max-w-lg leading-relaxed font-normal">
+                  <p className="text-sm sm:text-base text-[#cfbeae] leading-relaxed font-normal">
                     Sem atrasos e sem cadeiras lotadas. Escolha seu serviço, reserve seu horário e tenha a bancada reservada exclusivamente para você com o Wesley.
                   </p>
                 </div>
 
-                {/* Tabela da Bancada / Menu Board com estética tipográfica vintage */}
-                <div className="relative max-w-xl mb-9">
-                  <div className="absolute -top-3.5 right-4 z-20 px-2.5 py-0.5 bg-[#0e0c0a] border border-[#d4af37]/60 text-[10px] font-condensed tracking-widest text-[#d4af37] uppercase shadow-[2px_2px_0px_#000]">
-                    Menu da Bancada
+                {/* PONTO 2: Tabela da Bancada com cabeçalho integrado dentro do card (sem flutuar solto por cima) */}
+                <div className="relative max-w-lg mb-9 bg-[#15100c]/95 border border-[#3d2b1d] rounded-[4px] shadow-[4px_4px_0px_#000000] overflow-hidden mr-auto">
+                  {/* Cabeçalho integrado na estrutura do card */}
+                  <div className="px-5 py-2.5 bg-[#1c140f] border-b border-[#3d2b1d] flex items-center justify-between">
+                    <span className="font-condensed text-xs font-bold tracking-[0.2em] text-[#d4af37] uppercase">
+                      Menu da Bancada
+                    </span>
+                    <span className="text-[10px] font-condensed tracking-wider uppercase text-[#a89582]">
+                      Toque para selecionar
+                    </span>
                   </div>
 
-                  <div className="bg-[#15100c]/90 border border-[#3d2b1d] p-5 sm:p-6 shadow-[6px_6px_0px_#0a0806]">
-                    <div className="space-y-3.5">
-                      {services.slice(0, 4).map((svc, idx) => (
-                        <button
-                          key={svc.id}
-                          type="button"
-                          onClick={() => scrollToBookingFlow(svc)}
-                          className="w-full flex items-baseline justify-between text-left group transition-colors cursor-pointer"
-                        >
-                          <div className="flex items-baseline gap-2 shrink-0">
-                            <span className="font-cinzel text-xs text-[#8a6834] font-bold">
-                              0{idx + 1}.
-                            </span>
-                            <span className="font-oswald text-sm sm:text-base text-[#eee3d5] group-hover:text-[#f3d898] transition-colors uppercase tracking-wider font-semibold">
-                              {svc.name}
-                            </span>
-                          </div>
-
-                          {/* Linha pontilhada conectando nome ao preço */}
-                          <span className="flex-1 mx-3 border-b border-dashed border-[#443021] group-hover:border-[#d4af37]/50 transition-colors" />
-
-                          <span className="font-serif-vintage font-black text-base sm:text-lg text-[#d4af37] group-hover:text-[#f8e3a8] transition-colors shrink-0">
-                            {formatCurrency(svc.price)}
+                  <div className="p-5 sm:p-6 space-y-3.5">
+                    {services.slice(0, 4).map((svc, idx) => (
+                      <button
+                        key={svc.id}
+                        type="button"
+                        onClick={() => scrollToBookingFlow(svc)}
+                        className="w-full flex items-baseline justify-between text-left group transition-colors cursor-pointer"
+                      >
+                        <div className="flex items-baseline gap-2 shrink-0">
+                          <span className="font-cinzel text-xs text-[#8a6834] font-bold">
+                            0{idx + 1}.
                           </span>
-                        </button>
-                      ))}
-                    </div>
+                          <span className="font-oswald text-sm sm:text-base text-[#eee3d5] group-hover:text-[#f3d898] transition-colors uppercase tracking-wider font-semibold">
+                            {svc.name}
+                          </span>
+                        </div>
+
+                        {/* Linha pontilhada conectando nome ao preço */}
+                        <span className="flex-1 mx-3 border-b border-dashed border-[#443021] group-hover:border-[#d4af37]/50 transition-colors" />
+
+                        <span className="font-serif-vintage font-black text-base sm:text-lg text-[#d4af37] group-hover:text-[#f8e3a8] transition-colors shrink-0">
+                          {formatCurrency(svc.price)}
+                        </span>
+                      </button>
+                    ))}
                   </div>
                 </div>
 
-                {/* CTA PRINCIPAL: TÁTIL COM OFFSET SHADOW E MICRO-INTERAÇÃO ANALÓGICA */}
+                {/* PONTO 1: CTA com sombra offset sólida (4px 4px 0 #000), borda 2px, cantos max 4px e deslocamento no hover */}
                 <div className="pt-1 flex flex-col sm:flex-row items-start sm:items-center gap-4">
                   <button
                     type="button"
                     onClick={() => scrollToBookingFlow()}
-                    className="relative group inline-flex items-center justify-center px-8 py-4 bg-gradient-to-b from-[#e5c158] via-[#d4af37] to-[#aa8022] text-[#0d0a07] font-oswald text-base sm:text-lg font-bold tracking-[0.16em] uppercase border-2 border-[#fff3cc] shadow-[4px_4px_0px_#5c381e,8px_8px_0px_#000000] transition-all duration-150 ease-out hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_#7c4c2a,10px_10px_0px_#000000] active:translate-x-1 active:translate-y-1 active:shadow-[1px_1px_0px_#5c381e] cursor-pointer"
+                    className="relative inline-flex items-center justify-center px-7 py-4 bg-[#d4af37] hover:bg-[#e2c158] text-[#0d0a07] font-oswald text-base sm:text-lg font-bold tracking-[0.16em] uppercase border-2 border-[#f3d898] rounded-[4px] shadow-[4px_4px_0px_#000000] transition-all duration-100 ease-out hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-[6px_6px_0px_#000000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_#000000] cursor-pointer"
                   >
-                    <span className="absolute inset-1 border border-[#6d5118]/40 pointer-events-none" />
-                    
-                    <span className="relative flex items-center gap-3">
-                      <span className="w-2 h-2 bg-[#0d0a07] rotate-45 transition-transform group-hover:rotate-90 duration-300" />
-                      <span>Garantir Meu Horário na Cadeira</span>
-                      <span className="w-2 h-2 bg-[#0d0a07] rotate-45 transition-transform group-hover:rotate-90 duration-300" />
-                    </span>
+                    <span>GARANTIR MEU HORÁRIO NA BANCADA</span>
                   </button>
 
                   <span className="text-xs text-[#a89582] font-condensed tracking-wider uppercase pl-1">
