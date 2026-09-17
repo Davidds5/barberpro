@@ -33,6 +33,7 @@ interface BookingDetails {
   };
   policy: {
     canCancel: boolean;
+    isWithinGracePeriod?: boolean;
     hoursUntilStart: number;
     minCancelHours: number;
   };
@@ -216,13 +217,19 @@ export default function CancelBookingPage({
                       <p className="font-semibold text-[#f5eedc]">
                         ℹ️ Política de Cancelamento Online
                       </p>
-                      <p>
-                        Você pode cancelar gratuitamente pelo site até{" "}
-                        <strong className="text-[#d4a24e]">
-                          {data.barber.minCancelHours} horas antes
-                        </strong>{" "}
-                        do horário (faltam aprox. {data.policy.hoursUntilStart}h).
-                      </p>
+                      {data.policy.isWithinGracePeriod ? (
+                        <p>
+                          ⚡ <strong className="text-emerald-400">Tolerância de arrependimento ativa:</strong> Como você acabou de realizar este agendamento (menos de 15 minutos), o cancelamento imediato está liberado.
+                        </p>
+                      ) : (
+                        <p>
+                          Você pode cancelar gratuitamente pelo site até{" "}
+                          <strong className="text-[#d4a24e]">
+                            {data.barber.minCancelHours} horas antes
+                          </strong>{" "}
+                          do horário (faltam aprox. {data.policy.hoursUntilStart}h).
+                        </p>
+                      )}
                     </div>
 
                     <button

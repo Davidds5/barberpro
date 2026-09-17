@@ -31,7 +31,11 @@ export async function GET(
   const timeZone = booking.barber.timezone || "America/Sao_Paulo";
   const startParts = getZonedTimeParts(booking.startTime, timeZone);
   const hoursUntilStart = getHoursDifference(booking.startTime, new Date());
-  const canCancel = booking.status === "CONFIRMED" && hoursUntilStart >= booking.barber.minCancelHours;
+  
+  // Tolerância de Arrependimento Imediato: Se criou há menos de 15 minutos, pode cancelar mesmo em cima da hora
+  const minutesSinceCreation = (Date.now() - booking.createdAt.getTime()) / (1000 * 60);
+  const isWithinGracePeriod = minutesSinceCreation <= 15;
+  const canCancel = booking.status === "CONFIRMED" && (hoursUntilStart >= booking.barber.minCancelHours || isWithinGracePeriod);
 
   const cleanPhone = (booking.barber.phone || "").replace(/\D/g, "");
   const phoneWithDDI = cleanPhone.startsWith("55") ? cleanPhone : `55${cleanPhone}`;
@@ -75,6 +79,7 @@ export async function GET(
     },
     policy: {
       canCancel,
+      isWithinGracePeriod,
       hoursUntilStart: Math.max(0, Math.round(hoursUntilStart * 10) / 10),
       minCancelHours: booking.barber.minCancelHours,
     },

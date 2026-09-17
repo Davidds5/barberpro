@@ -63,11 +63,13 @@ export async function POST(
       );
     }
 
-    // Validação estrita do prazo mínimo de cancelamento
+    // Validação de prazo: Antecedência mínima OU tolerância de arrependimento imediato (15 minutos)
     const hoursUntilStart = getHoursDifference(booking.startTime, new Date());
     const minHours = booking.barber.minCancelHours;
+    const minutesSinceCreation = (Date.now() - booking.createdAt.getTime()) / (1000 * 60);
+    const isWithinGracePeriod = minutesSinceCreation <= 15;
 
-    if (hoursUntilStart < minHours) {
+    if (!isWithinGracePeriod && hoursUntilStart < minHours) {
       const cleanPhone = (booking.barber.phone || "").replace(/\D/g, "");
       const phoneWithDDI = cleanPhone.startsWith("55") ? cleanPhone : `55${cleanPhone}`;
       const whatsappUrl = `https://wa.me/${phoneWithDDI}`;
