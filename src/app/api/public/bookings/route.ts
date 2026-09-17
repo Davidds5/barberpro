@@ -208,25 +208,25 @@ export async function POST(request: NextRequest) {
       : clientPhone;
 
     const rawMessage = [
-      `✂️ *AGENDAMENTO CONFIRMADO — ${barber.name.toUpperCase()}*`,
+      `*AGENDAMENTO CONFIRMADO — ${barber.name.toUpperCase()}*`,
       ``,
-      `👤 *Cliente:* ${result.clientName}`,
-      `📱 *Telefone:* ${formattedClientPhone}`,
+      `- *Cliente:* ${result.clientName}`,
+      `- *Telefone:* ${formattedClientPhone}`,
       ``,
-      `💈 *Serviço:* ${service.name}`,
-      `⏱️ *Duração:* ${service.duration} minutos`,
-      `💰 *Valor:* ${formattedPrice}`,
+      `- *Serviço:* ${service.name}`,
+      `- *Duração:* ${service.duration} minutos`,
+      `- *Valor:* ${formattedPrice}`,
       ``,
-      `📅 *Data:* ${formattedDate}`,
-      `⏰ *Horário:* ${time}h`,
-      notes ? `📝 *Observação:* ${notes}` : null,
+      `- *Data:* ${formattedDate}`,
+      `- *Horário:* ${time}h`,
+      notes ? `- *Observação:* ${notes}` : null,
       ``,
-      `─────────────────────────`,
-      `🔗 *Link da Reserva (Cancelar/Gerenciar):*`,
+      `-------------------------`,
+      `- *Link da Reserva (Cancelar/Gerenciar):*`,
       `${cancelLink}`,
-      `─────────────────────────`,
+      `-------------------------`,
       ``,
-      `_Agradecemos a preferência! Te aguardamos na cadeira._ 💈👊`,
+      `_Agradecemos a preferência! Te aguardamos na cadeira._`,
     ]
       .filter((line) => line !== null && line !== undefined)
       .join("\n");
