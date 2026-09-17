@@ -581,7 +581,7 @@ export default function AdminDashboardPage() {
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-condensed text-2xl sm:text-3xl font-black uppercase text-white tracking-wider leading-none">
-                  Wesley
+                  Barbearia Guga
                 </span>
                 <span className="text-[10px] uppercase font-cinzel font-bold tracking-widest px-2 py-0.5 bg-[#24170e] text-[#f3d898] border border-[#6b4e2a]">
                   EST. 2024

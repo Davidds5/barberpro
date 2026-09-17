@@ -10,14 +10,14 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL("https://barberpro-rose.vercel.app"),
   title: {
-    default: "✂️ Wesley Barber | Barbearia na Vila Bancária - São Paulo (Agendamento Online)",
-    template: "%s | Wesley Barber",
+    default: "✂️ Barbearia Guga | Cortes & Barba na Vila Bancária - SP (Agendamento Online)",
+    template: "%s | Barbearia Guga",
   },
   description:
-    "Av. Principal, 1000 — Centro, São Paulo. Cortes degradê de alta precisão, barba na navalha com toalha quente e atendimento com hora marcada sem filas. WhatsApp: (11) 99999-8888.",
+    "Barbearia Guga — Av. Principal, 1000 — Centro, São Paulo. Cortes degradê de alta precisão, barba na navalha com toalha quente e atendimento com hora marcada sem filas. WhatsApp: (11) 99999-8888.",
   keywords: [
-    "Wesley Barber",
-    "barbearia vila bancaria",
+    "Barbearia Guga",
+    "barbearia sao paulo",
     "barbeiro sao paulo",
     "barbearia sao paulo",
     "corte de cabelo masculino vila bancaria",
@@ -26,22 +26,24 @@ export const metadata: Metadata = {
     "agendamento barbearia sao paulo",
     "barbeiro zona leste",
   ],
-  authors: [{ name: "Wesley Barber" }],
-  creator: "Wesley Barber",
+  authors: [{ name: "Barbearia Guga" }],
+  creator: "Barbearia Guga",
   openGraph: {
     type: "website",
     locale: "pt_BR",
     url: "https://barberpro-rose.vercel.app",
-    siteName: "Wesley Barber",
-    title: "✂️ Wesley Barber — Barbearia na Vila Bancária, São Paulo",
+    siteName: "Barbearia Guga",
+    title: "✂️ Barbearia Guga — Barbearia na Vila Bancária, São Paulo",
     description:
       "Av. Principal, 1000 — Centro. Agende seu corte ou barba na navalha em 1 minuto sem filas. WhatsApp: (11) 99999-8888.",
+    images: ["/images/logo-guga-gold.png"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "✂️ Wesley Barber — Barbearia na Vila Bancária, São Paulo",
+    title: "✂️ Barbearia Guga — Barbearia na Vila Bancária, São Paulo",
     description:
       "Av. Principal, 1000 — Centro. Cortes e barba com hora marcada sem filas. WhatsApp: (11) 99999-8888.",
+    images: ["/images/logo-guga-gold.png"],
   },
 };
 
@@ -60,8 +62,8 @@ export default function RootLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BarberShop",
-    name: "Wesley Barber",
-    image: "https://barberpro-rose.vercel.app/images/barber-action.jpg",
+    name: "Barbearia Guga",
+    image: "https://barberpro-rose.vercel.app/images/logo-guga-gold.png",
     telephone: "+55-11-94008-9101",
     url: "https://barberpro-rose.vercel.app",
     address: {

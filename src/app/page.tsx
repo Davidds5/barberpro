@@ -397,11 +397,11 @@ export default function BookingPage() {
       >
         <div className="max-w-4xl mx-auto px-3 sm:px-4 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-            <BarberEmblem size={isScrolled ? 32 : 38} />
+            <BarberEmblem size={isScrolled ? 36 : 44} />
             <div className="min-w-0">
               <div className="flex items-center gap-1.5 sm:gap-2">
                 <span className="font-condensed text-lg sm:text-2xl md:text-3xl font-black tracking-wider text-white uppercase leading-none truncate">
-                  {barber?.name || "Wesley"}
+                  Barbearia Guga
                 </span>
                 <span className="hidden sm:inline-block text-[10px] font-oswald tracking-widest px-2 py-0.5 border border-[#8a652a] bg-[#24170e] text-[#f5c542] uppercase rounded font-bold">
                   EST. 2024
@@ -1089,7 +1089,7 @@ export default function BookingPage() {
       {/* Footer com acabamento rústico */}
       <footer className="border-t border-[#36271a] bg-[#0c0a08] py-8 text-center text-xs text-[#a89785] mt-16">
         <div className="max-w-4xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p>© {new Date().getFullYear()} {barber?.name || "Wesley"} — Cortes Masculinos & Atendimento com Hora Marcada.</p>
+          <p>© {new Date().getFullYear()} Barbearia Guga — Cortes Masculinos & Atendimento com Hora Marcada.</p>
           <div className="flex items-center gap-5">
             <Link href="/privacidade" className="hover:text-[#f5c542] transition-colors">
               Privacidade & LGPD
