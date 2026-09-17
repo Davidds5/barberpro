@@ -892,7 +892,7 @@ export default function AdminDashboardPage() {
                               setConfirmDialog({
                                 isOpen: true,
                                 title: "Cancelar Agendamento?",
-                                description: `Deseja realmente cancelar o agendamento de "${b.clientName}" marcado para ${b.time}? Essa ação liberará o horário na agenda pública.`,
+                                description: `Deseja realmente cancelar o agendamento de "${b.clientName}" marcado para ${timeFormatted}? Essa ação liberará o horário na agenda pública.`,
                                 confirmText: "Sim, Cancelar Agendamento",
                                 confirmVariant: "danger",
                                 onConfirm: () => handleUpdateBookingStatus(b.id, "CANCELLED"),
