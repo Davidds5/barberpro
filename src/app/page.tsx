@@ -520,40 +520,37 @@ export default function BookingPage() {
 
               {/* Conteúdo do Hero */}
               <div className="relative z-10 p-5 sm:p-8 md:p-10 space-y-6">
-                {/* Faixa superior do Hero: Badges de alto contraste */}
+                {/* Faixa superior do Hero: Badges informativos limpos */}
                 <div className="flex items-center justify-between flex-wrap gap-2.5">
-                  {/* Badge "OPEN DOOR" de alto contraste dourado */}
-                  <div className="inline-flex items-center gap-2 bg-[#f5c542] text-black font-condensed font-black px-3.5 py-1 text-xs sm:text-sm tracking-widest uppercase rounded shadow-lg">
-                    <span className="w-2 h-2 rounded-full bg-black animate-ping" />
-                    <span>OPEN DOOR • TER A SÁB 09H–20H</span>
+                  <div className="inline-flex items-center gap-2 bg-[#d4af37] text-[#0d0d0e] font-semibold px-3 py-1 text-xs rounded-md shadow-md">
+                    <span className="w-2 h-2 rounded-full bg-[#0d0d0e] animate-pulse" />
+                    <span className="tracking-wide">Terça a Sábado • 09h às 20h</span>
                   </div>
 
-                  <div className="inline-flex items-center gap-1.5 text-[#f5c542] text-xs font-oswald uppercase tracking-wider bg-[#1c140d]/95 border border-[#8a652a] px-3 py-1 rounded shadow-md font-bold">
-                    <Sparkles className="w-3.5 h-3.5 text-[#f5c542]" />
-                    <span>Sem Fila • Atendimento Exclusivo</span>
+                  <div className="inline-flex items-center gap-1.5 text-[#d4af37] text-xs font-medium bg-[#1c1510]/90 border border-[#4a3625] px-3 py-1 rounded-md">
+                    <Sparkles className="w-3.5 h-3.5 text-[#d4af37]" />
+                    <span>Atendimento individual com hora marcada</span>
                   </div>
                 </div>
 
-                {/* Wordmark condensado e impactante em bloco de alto contraste */}
+                {/* Título de Posicionamento Direto */}
                 <div className="space-y-2">
-                  <div className="inline-block bg-black/90 border-l-4 border-[#f5c542] px-4 py-1.5 shadow-2xl">
-                    <h2 className="font-condensed text-4xl sm:text-6xl md:text-7xl font-black text-white uppercase tracking-wider leading-none">
-                      BARBERSHOP CRAFT
-                    </h2>
-                  </div>
-                  <p className="font-serif-vintage italic text-base sm:text-lg text-[#f7e0b5] max-w-xl pl-1 font-medium text-shadow">
-                    Estilo, precisão e o melhor corte para o seu dia a dia.
+                  <h2 className="font-serif-vintage text-3xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight leading-tight">
+                    Corte clássico, barba na navalha e pontualidade.
+                  </h2>
+                  <p className="text-sm sm:text-base text-[#d4c7b8] max-w-xl leading-relaxed">
+                    Reserve sua cadeira em menos de um minuto e seja atendido sem espera.
                   </p>
                 </div>
 
-                {/* Tabela de Preços Direta no Hero (estilo Menu Board de Barbearia Americana) */}
-                <div className="bg-[#14100c]/95 backdrop-blur-md rounded-xl p-4 sm:p-5 border border-[#5a422d] space-y-3 max-w-xl shadow-2xl">
-                  <div className="flex items-center justify-between border-b border-[#36271a] pb-2 mb-1">
-                    <span className="font-condensed text-sm sm:text-base text-[#f5c542] uppercase tracking-wider font-bold">
-                      TABELA DE SERVIÇOS NA BANCADA
+                {/* Tabela de Preços Direta no Hero (Menu Board da Bancada) */}
+                <div className="bg-[#14100c]/95 backdrop-blur-md rounded-xl p-4 sm:p-5 border border-[#4a3625] space-y-3 max-w-xl shadow-2xl">
+                  <div className="flex items-center justify-between border-b border-[#2d1e14] pb-2 mb-1">
+                    <span className="font-semibold text-xs text-[#d4af37] tracking-wider uppercase">
+                      Serviços Principais
                     </span>
-                    <span className="text-xs text-[#c4b5a5] font-oswald uppercase">
-                      Clique no serviço para agendar
+                    <span className="text-xs text-[#a3968a]">
+                      Toque para selecionar
                     </span>
                   </div>
 
@@ -563,14 +560,14 @@ export default function BookingPage() {
                         key={svc.id}
                         type="button"
                         onClick={() => scrollToBookingFlow(svc)}
-                        className="w-full flex items-center justify-between text-left group hover:text-[#f5c542] transition-colors py-0.5 cursor-pointer"
+                        className="w-full flex items-center justify-between text-left group hover:text-[#d4af37] transition-colors py-0.5 cursor-pointer"
                       >
-                        <span className="font-oswald font-bold text-sm sm:text-base text-white group-hover:text-[#f5c542] uppercase tracking-wide">
+                        <span className="font-medium text-sm sm:text-base text-white group-hover:text-[#d4af37] transition-colors">
                           {svc.name}
                         </span>
                         {/* Linha pontilhada conectando nome ao preço */}
-                        <span className="flex-1 mx-3 border-b-2 border-dotted border-[#8a652a]/50 group-hover:border-[#f5c542] transition-colors"></span>
-                        <span className="font-serif-vintage font-extrabold text-base sm:text-lg text-[#f5c542] shrink-0">
+                        <span className="flex-1 mx-3 border-b border-dotted border-[#4a3625] group-hover:border-[#d4af37]/60 transition-colors" />
+                        <span className="font-semibold text-base sm:text-lg text-[#d4af37] shrink-0">
                           {formatCurrency(svc.price)}
                         </span>
                       </button>
@@ -578,27 +575,26 @@ export default function BookingPage() {
                   </div>
                 </div>
 
-                {/* CTA em bloco cheio de largura total / quase total */}
+                {/* CTA Tátil de Alta Presença */}
                 <div className="pt-2">
                   <button
                     type="button"
                     onClick={() => scrollToBookingFlow()}
-                    className="w-full sm:w-auto min-w-[300px] py-4 px-8 rounded-xl bg-gradient-to-r from-[#d4af37] via-[#f7d98b] to-[#c59b27] hover:brightness-110 active:scale-[0.985] text-black font-condensed font-black text-lg sm:text-xl uppercase tracking-widest shadow-2xl flex items-center justify-center gap-3 border-2 border-[#f7d98b] transition-all duration-150 cursor-pointer"
+                    className="w-full sm:w-auto min-w-[280px] py-3.5 px-7 rounded-xl bg-[#d4af37] hover:bg-[#e2c158] active:scale-[0.985] text-[#0d0d0e] font-bold text-base tracking-wide shadow-xl flex items-center justify-center gap-2.5 transition-all cursor-pointer"
                   >
-                    <span>RESERVAR HORÁRIO NA CADEIRA</span>
-                    <ChevronRight className="w-6 h-6 text-black" />
+                    <span>Garantir meu horário</span>
                   </button>
                 </div>
 
-                {/* Bloco de Endereço / Contato Presencial */}
-                <div className="pt-3 border-t border-[#36271a] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm text-[#d4c7b8]">
-                  <div className="flex items-center gap-2 font-medium">
-                    <MapPin className="w-4 h-4 text-[#f5c542] shrink-0" />
-                    <span>Atendimento: Av. Principal, 1000 - Centro, São Paulo - SP</span>
+                {/* Bloco de Endereço / Localização */}
+                <div className="pt-3 border-t border-[#2d1e14] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#a3968a]">
+                  <div className="flex items-center gap-2">
+                    <MapPin className="w-4 h-4 text-[#d4af37] shrink-0" />
+                    <span>Av. Principal, 1000 — Centro, São Paulo</span>
                   </div>
-                  <div className="flex items-center gap-2 font-medium">
-                    <Phone className="w-4 h-4 text-[#f5c542] shrink-0" />
-                    <span>WhatsApp do Barbeiro: {barber?.phone ? maskPhone(barber.phone) : "(11) 99999-8888"}</span>
+                  <div className="flex items-center gap-2">
+                    <Phone className="w-4 h-4 text-[#d4af37] shrink-0" />
+                    <span>WhatsApp: {barber?.phone ? maskPhone(barber.phone) : "(11) 99999-8888"}</span>
                   </div>
                 </div>
               </div>
@@ -879,75 +875,75 @@ export default function BookingPage() {
                 >
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-[#f5c542] mb-2 font-oswald">
-                        Nome Completo *
+                      <label className="block text-xs font-semibold text-[#f5ede0] mb-2">
+                        Nome completo <span className="text-[#d4af37]">*</span>
                       </label>
                       <div className="relative">
-                        <User className="w-5 h-5 text-[#8a652a] absolute left-3.5 top-3.5" />
+                        <User className="w-4 h-4 text-[#a3968a] absolute left-3.5 top-3.5" />
                         <input
                           type="text"
                           required
                           value={clientName}
                           onChange={(e) => setClientName(e.target.value)}
                           placeholder="Ex: David Silva"
-                          className="w-full bg-[#120f0c] border border-[#4a3625] rounded-lg pl-11 pr-4 py-3 text-base text-white placeholder-[#7a6858] focus:outline-none focus:border-[#f5c542] transition-colors"
+                          className="w-full bg-[#120f0c] border border-[#382618] rounded-lg pl-10 pr-4 py-2.5 text-sm text-white placeholder-[#705e50] focus:outline-none focus:border-[#d4af37] transition-colors"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-[#f5c542] mb-2 font-oswald">
-                        WhatsApp com DDD *
+                      <label className="block text-xs font-semibold text-[#f5ede0] mb-2">
+                        WhatsApp (com DDD) <span className="text-[#d4af37]">*</span>
                       </label>
                       <div className="relative">
-                        <Phone className="w-5 h-5 text-[#8a652a] absolute left-3.5 top-3.5" />
+                        <Phone className="w-4 h-4 text-[#a3968a] absolute left-3.5 top-3.5" />
                         <input
                           type="tel"
                           required
                           value={clientPhone}
                           onChange={(e) => setClientPhone(maskPhone(e.target.value))}
                           placeholder="(11) 99999-9999"
-                          className="w-full bg-[#120f0c] border border-[#4a3625] rounded-lg pl-11 pr-4 py-3 text-base text-white placeholder-[#7a6858] focus:outline-none focus:border-[#f5c542] transition-colors"
+                          className="w-full bg-[#120f0c] border border-[#382618] rounded-lg pl-10 pr-4 py-2.5 text-sm text-white placeholder-[#705e50] focus:outline-none focus:border-[#d4af37] transition-colors"
                         />
                       </div>
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#f5c542] mb-2 font-oswald">
-                      Observação ou Preferência do Corte (Opcional)
+                    <label className="block text-xs font-semibold text-[#f5ede0] mb-2">
+                      Observação ou preferência do corte <span className="text-[#a3968a] font-normal">(opcional)</span>
                     </label>
                     <input
                       type="text"
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
-                      placeholder="Ex: Primeira vez / Gosto de degradê baixo navalhado"
-                      className="w-full bg-[#120f0c] border border-[#4a3625] rounded-lg px-4 py-3 text-base text-white placeholder-[#7a6858] focus:outline-none focus:border-[#f5c542] transition-colors"
+                      placeholder="Ex: Primeira vez / Prefiro degradê baixo navalhado"
+                      className="w-full bg-[#120f0c] border border-[#382618] rounded-lg px-4 py-2.5 text-sm text-white placeholder-[#705e50] focus:outline-none focus:border-[#d4af37] transition-colors"
                     />
                   </div>
 
                   {/* Resumo Dinâmico estilo Comprovante */}
                   {selectedService && selectedTime && (
-                    <div className="p-4 rounded-xl bg-[#22160d] border-2 border-[#8a652a] text-xs sm:text-sm text-white flex flex-wrap items-center justify-between gap-3 shadow-inner">
-                      <span className="flex items-center gap-2 text-white font-bold font-oswald uppercase tracking-wide text-base">
-                        <ShearsIcon className="w-5 h-5 text-[#f5c542]" /> {selectedService.name}
+                    <div className="p-4 rounded-xl bg-[#22160d] border border-[#5c381e] text-xs sm:text-sm text-white flex flex-wrap items-center justify-between gap-3">
+                      <span className="flex items-center gap-2 text-white font-semibold text-sm sm:text-base">
+                        <ShearsIcon className="w-5 h-5 text-[#d4af37]" /> {selectedService.name}
                       </span>
                       <span className="font-medium text-[#c4b5a5]">
                         {formatDateToBR(selectedDate)} às{" "}
-                        <strong className="text-[#f5c542] text-base">{selectedTime}</strong>
+                        <strong className="text-[#d4af37] text-base">{selectedTime}</strong>
                       </span>
-                      <span className="font-extrabold text-[#f5c542] text-xl font-serif-vintage">
+                      <span className="font-bold text-[#d4af37] text-lg">
                         {formatCurrency(selectedService.price)}
                       </span>
                     </div>
                   )}
 
                   {/* Aviso de Privacidade e Consentimento LGPD */}
-                  <div className="flex items-start gap-2.5 px-2 py-1 text-[11px] text-[#a89785] leading-relaxed bg-[#140e0a] rounded-lg border border-[#36271a]">
-                    <ShieldCheck className="w-4 h-4 text-[#f5c542] shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-2.5 px-3 py-2 text-xs text-[#a3968a] leading-relaxed bg-[#140e0a] rounded-lg border border-[#2d1e14]">
+                    <ShieldCheck className="w-4 h-4 text-[#d4af37] shrink-0 mt-0.5" />
                     <span>
-                      Ao confirmar, você autoriza o uso do seu nome e WhatsApp exclusivamente para a gestão e lembretes deste horário. Seus dados estão seguros e nunca serão compartilhados.{" "}
-                      <Link href="/privacidade" className="text-[#f5c542] hover:underline font-bold">
+                      Seus dados são utilizados exclusivamente para confirmar e gerenciar este agendamento.{" "}
+                      <Link href="/privacidade" className="text-[#d4af37] hover:underline font-medium">
                         Saiba mais (LGPD)
                       </Link>
                     </span>
@@ -956,28 +952,25 @@ export default function BookingPage() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className={`w-full py-4 px-6 rounded-xl font-condensed font-black tracking-widest text-lg uppercase transition-all duration-150 active:scale-[0.985] hover:scale-[1.01] flex items-center justify-center gap-3 shadow-2xl cursor-pointer ${
+                    className={`w-full py-3.5 px-6 rounded-xl font-bold tracking-wide text-base transition-all duration-150 active:scale-[0.985] flex items-center justify-center gap-2.5 shadow-xl cursor-pointer ${
                       submitting
                         ? "bg-[#241a12] text-[#6e5644] border border-[#3d2c1e] cursor-not-allowed"
                         : !selectedTime
-                        ? "bg-[#2a1d13] text-[#f5c542] border-2 border-[#8a652a] hover:bg-[#352518]"
-                        : "bg-gradient-to-r from-[#d4af37] via-[#f7d98b] to-[#c59b27] hover:brightness-110 text-black border-2 border-[#f7d98b]"
+                        ? "bg-[#22160d] text-[#d4af37] border border-[#4a3625] hover:bg-[#2d1e14]"
+                        : "bg-[#d4af37] hover:bg-[#e2c158] text-[#0d0d0e] border border-[#d4af37]"
                     }`}
                   >
                     {submitting ? (
                       <>
-                        <div className="w-5 h-5 border-2 border-black border-t-transparent rounded-full animate-spin"></div>
-                        <span>Garantindo Cadeira...</span>
+                        <div className="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin" />
+                        <span>Confirmando reserva...</span>
                       </>
                     ) : (
-                      <>
-                        <span>
-                          {selectedTime
-                            ? "Confirmar Reserva na Cadeira"
-                            : "Escolha um Horário Acima para Confirmar"}
-                        </span>
-                        <ChevronRight className="w-6 h-6" />
-                      </>
+                      <span>
+                        {selectedTime
+                          ? "Confirmar agendamento"
+                          : "Selecione um horário acima"}
+                      </span>
                     )}
                   </button>
                 </form>
