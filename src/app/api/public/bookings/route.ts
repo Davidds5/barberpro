@@ -208,25 +208,27 @@ export async function POST(request: NextRequest) {
       : clientPhone;
 
     const rawMessage = [
-      `✂️ *AGENDAMENTO CONFIRMADO!*`,
-      `━━━━━━━━━━━━━━━━━━━━━`,
-      `💈 *Barbearia:* ${barber.name}`,
+      `✂️ *AGENDAMENTO CONFIRMADO — ${barber.name.toUpperCase()}*`,
       ``,
       `👤 *Cliente:* ${result.clientName}`,
-      `📱 *WhatsApp:* ${formattedClientPhone}`,
-      `✂️ *Serviço:* ${service.name} (${service.duration} min)`,
+      `📱 *Telefone:* ${formattedClientPhone}`,
+      ``,
+      `💈 *Serviço:* ${service.name}`,
+      `⏱️ *Duração:* ${service.duration} minutos`,
+      `💰 *Valor:* ${formattedPrice}`,
+      ``,
       `📅 *Data:* ${formattedDate}`,
-      `⏰ *Horário:* ${time}`,
-      `💰 *Valor no local:* ${formattedPrice}`,
+      `⏰ *Horário:* ${time}h`,
       notes ? `📝 *Observação:* ${notes}` : null,
-      `━━━━━━━━━━━━━━━━━━━━━`,
-      `🔗 *Link para Cancelar / Gerenciar:*`,
+      ``,
+      `─────────────────────────`,
+      `🔗 *Link da Reserva (Cancelar/Gerenciar):*`,
       `${cancelLink}`,
-      `_(Cancelamento online grátis até ${barber.minCancelHours}h antes do horário)_`,
-      `━━━━━━━━━━━━━━━━━━━━━`,
-      `Te esperamos na cadeira! 👊💈`,
+      `─────────────────────────`,
+      ``,
+      `_Agradecemos a preferência! Te aguardamos na cadeira._ 💈👊`,
     ]
-      .filter(Boolean)
+      .filter((line) => line !== null && line !== undefined)
       .join("\n");
 
     const cleanBarberPhone = (barber.phone || "").replace(/\D/g, "");
