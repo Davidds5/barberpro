@@ -10,18 +10,20 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL("https://barberpro-rose.vercel.app"),
   title: {
-    default: "✂️ Wesley Barber | Agendamento Online & Barbearia Clássica",
+    default: "✂️ Wesley Barber | Barbearia na Vila Bancária - São Paulo (Agendamento Online)",
     template: "%s | Wesley Barber",
   },
   description:
-    "Cortes degradê de alta precisão, barba na toalha quente e atendimento exclusivo. Garanta seu horário em 30 segundos sem filas!",
+    "Av. Principal, 1000 — Centro, São Paulo. Cortes degradê de alta precisão, barba na navalha com toalha quente e atendimento com hora marcada sem filas. WhatsApp: (11) 99999-8888.",
   keywords: [
     "Wesley Barber",
+    "barbearia vila bancaria",
+    "barbeiro sao paulo",
     "barbearia sao paulo",
-    "corte de cabelo masculino",
+    "corte de cabelo masculino vila bancaria",
     "barba terapia",
-    "degradê",
-    "agendamento barbearia",
+    "degradê zona leste",
+    "agendamento barbearia sao paulo",
     "barbeiro zona leste",
   ],
   authors: [{ name: "Wesley Barber" }],
@@ -31,15 +33,15 @@ export const metadata: Metadata = {
     locale: "pt_BR",
     url: "https://barberpro-rose.vercel.app",
     siteName: "Wesley Barber",
-    title: "✂️ Wesley Barber — Barbearia & Agendamento Online",
+    title: "✂️ Wesley Barber — Barbearia na Vila Bancária, São Paulo",
     description:
-      "Cortes na régua, barba na toalha quente e atendimento exclusivo. Escolha seu horário e garanta sua cadeira sem filas!",
+      "Av. Principal, 1000 — Centro. Agende seu corte ou barba na navalha em 1 minuto sem filas. WhatsApp: (11) 99999-8888.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "✂️ Wesley Barber — Barbearia & Agendamento Online",
+    title: "✂️ Wesley Barber — Barbearia na Vila Bancária, São Paulo",
     description:
-      "Cortes na régua, barba na toalha quente e atendimento exclusivo. Agende online sem filas!",
+      "Av. Principal, 1000 — Centro. Cortes e barba com hora marcada sem filas. WhatsApp: (11) 99999-8888.",
   },
 };
 
@@ -55,8 +57,45 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BarberShop",
+    name: "Wesley Barber",
+    image: "https://barberpro-rose.vercel.app/images/barber-action.jpg",
+    telephone: "+55-11-94008-9101",
+    url: "https://barberpro-rose.vercel.app",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Av. Principal, 1000",
+      addressLocality: "São Paulo",
+      addressRegion: "SP",
+      postalCode: "03916-000",
+      addressCountry: "BR",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: -23.5786,
+      longitude: -46.5218,
+    },
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        opens: "09:00",
+        closes: "20:00",
+      },
+    ],
+    priceRange: "$$",
+  };
+
   return (
     <html lang="pt-BR" className={`${inter.className} h-full dark`}>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
       <body className="min-h-full flex flex-col bg-[#0a0c10] text-[#f8fafc] antialiased selection:bg-amber-500/30 selection:text-amber-200">
         {children}
       </body>
