@@ -1,11 +1,8 @@
 "use client";
 
-import { useEffect, useState, use } from "react";
+import { useEffect, useState, useCallback, use } from "react";
 import Link from "next/link";
 import {
-  Scissors,
-  Calendar as CalendarIcon,
-  Clock,
   AlertCircle,
   CheckCircle2,
   XCircle,
@@ -55,7 +52,7 @@ export default function CancelBookingPage({
   const [errorMsg, setErrorMsg] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
 
-  const fetchDetails = async () => {
+  const fetchDetails = useCallback(async () => {
     try {
       setLoading(true);
       const res = await fetch(`/api/public/bookings/${code}`);
@@ -70,11 +67,17 @@ export default function CancelBookingPage({
     } finally {
       setLoading(false);
     }
-  };
+  }, [code]);
 
   useEffect(() => {
-    fetchDetails();
-  }, [code]);
+    let isMounted = true;
+    if (isMounted) {
+      fetchDetails();
+    }
+    return () => {
+      isMounted = false;
+    };
+  }, [fetchDetails]);
 
   const handleCancelBooking = async () => {
     if (!confirm("Tem certeza que deseja cancelar seu horário? Essa ação liberará o horário na agenda.")) {

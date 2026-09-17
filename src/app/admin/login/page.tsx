@@ -33,7 +33,8 @@ export default function AdminLoginPage() {
         return;
       }
 
-      window.location.href = "/admin";
+      router.push("/admin");
+      router.refresh();
     } catch (err) {
       console.error("Erro no login:", err);
       setErrorMessage("Erro ao conectar com o servidor.");

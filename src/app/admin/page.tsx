@@ -28,7 +28,6 @@ import {
   Download,
 } from "lucide-react";
 import BarberPole from "@/components/BarberPole";
-import { MustacheIcon, RazorIcon } from "@/components/BarberIcons";
 import { formatCurrency, maskPhone, formatDateToBR } from "@/lib/utils";
 
 interface Service {
@@ -181,7 +180,7 @@ export default function AdminDashboardPage() {
       setLoadingBookings(true);
       const res = await fetch(`/api/admin/bookings?period=${period}`);
       if (res.status === 401) {
-        window.location.href = "/admin/login";
+        router.push("/admin/login");
         return;
       }
       const data = await res.json();
@@ -197,7 +196,7 @@ export default function AdminDashboardPage() {
     } finally {
       setLoadingBookings(false);
     }
-  }, [period]);
+  }, [period, router]);
 
   const loadServices = useCallback(async () => {
     try {

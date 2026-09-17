@@ -28,14 +28,15 @@ export async function GET() {
         },
       }
     );
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Health check failure:", error);
+    const errorMessage = error instanceof Error ? error.message : "Database connection error";
     return NextResponse.json(
       {
         status: "unhealthy",
         service: "BarberPro",
         database: "disconnected",
-        error: error?.message || "Database connection error",
+        error: errorMessage,
         timestamp: new Date().toISOString(),
       },
       {

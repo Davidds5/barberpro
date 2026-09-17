@@ -56,6 +56,8 @@ async function runE2ETest() {
     name: barber.name,
     tokenVersion: updatedBarber.tokenVersion,
   });
+  const verifiedNew = await verifySessionToken(validAdminToken);
+  if (!verifiedNew) throw new Error("Novo token de sessão re-emitido falhou na verificação");
 
   // 4. Teste de Normalização de WhatsApp Brasileiro
   const rawPhones = [
@@ -82,7 +84,6 @@ async function runE2ETest() {
   const bufferMinutes = 15;
   const startUtc = parseZonedTimeToUtc(testDate, "10:00");
   const endUtc = new Date(startUtc.getTime() + testService.duration * 60 * 1000);
-  const endWithBufferUtc = new Date(startUtc.getTime() + (testService.duration + bufferMinutes) * 60 * 1000);
 
   // Limpar testes anteriores
   await db.booking.deleteMany({
@@ -142,6 +143,7 @@ async function runE2ETest() {
       status: "CONFIRMED",
     },
   });
+  if (!booking2.id) throw new Error("Falha ao persistir 2º agendamento");
 
   // Contar reservas ativas
   const activeCount = await db.booking.count({

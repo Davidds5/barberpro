@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -105,7 +105,6 @@ function generateUpcomingDays(count = 14) {
 const INITIAL_DAYS = generateUpcomingDays(14);
 
 export default function BookingPage() {
-  const [loadingServices, setLoadingServices] = useState(false);
   const [barber, setBarber] = useState<BarberInfo | null>({
     id: "cbef7249-f9b2-45a7-b115-3ab2c0322878",
     name: "Wesley",
@@ -117,8 +116,10 @@ export default function BookingPage() {
   // Header scroll state
   const [isScrolled, setIsScrolled] = useState(false);
 
+  // Lista dos próximos 14 dias calculada dinamicamente
+  const daysList = useMemo(() => generateUpcomingDays(14), []);
+
   // Data selecionada (YYYY-MM-DD) pré-carregada de imediato
-  const [daysList, setDaysList] = useState(INITIAL_DAYS);
   const [selectedDate, setSelectedDate] = useState<string>(() => {
     // Se hoje for domingo (dia fechado na barbearia), seleciona segunda para exibir horários de imediato
     const todayDay = new Date().getDay();

@@ -165,18 +165,19 @@ export async function POST(request: NextRequest) {
           timeout: 10000,
         }
       )
-      .catch((err: any) => {
-        if (err.message === "MAX_ACTIVE_BOOKINGS_REACHED") {
+      .catch((err: unknown) => {
+        const error = err as { message?: string; code?: string };
+        if (error.message === "MAX_ACTIVE_BOOKINGS_REACHED") {
           transactionError = `Limite atingido: você já possui ${maxActive} agendamento(s) ativo(s). Conclua ou cancele um agendamento anterior antes de marcar outro.`;
           statusCode = 400;
           return null;
         }
-        if (err.message === "DATE_BLOCKED") {
+        if (error.message === "DATE_BLOCKED") {
           transactionError = "Esta data não está disponível para novos agendamentos.";
           statusCode = 400;
           return null;
         }
-        if (err.message === "OVERLAP_DETECTED" || err.code === "P2034") {
+        if (error.message === "OVERLAP_DETECTED" || error.code === "P2034") {
           transactionError = "Desculpe, este horário acabou de ser preenchido por outro cliente. Por favor, escolha outro horário livre.";
           statusCode = 409;
           return null;
