@@ -211,3 +211,22 @@ body::before {
   box-shadow: 1px 1px 0px #5c381e;
 }
 
+/* CTA Principal com Sombra Offset Sólida e Afundamento Físico */
+.btn-hero-cta {
+  border-radius: 4px !important;
+  box-shadow: 4px 4px 0 #000 !important;
+  border: 2px solid #000 !important;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.btn-hero-cta:hover {
+  transform: translate(4px, 4px) !important;
+  box-shadow: 0 0 0 #000 !important;
+}
+
+.btn-hero-cta:active {
+  transform: translate(4px, 4px) !important;
+  box-shadow: 0 0 0 #000 !important;
+}
+
+

@@ -603,7 +603,7 @@ export default function BookingPage() {
                   <button
                     type="button"
                     onClick={() => scrollToBookingFlow()}
-                    className="relative inline-flex items-center justify-center px-7 py-4 bg-[#d4af37] hover:bg-[#e2c158] text-[#0d0a07] font-oswald text-base sm:text-lg font-bold tracking-[0.16em] uppercase border-2 border-[#f3d898] rounded-[4px] shadow-[4px_4px_0px_#000000] transition-all duration-100 ease-out hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-[6px_6px_0px_#000000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_#000000] cursor-pointer"
+                    className="btn-hero-cta relative inline-flex items-center justify-center px-7 py-4 bg-[#d4af37] text-[#0d0a07] font-oswald text-base sm:text-lg font-bold tracking-[0.16em] uppercase cursor-pointer"
                   >
                     <span>GARANTIR MEU HORÁRIO NA BANCADA</span>
                   </button>
