@@ -38,7 +38,7 @@ export const metadata: Metadata = {
       "Av. Principal, 1000 — Centro. Agende seu corte ou barba na navalha em 1 minuto sem filas. WhatsApp: (11) 99999-8888.",
     images: [
       {
-        url: "https://barberpro-rose.vercel.app/images/og-barbearia-guga.png?v=20260918v3",
+        url: "https://barberpro-rose.vercel.app/images/og-barbearia-guga-v4.png",
         width: 1200,
         height: 630,
         alt: "Barbearia Guga - Agendamento Online",
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     title: "✂️ Barbearia Guga — Barbearia na Vila Bancária, São Paulo",
     description:
       "Av. Principal, 1000 — Centro. Cortes e barba com hora marcada sem filas. WhatsApp: (11) 99999-8888.",
-    images: ["https://barberpro-rose.vercel.app/images/og-barbearia-guga.png?v=20260918v3"],
+    images: ["https://barberpro-rose.vercel.app/images/og-barbearia-guga-v4.png"],
   },
 };
 
