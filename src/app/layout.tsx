@@ -7,24 +7,25 @@ const inter = Inter({
   display: "swap",
 });
 
+const BARBER_PHONE = process.env.NEXT_PUBLIC_BARBER_PHONE || "(11) 99999-8888";
+const BARBER_ADDRESS = process.env.NEXT_PUBLIC_BARBER_ADDRESS || "Av. Principal, 1000 - Centro, São Paulo";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://barberpro-rose.vercel.app"),
   title: {
-    default: "✂️ Barbearia Guga | Cortes & Barba na Vila Bancária - SP (Agendamento Online)",
+    default: "✂️ Barbearia Guga | Cortes & Barba (Agendamento Online)",
     template: "%s | Barbearia Guga",
   },
   description:
-    "Barbearia Guga — Av. Principal, 1000 — Centro, São Paulo. Cortes degradê de alta precisão, barba na navalha com toalha quente e atendimento com hora marcada sem filas. WhatsApp: (11) 99999-8888.",
+    `Barbearia Guga — ${BARBER_ADDRESS}. Cortes degradê de alta precisão, barba na navalha com toalha quente e atendimento com hora marcada sem filas. WhatsApp: ${BARBER_PHONE}.`,
   keywords: [
     "Barbearia Guga",
+    "barbearia agendamento online",
     "barbearia sao paulo",
-    "barbeiro sao paulo",
-    "barbearia sao paulo",
-    "corte de cabelo masculino vila bancaria",
+    "corte de cabelo masculino",
     "barba terapia",
-    "degradê zona leste",
+    "degradê",
     "agendamento barbearia sao paulo",
-    "barbeiro zona leste",
   ],
   authors: [{ name: "Barbearia Guga" }],
   creator: "Barbearia Guga",
@@ -33,9 +34,9 @@ export const metadata: Metadata = {
     locale: "pt_BR",
     url: "https://barberpro-rose.vercel.app",
     siteName: "Barbearia Guga",
-    title: "✂️ Barbearia Guga — Barbearia na Vila Bancária, São Paulo",
+    title: "✂️ Barbearia Guga — Barbearia e Agendamento Online",
     description:
-      "Av. Principal, 1000 — Centro. Agende seu corte ou barba na navalha em 1 minuto sem filas. WhatsApp: (11) 99999-8888.",
+      `${BARBER_ADDRESS}. Agende seu corte ou barba na navalha em 1 minuto sem filas. WhatsApp: ${BARBER_PHONE}.`,
     images: [
       {
         url: "https://barberpro-rose.vercel.app/images/og-barbearia-guga-v6.png",
@@ -47,9 +48,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "✂️ Barbearia Guga — Barbearia na Vila Bancária, São Paulo",
+    title: "✂️ Barbearia Guga — Barbearia e Agendamento Online",
     description:
-      "Av. Principal, 1000 — Centro. Cortes e barba com hora marcada sem filas. WhatsApp: (11) 99999-8888.",
+      `${BARBER_ADDRESS}. Cortes e barba com hora marcada sem filas. WhatsApp: ${BARBER_PHONE}.`,
     images: ["https://barberpro-rose.vercel.app/images/og-barbearia-guga-v6.png"],
   },
 };
@@ -71,14 +72,14 @@ export default function RootLayout({
     "@type": "BarberShop",
     name: "Barbearia Guga",
     image: "https://barberpro-rose.vercel.app/images/logo-guga-gold.png",
-    telephone: "+55-11-94008-9101",
+    telephone: `+55-${BARBER_PHONE.replace(/\D/g, "")}`,
     url: "https://barberpro-rose.vercel.app",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Av. Principal, 1000",
+      streetAddress: BARBER_ADDRESS,
       addressLocality: "São Paulo",
       addressRegion: "SP",
-      postalCode: "03916-000",
+      postalCode: "01000-000",
       addressCountry: "BR",
     },
     geo: {

@@ -112,9 +112,9 @@ const INITIAL_DAYS = generateUpcomingDays(14);
 
 export default function BookingPage() {
   const [barber, setBarber] = useState<BarberInfo | null>({
-    id: "cbef7249-f9b2-45a7-b115-3ab2c0322878",
-    name: "Wesley",
-    phone: "11999998888",
+    id: "default-barber",
+    name: process.env.NEXT_PUBLIC_BARBER_NAME || "Wesley",
+    phone: process.env.NEXT_PUBLIC_BARBER_PHONE || "11999998888",
   });
   const [services, setServices] = useState<Service[]>(INITIAL_SERVICES);
   const [selectedService, setSelectedService] = useState<Service | null>(INITIAL_SERVICES[0]);
@@ -619,7 +619,9 @@ export default function BookingPage() {
                     <div className="p-1.5 bg-[#1a130e] border border-[#4d3624] text-[#d4af37] shrink-0">
                       <VintagePinIcon className="w-4 h-4" />
                     </div>
-                    <span className="truncate sm:whitespace-normal">Av. Principal, 1000 — Centro, São Paulo</span>
+                    <span className="truncate sm:whitespace-normal">
+                      {process.env.NEXT_PUBLIC_BARBER_ADDRESS || "Av. Principal, 1000 — Centro, São Paulo"}
+                    </span>
                   </div>
                   
                   <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
@@ -627,7 +629,7 @@ export default function BookingPage() {
                       <VintagePhoneIcon className="w-4 h-4" />
                     </div>
                     <span className="font-medium whitespace-nowrap">
-                      WhatsApp: {barber?.phone ? maskPhone(barber.phone) : "(11) 99999-8888"}
+                      WhatsApp: {barber?.phone ? maskPhone(barber.phone) : (process.env.NEXT_PUBLIC_BARBER_PHONE ? maskPhone(process.env.NEXT_PUBLIC_BARBER_PHONE) : "(11) 99999-8888")}
                     </span>
                   </div>
                 </div>

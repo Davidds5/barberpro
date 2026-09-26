@@ -3,7 +3,7 @@ import { PrismaClient } from "@prisma/client";
 const prisma = new PrismaClient();
 
 async function main() {
-  const newPhone = process.argv[2] || "11999998888";
+  const newPhone = process.argv[2] || process.env.INITIAL_BARBER_PHONE || "11999998888";
   
   console.log(`📱 Atualizando telefone do barbeiro para: ${newPhone}...`);
 

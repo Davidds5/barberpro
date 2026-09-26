@@ -30,10 +30,12 @@ Configure as seguintes variáveis no painel da plataforma de deploy (Vercel ou R
 |---|---|---|
 | `DATABASE_URL` | String de conexão PostgreSQL com SSL | `postgresql://...` |
 | `JWT_SECRET` | Chave secreta forte e única de produção | `gerar_com_crypto_random_64_chars` |
-| `INITIAL_ADMIN_EMAIL` | E-mail de login administrativo do Wesley | `admin@barberpro.com` ou e-mail pessoal |
+| `INITIAL_ADMIN_EMAIL` | E-mail de login administrativo | `admin@barberpro.com` ou e-mail pessoal |
 | `INITIAL_ADMIN_PASSWORD` | Senha inicial segura (gerada automaticamente se omitida) | `SenhaSegura123!` |
 | `INITIAL_BARBER_PHONE` | Telefone WhatsApp do barbeiro | `11999998888` |
 | `INITIAL_BARBER_NAME` | Nome do profissional | `Wesley` |
+| `NEXT_PUBLIC_BARBER_PHONE` | Telefone de contato exibido no site | `(11) 99999-8888` |
+| `NEXT_PUBLIC_BARBER_ADDRESS` | Endereço exibido no site e SEO | `Av. Principal, 1000 - Centro, São Paulo` |
 | `NEXT_PUBLIC_APP_NAME` | Nome de exibição da aplicação | `BarberPro` |
 
 ### 3. Deploy na Vercel (Recomendado)

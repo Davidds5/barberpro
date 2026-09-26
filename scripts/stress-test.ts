@@ -1,7 +1,7 @@
 import { db } from "../src/lib/db";
 
 const BASE_URL = process.env.TARGET_URL || "https://barberpro-rose.vercel.app";
-const TEST_PHONE = "11999998888";
+const TEST_PHONE = process.env.TEST_PHONE || "11988887777";
 
 interface TestReport {
   scenario: string;

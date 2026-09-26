@@ -42,7 +42,10 @@ export default function AdminLoginPage() {
     }
   };
 
+  const isDev = process.env.NODE_ENV === "development";
+
   const fillDemoCredentials = () => {
+    if (!isDev) return;
     setEmail("admin@barberpro.com");
     setPassword("admin123");
     setErrorMessage("");
@@ -131,8 +134,8 @@ export default function AdminLoginPage() {
           </button>
         </form>
 
-        {/* Botão de Preenchimento Rápido Demo (apenas em desenvolvimento local) */}
-        {process.env.NODE_ENV !== "production" && (
+        {/* Botão de Preenchimento Rápido Demo (estritamente em desenvolvimento local) */}
+        {isDev && (
           <div className="mt-6 pt-5 border-t border-zinc-800 text-center">
             <button
               type="button"
