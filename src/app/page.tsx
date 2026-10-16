@@ -42,6 +42,8 @@ export const metadata: Metadata = {
   },
 };
 
+import { ScrollReveal } from "@/components/ScrollReveal";
+
 export default function Home() {
   return (
     <div className="min-h-screen bg-[#09090a] text-[#f5ede0] selection:bg-[#d4af37] selection:text-[#0a0a0b] flex flex-col">
@@ -53,26 +55,40 @@ export default function Home() {
         <HeroSection />
 
         {/* 3. Como Funciona em 3 Passos */}
-        <HowItWorksSection />
+        <ScrollReveal delay={0} offset={20}>
+          <HowItWorksSection />
+        </ScrollReveal>
 
         {/* 4. Serviços & Tabela de Preços da Bancada */}
-        <ServicesPricingSection />
+        <ScrollReveal delay={0} offset={20}>
+          <ServicesPricingSection />
+        </ScrollReveal>
 
         {/* 5. Diferenciais & Biossegurança */}
-        <FeaturesSection />
+        <ScrollReveal delay={0} offset={20}>
+          <FeaturesSection />
+        </ScrollReveal>
 
         {/* 6. Agendamento Interativo na Bancada */}
-        <BookingSection />
+        <ScrollReveal delay={0} offset={24}>
+          <BookingSection />
+        </ScrollReveal>
 
         {/* 7. Dúvidas Frequentes (FAQ) */}
-        <FAQSection />
+        <ScrollReveal delay={0} offset={20}>
+          <FAQSection />
+        </ScrollReveal>
 
         {/* 8. Avaliação Real & Contato / Suporte */}
-        <FeedbackSection />
+        <ScrollReveal delay={0} offset={20}>
+          <FeedbackSection />
+        </ScrollReveal>
       </main>
 
       {/* 9. CTA Final Compacto & Rodapé */}
-      <CTAFooter />
+      <ScrollReveal delay={0} offset={16}>
+        <CTAFooter />
+      </ScrollReveal>
     </div>
   );
 }
