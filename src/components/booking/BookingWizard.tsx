@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -18,6 +18,8 @@ import {
   X,
   Scissors,
   Check,
+  Copy,
+  ExternalLink,
 } from "lucide-react";
 import BarberEmblem from "@/components/BarberEmblem";
 import {
@@ -161,6 +163,22 @@ export default function BookingWizard({ isEmbedded = false }: BookingWizardProps
     cancellationCode: string;
     cancelLink: string;
   } | null>(null);
+
+  const [copiedCode, setCopiedCode] = useState(false);
+  const ticketRef = useRef<HTMLDivElement>(null);
+
+  // Mantém a tela focada no Ticket sem empurrar o usuário para o rodapé
+  useEffect(() => {
+    if (bookingSuccess) {
+      const timer = setTimeout(() => {
+        const el = document.getElementById("ticket-sucesso") || ticketRef.current || document.getElementById("agendar");
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }, 50);
+      return () => clearTimeout(timer);
+    }
+  }, [bookingSuccess]);
 
   // Auto-dismiss do aviso após 9 segundos
   useEffect(() => {
@@ -432,63 +450,119 @@ export default function BookingWizard({ isEmbedded = false }: BookingWizardProps
       <main className={isEmbedded ? "w-full" : "flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-8"}>
         {/* TELA DE SUCESSO: TICKET DE AGENDAMENTO CLÁSSICO */}
         {bookingSuccess ? (
-          <div className="max-w-md mx-auto my-6 bg-[#16120e] border-2 border-[#d4af37] rounded-2xl p-6 sm:p-8 shadow-2xl relative overflow-hidden animate-vintage-fade">
-            <div className="text-center mb-6">
-              <div className="w-14 h-14 bg-[#26190f] border-2 border-[#f5c542] text-[#f5c542] rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
-                <CheckCircle2 className="w-8 h-8" />
-              </div>
-              <span className="text-xs font-condensed tracking-widest text-[#f5c542] uppercase block mb-1 font-bold">
-                Reserva Confirmada com Sucesso
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-bold font-serif-vintage text-white tracking-wide">
-                Cadeira Garantida!
-              </h2>
-              <p className="text-xs text-[#c4b5a5] mt-1">
-                Seu horário está reservado com exclusividade na nossa bancada.
-              </p>
-            </div>
+          <div
+            id="ticket-sucesso"
+            ref={ticketRef}
+            className="max-w-lg mx-auto my-6 relative animate-vintage-fade"
+          >
+            {/* Brilho Dourado de Fundo Estilo 21st.dev */}
+            <div
+              aria-hidden="true"
+              className="absolute -inset-4 bg-gradient-to-r from-[#d4af37]/15 via-[#f5c542]/20 to-[#5c381e]/25 rounded-3xl blur-2xl pointer-events-none"
+            />
 
-            {/* Resumo do Ticket Retrô */}
-            <div className="bg-[#0f0d0b] rounded-xl p-5 border border-[#4a3625] mb-5 space-y-3 relative shadow-inner">
-              <div className="flex justify-between items-center text-sm border-b border-[#2d2116] pb-2.5">
-                <span className="text-[#c4b5a5]">Cliente</span>
-                <span className="font-bold text-white text-base">{bookingSuccess.clientName}</span>
-              </div>
-              <div className="flex justify-between items-center text-sm border-b border-[#2d2116] pb-2.5">
-                <span className="text-[#c4b5a5]">Serviço</span>
-                <span className="font-bold text-[#f5c542] text-base">{bookingSuccess.serviceName}</span>
-              </div>
-              <div className="flex justify-between items-center text-sm border-b border-[#2d2116] pb-2.5">
-                <span className="text-[#c4b5a5]">Data & Hora</span>
-                <span className="font-bold text-white text-base">
-                  {formatDateToBR(bookingSuccess.date)} às {bookingSuccess.time}
-                </span>
-              </div>
-              <div className="flex justify-between items-center text-sm">
-                <span className="text-[#c4b5a5]">Valor do Corte</span>
-                <span className="font-bold text-white text-lg">{bookingSuccess.price}</span>
-              </div>
-            </div>
+            <div className="relative bg-[#120e0b]/95 backdrop-blur-xl border border-[#685023] rounded-3xl p-6 sm:p-8 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)] overflow-hidden">
+              {/* Linha de brilho superior */}
+              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#d4af37] to-transparent" />
 
-            {/* Ações */}
-            <div className="space-y-3">
-              <a
-                href={bookingSuccess.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-3.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition-transform active:scale-[0.98]"
-              >
-                <MessageSquare className="w-5 h-5" />
-                <span>Enviar Comprovante via WhatsApp</span>
-              </a>
+              <div className="text-center mb-6">
+                {/* Badge VIP com pulso */}
+                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#8a652a] bg-[#24170e]/90 text-[11px] font-oswald uppercase tracking-widest text-[#f5c542] mb-3.5 shadow-sm">
+                  <span className="w-2 h-2 rounded-full bg-[#25D366] animate-pulse" />
+                  <span>Cadeira Garantida · Sem Filas</span>
+                </div>
 
-              <button
-                type="button"
-                onClick={handleResetBooking}
-                className="w-full py-3 px-4 rounded-xl bg-[#24170e] hover:bg-[#332013] text-[#d4af37] border border-[#8a652a] font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
-              >
-                Fazer Outro Agendamento
-              </button>
+                <div className="w-16 h-16 bg-[#20150d] border border-[#d4af37] text-[#f5c542] rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-xl shadow-black/80">
+                  <CheckCircle2 className="w-9 h-9 text-[#25D366]" />
+                </div>
+
+                <h2 className="text-2xl sm:text-3xl font-bold font-serif-vintage text-white tracking-wide">
+                  Reserva Confirmada!
+                </h2>
+                <p className="text-xs text-[#c4b5a5] mt-1 max-w-xs mx-auto">
+                  Seu horário na bancada foi bloqueado com exclusividade na Barbearia Guga.
+                </p>
+              </div>
+
+              {/* Detalhes do Cartão / Ticket da Barbearia */}
+              <div className="bg-[#0a0807]/90 rounded-2xl p-5 border border-[#2e2016] mb-6 space-y-3 shadow-inner">
+                <div className="flex justify-between items-center text-sm border-b border-[#24170e] pb-2.5">
+                  <span className="text-[#a3968a]">Cliente</span>
+                  <span className="font-bold text-white text-base">{bookingSuccess.clientName}</span>
+                </div>
+
+                <div className="flex justify-between items-center text-sm border-b border-[#24170e] pb-2.5">
+                  <span className="text-[#a3968a]">Serviço</span>
+                  <span className="font-bold text-[#f5c542] text-base">{bookingSuccess.serviceName}</span>
+                </div>
+
+                <div className="flex justify-between items-center text-sm border-b border-[#24170e] pb-2.5">
+                  <span className="text-[#a3968a]">Data & Horário</span>
+                  <span className="font-bold text-white text-base">
+                    {formatDateToBR(bookingSuccess.date)} às {bookingSuccess.time}
+                  </span>
+                </div>
+
+                <div className="flex justify-between items-center text-sm border-b border-[#24170e] pb-2.5">
+                  <span className="text-[#a3968a]">Valor Total</span>
+                  <span className="font-black text-[#f5c542] text-lg">{bookingSuccess.price}</span>
+                </div>
+
+                {/* Código de Cancelamento / Gerenciamento com Copiar */}
+                <div className="flex justify-between items-center text-xs pt-1">
+                  <span className="text-[#a3968a]">Código da Reserva</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (bookingSuccess.cancellationCode) {
+                        navigator.clipboard.writeText(bookingSuccess.cancellationCode);
+                        setCopiedCode(true);
+                        setTimeout(() => setCopiedCode(false), 2000);
+                      }
+                    }}
+                    className="flex items-center gap-1.5 font-mono font-bold text-[#f5c542] bg-[#1a120c] px-3 py-1.5 rounded-lg border border-[#4a3625] hover:border-[#d4af37] transition-all cursor-pointer"
+                    title="Copiar código da reserva"
+                  >
+                    <span>{bookingSuccess.cancellationCode}</span>
+                    {copiedCode ? (
+                      <Check size={13} className="text-[#25D366]" />
+                    ) : (
+                      <Copy size={13} className="text-[#a3968a]" />
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              {/* Botões de Ação */}
+              <div className="space-y-3">
+                <a
+                  href={bookingSuccess.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-4 px-5 rounded-xl bg-gradient-to-r from-[#25D366] via-[#22c55e] to-[#16a34a] hover:brightness-110 text-[#0d0d0e] font-oswald uppercase tracking-wider text-sm font-black flex items-center justify-center gap-2.5 shadow-[0_10px_25px_rgba(37,211,102,0.3)] transition-all active:scale-[0.98]"
+                >
+                  <MessageSquare className="w-5 h-5 fill-current" />
+                  <span>Enviar Comprovante via WhatsApp</span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={handleResetBooking}
+                  className="w-full py-3 px-4 rounded-xl bg-[#1a1410] hover:bg-[#251b14] text-[#d4af37] border border-[#4a3625] hover:border-[#8a652a] font-oswald text-xs uppercase tracking-wider font-bold transition-all active:scale-[0.98] cursor-pointer"
+                >
+                  Fazer Outro Agendamento
+                </button>
+
+                <div className="text-center pt-2">
+                  <Link
+                    href={bookingSuccess.cancelLink || `/cancelar/${bookingSuccess.cancellationCode}`}
+                    className="inline-flex items-center gap-1.5 text-[11px] text-[#8a7a6c] hover:text-[#f5c542] transition-colors"
+                  >
+                    <span>Precisa cancelar ou reagendar? Clique aqui</span>
+                    <ExternalLink size={11} />
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         ) : (

@@ -17,6 +17,16 @@ export function maskPhone(value: string): string {
 
 export function formatDateToBR(dateStr: string): string {
   if (!dateStr) return "";
-  const [year, month, day] = dateStr.split("-");
-  return `${day}/${month}/${year}`;
+  // Se já estiver formatada no padrão brasileiro (DD/MM/AAAA)
+  if (dateStr.includes("/")) {
+    return dateStr;
+  }
+  // Se for YYYY-MM-DD ou ISO string
+  const cleanDate = dateStr.split("T")[0];
+  const parts = cleanDate.split("-");
+  if (parts.length === 3) {
+    const [year, month, day] = parts;
+    return `${day}/${month}/${year}`;
+  }
+  return dateStr;
 }
