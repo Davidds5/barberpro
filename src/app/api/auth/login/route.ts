@@ -3,9 +3,23 @@ import bcrypt from "bcryptjs";
 import { db } from "@/lib/db";
 import { LoginSchema } from "@/lib/validations";
 import { createSessionToken, AUTH_COOKIE_NAME } from "@/lib/auth";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 export async function POST(request: NextRequest) {
   try {
+    // 1. Blindagem contra força bruta (Brute Force): máx 5 tentativas a cada 15 min por IP
+    const clientIp = getClientIp(request);
+    const rateLimit = checkRateLimit(`login:ip:${clientIp}`, 5, 15 * 60 * 1000);
+    if (!rateLimit.allowed) {
+      const waitMinutes = Math.ceil(rateLimit.resetSeconds / 60);
+      return NextResponse.json(
+        {
+          error: `Muitas tentativas de login a partir deste IP. Por segurança, tente novamente em ${waitMinutes} minuto(s).`,
+        },
+        { status: 429 }
+      );
+    }
+
     const body = await request.json();
     const parsed = LoginSchema.safeParse(body);
 

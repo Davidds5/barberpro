@@ -1,15 +1,26 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { getHoursDifference, getZonedTimeParts } from "@/lib/timezone";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 export async function GET(
-  _request: NextRequest,
+  request: NextRequest,
   { params }: { params: Promise<{ code: string }> }
 ) {
   const { code } = await params;
 
   if (!code) {
     return NextResponse.json({ error: "Código não fornecido" }, { status: 400 });
+  }
+
+  // Rate Limiting por IP: máx 30 consultas por minuto
+  const clientIp = getClientIp(request);
+  const rateLimit = checkRateLimit(`booking-query:ip:${clientIp}`, 30, 60 * 1000);
+  if (!rateLimit.allowed) {
+    return NextResponse.json(
+      { error: "Muitas consultas simultâneas. Aguarde alguns segundos." },
+      { status: 429 }
+    );
   }
 
   const booking = await db.booking.findUnique({

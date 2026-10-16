@@ -30,7 +30,12 @@ export async function GET() {
     );
   } catch (error: unknown) {
     console.error("Health check failure:", error);
-    const errorMessage = error instanceof Error ? error.message : "Database connection error";
+    // Em produção, nunca expor strings de conexão, IPs internos ou mensagens brutas de erro do banco
+    const errorMessage =
+      process.env.NODE_ENV === "development" && error instanceof Error
+        ? error.message
+        : "Serviço de banco de dados temporariamente indisponível";
+
     return NextResponse.json(
       {
         status: "unhealthy",
