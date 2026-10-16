@@ -37,9 +37,9 @@ const faqs = [
   },
   {
     id: "faq-6",
-    question: "Este é um sistema real ou apenas uma demonstração?",
+    question: "Posso agendar para mais de uma pessoa ou para meu filho?",
     answer:
-      "É um sistema real em produção! Construído sob medida por David Silva para resolver a operação diária da Barbearia Guga, com arquitetura Next.js 16 App Router, TypeScript, Prisma ORM e proteção contra conflito de horários (zero double-booking).",
+      "Sim, com certeza! Basta selecionar o serviço desejado e o horário livre para cada pessoa, preenchendo o nome de quem irá cortar para mantermos o controle da bancada.",
   },
 ];
 
@@ -54,7 +54,7 @@ export function FAQSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="py-24 px-4 sm:px-6 relative bg-[#0b0a08] border-t border-[#261b13]"
+      className="py-16 sm:py-20 px-4 sm:px-6 relative bg-[#0b0a08] border-t border-[#261b13]"
     >
       <div className="max-w-3xl mx-auto">
         {/* Header */}

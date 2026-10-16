@@ -20,6 +20,11 @@
   --text-muted: #b8aba0;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
 body {
   background-color: #09090a;
   background-image: 

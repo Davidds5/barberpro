@@ -4,10 +4,9 @@ import HeroSection from "@/components/landing/HeroSection";
 import HowItWorksSection from "@/components/landing/HowItWorksSection";
 import ServicesPricingSection from "@/components/landing/ServicesPricingSection";
 import FeaturesSection from "@/components/landing/FeaturesSection";
-import BuiltBySection from "@/components/landing/BuiltBySection";
-import TestimonialsSection from "@/components/landing/TestimonialsSection";
 import BookingSection from "@/components/landing/BookingSection";
 import FAQSection from "@/components/landing/FAQSection";
+import FeedbackSection from "@/components/landing/FeedbackSection";
 import CTAFooter from "@/components/landing/CTAFooter";
 
 export const metadata: Metadata = {
@@ -46,36 +45,33 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <div className="min-h-screen bg-[#09090a] text-[#f5ede0] selection:bg-[#d4af37] selection:text-[#0a0a0b] flex flex-col">
-      {/* 1. Navbar Fixa Vintage Gold */}
+      {/* 1. Navbar Limpa e Refinada */}
       <LandingNavbar />
 
       <main className="flex-1 w-full">
-        {/* 2. Hero Section com Showcase Interativo */}
+        {/* 2. Hero Section com Imagem Real e Sem Fake Reviews */}
         <HeroSection />
 
         {/* 3. Como Funciona em 3 Passos */}
         <HowItWorksSection />
 
-        {/* 4. Serviços & Tabela de Preços */}
+        {/* 4. Serviços & Tabela de Preços da Bancada */}
         <ServicesPricingSection />
 
         {/* 5. Diferenciais & Biossegurança */}
         <FeaturesSection />
 
-        {/* 6. Engenharia & Arquitetura (Para Recrutadores) */}
-        <BuiltBySection />
-
-        {/* 7. Depoimentos & Avaliações de Clientes */}
-        <TestimonialsSection />
-
-        {/* 8. Agendamento Interativo na Bancada (Passos 1 a 4) */}
+        {/* 6. Agendamento Interativo na Bancada */}
         <BookingSection />
 
-        {/* 9. FAQ em Accordion */}
+        {/* 7. Dúvidas Frequentes (FAQ) */}
         <FAQSection />
+
+        {/* 8. Avaliação Real & Contato / Suporte */}
+        <FeedbackSection />
       </main>
 
-      {/* 10. CTA Final & Rodapé Completo */}
+      {/* 9. CTA Final Compacto & Rodapé */}
       <CTAFooter />
     </div>
   );

@@ -6,7 +6,7 @@ interface RevealOnScrollProps extends React.HTMLAttributes<HTMLElement> {
   children: React.ReactNode;
   className?: string;
   delay?: number;
-  direction?: "up" | "down" | "left" | "right" | "scale";
+  direction?: "up" | "down" | "left" | "right" | "scale" | "page";
   as?: React.ElementType;
   repeat?: boolean;
 }
@@ -15,9 +15,10 @@ export function RevealOnScroll({
   children,
   className = "",
   delay = 0,
-  direction = "up",
+  direction = "page",
   as: Tag = "div",
-  repeat = true,
+  repeat = false,
+  style,
   ...rest
 }: RevealOnScrollProps) {
   const [isVisible, setIsVisible] = useState(false);
@@ -36,13 +37,16 @@ export function RevealOnScroll({
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
+          if (!repeat) {
+            observer.unobserve(entry.target);
+          }
         } else if (repeat) {
           setIsVisible(false);
         }
       },
       {
-        threshold: 0.12,
-        rootMargin: "0px 0px -40px 0px",
+        threshold: 0.08,
+        rootMargin: "0px 0px -30px 0px",
       }
     );
 
@@ -55,6 +59,8 @@ export function RevealOnScroll({
 
   const getInitialTransform = () => {
     switch (direction) {
+      case "page":
+        return "translate-y-12 scale-[0.98]";
       case "up":
         return "translate-y-8";
       case "down":
@@ -76,7 +82,8 @@ export function RevealOnScroll({
     <Component
       ref={elementRef}
       style={{
-        transitionDelay: isVisible ? `${delay}ms` : "0ms",
+        ...style,
+        transitionDelay: `${delay}ms`,
       }}
       className={[
         "transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform will-change-opacity",
