@@ -485,15 +485,15 @@ export default function BookingWizard({ isEmbedded = false }: BookingWizardProps
                       <span className="font-condensed text-base font-black tracking-wider text-white uppercase block leading-none">
                         Barbearia Guga
                       </span>
-                      <span className="text-[10px] font-serif-vintage italic text-[#a3968a]">
+                      <span className="text-[11px] font-serif-vintage italic text-[#d8c7b8]">
                         VIP Pass · Atendimento Individual
                       </span>
                     </div>
                   </div>
 
                   {/* Badge de Status Pulsante */}
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-oswald text-[11px] font-bold uppercase tracking-wider">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/50 text-[#4ade80] font-oswald text-[11px] font-black uppercase tracking-wider shadow-sm">
+                    <span className="w-2 h-2 rounded-full bg-[#4ade80] animate-pulse" />
                     <span>Confirmado</span>
                   </span>
                 </div>
@@ -502,7 +502,7 @@ export default function BookingWizard({ isEmbedded = false }: BookingWizardProps
                   <h2 className="text-2xl sm:text-3xl font-bold font-serif-vintage text-white tracking-wide">
                     Cadeira Garantida!
                   </h2>
-                  <p className="text-xs text-[#a3968a] mt-1">
+                  <p className="text-xs sm:text-sm text-[#d8c7b8] mt-1 font-medium">
                     Seu horário foi reservado com pontualidade na bancada.
                   </p>
                 </div>
@@ -510,9 +510,9 @@ export default function BookingWizard({ isEmbedded = false }: BookingWizardProps
                 {/* Bento Grid 2x2 com Dados do Agendamento */}
                 <div className="grid grid-cols-2 gap-2.5 mt-5">
                   {/* Card 1: Serviço */}
-                  <div className="p-3.5 rounded-2xl bg-[#0a0807] border border-[#2e2016] flex flex-col justify-between">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#8a7a6c] flex items-center gap-1">
-                      <Scissors size={11} className="text-[#f5c542]" />
+                  <div className="p-3.5 rounded-2xl bg-[#140e0a] border border-[#3d2a1b] shadow-inner flex flex-col justify-between">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#d4c5b5] flex items-center gap-1.5">
+                      <Scissors size={12} className="text-[#f5c542]" />
                       Serviço
                     </span>
                     <strong className="text-white text-xs sm:text-sm font-bold truncate mt-1">
@@ -521,9 +521,9 @@ export default function BookingWizard({ isEmbedded = false }: BookingWizardProps
                   </div>
 
                   {/* Card 2: Valor */}
-                  <div className="p-3.5 rounded-2xl bg-[#0a0807] border border-[#2e2016] flex flex-col justify-between">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#8a7a6c] flex items-center gap-1">
-                      <Sparkles size={11} className="text-[#f5c542]" />
+                  <div className="p-3.5 rounded-2xl bg-[#140e0a] border border-[#3d2a1b] shadow-inner flex flex-col justify-between">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#d4c5b5] flex items-center gap-1.5">
+                      <Sparkles size={12} className="text-[#f5c542]" />
                       Valor
                     </span>
                     <strong className="text-[#f5c542] text-sm sm:text-base font-black mt-1">
@@ -532,9 +532,9 @@ export default function BookingWizard({ isEmbedded = false }: BookingWizardProps
                   </div>
 
                   {/* Card 3: Data */}
-                  <div className="p-3.5 rounded-2xl bg-[#0a0807] border border-[#2e2016] flex flex-col justify-between">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#8a7a6c] flex items-center gap-1">
-                      <CalendarIcon size={11} className="text-[#f5c542]" />
+                  <div className="p-3.5 rounded-2xl bg-[#140e0a] border border-[#3d2a1b] shadow-inner flex flex-col justify-between">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#d4c5b5] flex items-center gap-1.5">
+                      <CalendarIcon size={12} className="text-[#f5c542]" />
                       Data
                     </span>
                     <strong className="text-white text-xs sm:text-sm font-bold mt-1">
@@ -543,14 +543,16 @@ export default function BookingWizard({ isEmbedded = false }: BookingWizardProps
                   </div>
 
                   {/* Card 4: Horário */}
-                  <div className="p-3.5 rounded-2xl bg-[#0a0807] border border-[#2e2016] flex flex-col justify-between">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#8a7a6c] flex items-center gap-1">
-                      <Clock size={11} className="text-[#f5c542]" />
+                  <div className="p-3.5 rounded-2xl bg-[#140e0a] border border-[#3d2a1b] shadow-inner flex flex-col justify-between">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#d4c5b5] flex items-center gap-1.5">
+                      <Clock size={12} className="text-[#f5c542]" />
                       Horário
                     </span>
-                    <strong className="text-white text-sm sm:text-base font-black mt-1 flex items-center gap-1">
+                    <strong className="text-white text-sm sm:text-base font-black mt-1 flex items-center gap-1.5">
                       <span>{bookingSuccess.time}</span>
-                      <span className="text-[10px] text-[#25D366] font-semibold">Sem Fila</span>
+                      <span className="text-[10px] bg-emerald-950/80 border border-emerald-500/40 text-[#4ade80] px-1.5 py-0.5 rounded-md font-bold uppercase tracking-wider">
+                        Sem Fila
+                      </span>
                     </strong>
                   </div>
                 </div>
@@ -558,21 +560,21 @@ export default function BookingWizard({ isEmbedded = false }: BookingWizardProps
 
               {/* Linha Perfurada de Destaque / Cupom */}
               <div className="relative my-1">
-                <div className="border-b-2 border-dashed border-[#4a3625] mx-4" />
+                <div className="border-b-2 border-dashed border-[#5a3f28] mx-4" />
               </div>
 
               {/* Parte Inferior do Ticket: Cliente & Código */}
-              <div className="p-6 sm:p-8 pt-4 space-y-5 bg-[#0e0b09]/80">
+              <div className="p-6 sm:p-8 pt-4 space-y-5 bg-[#120d09]">
                 <div className="flex items-center justify-between gap-3 text-xs">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-9 h-9 rounded-full bg-[#24170e] border border-[#8a652a] text-[#f5c542] font-bold text-xs flex items-center justify-center font-oswald uppercase">
+                    <div className="w-10 h-10 rounded-full bg-[#26170d] border-2 border-[#b8860b] text-[#fce289] font-black text-xs flex items-center justify-center font-oswald uppercase shadow-md">
                       {bookingSuccess.clientName.slice(0, 2)}
                     </div>
                     <div>
-                      <span className="text-[#8a7a6c] text-[10px] block uppercase tracking-wider">
+                      <span className="text-[#c4b3a3] text-[10px] block uppercase font-bold tracking-wider">
                         Cliente Titular
                       </span>
-                      <strong className="text-white text-sm font-bold">
+                      <strong className="text-white text-sm sm:text-base font-bold">
                         {bookingSuccess.clientName}
                       </strong>
                     </div>
@@ -580,7 +582,7 @@ export default function BookingWizard({ isEmbedded = false }: BookingWizardProps
 
                   {/* Código da Reserva */}
                   <div className="text-right">
-                    <span className="text-[#8a7a6c] text-[10px] block uppercase tracking-wider">
+                    <span className="text-[#c4b3a3] text-[10px] block uppercase font-bold tracking-wider">
                       Código da Reserva
                     </span>
                     <button
@@ -592,61 +594,64 @@ export default function BookingWizard({ isEmbedded = false }: BookingWizardProps
                           setTimeout(() => setCopiedCode(false), 2000);
                         }
                       }}
-                      className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#f5c542] bg-[#1a120c] px-2.5 py-1 rounded-lg border border-[#4a3625] hover:border-[#d4af37] transition-all cursor-pointer mt-0.5"
+                      title="Clique para copiar o código"
+                      className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#fce289] bg-[#1f150d] px-3 py-1.5 rounded-lg border border-[#7a582e] hover:border-[#d4af37] hover:bg-[#2c1d12] transition-all cursor-pointer mt-0.5 shadow-sm"
                     >
-                      <span>{bookingSuccess.cancellationCode}</span>
+                      <span className="tracking-tight">{bookingSuccess.cancellationCode}</span>
                       {copiedCode ? (
-                        <Check size={11} className="text-[#25D366]" />
+                        <Check size={13} className="text-[#4ade80] shrink-0" />
                       ) : (
-                        <Copy size={11} className="text-[#8a7a6c]" />
+                        <Copy size={13} className="text-[#c4b3a3] hover:text-white shrink-0" />
                       )}
                     </button>
                   </div>
                 </div>
 
-                {/* Código de Barras Decorativo Vintage */}
-                <div className="py-1 px-4 bg-[#0a0807] rounded-xl border border-[#24170e] flex flex-col items-center justify-center opacity-70">
-                  <div className="flex items-center gap-[3px] h-6 w-full justify-center">
+                {/* Código de Barras Decorativo Vintage com Alto Contraste */}
+                <div className="py-2 px-4 bg-[#140e0a] rounded-xl border border-[#3d2a1b] flex flex-col items-center justify-center shadow-inner">
+                  <div className="flex items-center gap-[3px] h-7 w-full justify-center">
                     {[2, 4, 1, 3, 2, 5, 1, 3, 4, 2, 1, 4, 3, 2, 5, 2, 1, 4, 2, 3, 1, 4, 2, 5].map((w, i) => (
                       <div
                         key={i}
-                        className="bg-[#d4af37] h-full rounded-xs"
+                        className="bg-[#f0c354] h-full rounded-xs"
                         style={{ width: `${w}px` }}
                       />
                     ))}
                   </div>
-                  <span className="font-mono text-[9px] text-[#6d5b4d] tracking-widest uppercase mt-0.5">
+                  <span className="font-mono text-[10px] text-[#baa897] font-semibold tracking-widest uppercase mt-1">
                     BARBERPRO · PASS #{bookingSuccess.cancellationCode}
                   </span>
                 </div>
 
-                {/* Botões de Ação */}
-                <div className="space-y-2.5 pt-1">
+                {/* Botões de Ação com Alto Contraste */}
+                <div className="space-y-3 pt-1">
                   <a
                     href={bookingSuccess.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full py-4 px-5 rounded-xl bg-gradient-to-r from-[#25D366] via-[#22c55e] to-[#16a34a] hover:brightness-110 text-[#0d0d0e] font-oswald uppercase tracking-wider text-sm font-black flex items-center justify-center gap-2.5 shadow-[0_10px_25px_rgba(37,211,102,0.3)] transition-all active:scale-[0.98]"
+                    className="w-full py-4 px-5 rounded-xl bg-gradient-to-r from-[#22c55e] via-[#16a34a] to-[#15803d] hover:brightness-110 text-white font-oswald uppercase tracking-wider text-sm font-black flex items-center justify-center gap-2.5 shadow-[0_8px_20px_rgba(34,197,94,0.35)] transition-all active:scale-[0.98]"
                   >
                     <MessageSquare className="w-5 h-5 fill-current" />
                     <span>Enviar Comprovante via WhatsApp</span>
                   </a>
 
+                  {/* Botão Secundário com Relevo e Destaque Real */}
                   <button
                     type="button"
                     onClick={handleResetBooking}
-                    className="w-full py-3 px-4 rounded-xl bg-[#16120e] hover:bg-[#201711] text-[#d4af37] border border-[#4a3625] hover:border-[#8a652a] font-oswald text-xs uppercase tracking-wider font-bold transition-all active:scale-[0.98] cursor-pointer"
+                    className="w-full py-3.5 px-4 rounded-xl bg-[#241a12] hover:bg-[#322317] text-[#f5ede0] border-2 border-[#8a652a] hover:border-[#d4af37] font-oswald text-xs uppercase tracking-widest font-bold shadow-md shadow-black/50 transition-all active:scale-[0.98] cursor-pointer"
                   >
                     Fazer Outro Agendamento
                   </button>
 
-                  <div className="text-center pt-1">
+                  {/* Link de Cancelamento com Alto Contraste e Sublinhado */}
+                  <div className="text-center pt-2">
                     <Link
                       href={bookingSuccess.cancelLink || `/cancelar/${bookingSuccess.cancellationCode}`}
-                      className="inline-flex items-center gap-1.5 text-[11px] text-[#8a7a6c] hover:text-[#f5c542] transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs text-[#d8c7b8] hover:text-[#fce289] underline underline-offset-4 decoration-[#6d5640] hover:decoration-[#fce289] font-medium transition-colors"
                     >
                       <span>Precisa cancelar ou alterar o horário? Clique aqui</span>
-                      <ExternalLink size={11} />
+                      <ExternalLink size={12} />
                     </Link>
                   </div>
                 </div>
