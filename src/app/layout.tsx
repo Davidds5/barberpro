@@ -13,13 +13,14 @@ const BARBER_ADDRESS = process.env.NEXT_PUBLIC_BARBER_ADDRESS || "Av. Principal,
 export const metadata: Metadata = {
   metadataBase: new URL("https://barberpro-rose.vercel.app"),
   title: {
-    default: "✂️ Barbearia Guga | Cortes & Barba (Agendamento Online)",
-    template: "%s | Barbearia Guga",
+    default: "✂️ Barbearia Guga Agendamento",
+    template: "%s | Barbearia Guga Agendamento",
   },
   description:
-    `Barbearia Guga — ${BARBER_ADDRESS}. Cortes degradê de alta precisão, barba na navalha com toalha quente e atendimento com hora marcada sem filas. WhatsApp: ${BARBER_PHONE}.`,
+    `Barbearia Guga Agendamento — ${BARBER_ADDRESS}. Cortes degradê de alta precisão, barba na navalha com toalha quente e atendimento com hora marcada sem filas. WhatsApp: ${BARBER_PHONE}.`,
   keywords: [
     "Barbearia Guga",
+    "Barbearia Guga Agendamento",
     "barbearia agendamento online",
     "barbearia sao paulo",
     "corte de cabelo masculino",
@@ -33,8 +34,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "pt_BR",
     url: "https://barberpro-rose.vercel.app",
-    siteName: "Barbearia Guga",
-    title: "✂️ Barbearia Guga — Barbearia e Agendamento Online",
+    siteName: "Barbearia Guga Agendamento",
+    title: "✂️ Barbearia Guga Agendamento",
     description:
       `${BARBER_ADDRESS}. Agende seu corte ou barba na navalha em 1 minuto sem filas. WhatsApp: ${BARBER_PHONE}.`,
     images: [
@@ -42,13 +43,13 @@ export const metadata: Metadata = {
         url: "https://barberpro-rose.vercel.app/images/og-barbearia-guga-v6.png",
         width: 1200,
         height: 630,
-        alt: "Barbearia Guga - Agendamento Online",
+        alt: "Barbearia Guga Agendamento",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "✂️ Barbearia Guga — Barbearia e Agendamento Online",
+    title: "✂️ Barbearia Guga Agendamento",
     description:
       `${BARBER_ADDRESS}. Cortes e barba com hora marcada sem filas. WhatsApp: ${BARBER_PHONE}.`,
     images: ["https://barberpro-rose.vercel.app/images/og-barbearia-guga-v6.png"],

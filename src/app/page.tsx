@@ -14,11 +14,12 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export const metadata: Metadata = {
-  title: "✂️ Barbearia Guga | Cortes Masculinos & Barba (Agendamento Online)",
+  title: "✂️ Barbearia Guga Agendamento | Horário Marcado Sem Filas",
   description:
-    "Barbearia clássica e moderna em São Paulo com atendimento estritamente com hora marcada. Degradês de precisão, barba na navalha com toalha quente e confirmação instantânea no WhatsApp sem filas.",
+    "Barbearia Guga Agendamento — Garanta seu horário na bancada em 30 segundos sem filas. Toalha quente, navalhete afiado e acabamento impecável.",
   keywords: [
     "Barbearia Guga",
+    "Barbearia Guga Agendamento",
     "barbearia agendamento online",
     "corte degradê sao paulo",
     "barba terapia toalha quente",
@@ -28,11 +29,11 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "David Silva", url: "https://github.com/Davidds5" }],
   openGraph: {
-    title: "✂️ Barbearia Guga — Tradição, Estilo & Hora Marcada",
+    title: "✂️ Barbearia Guga Agendamento",
     description:
-      "Garanta seu horário na bancada em 30 segundos sem filas. Toalha quente, navalhete afiado e acabamento impecável.",
+      "Garanta seu horário na bancada em 30 segundos sem filas. Escolha o serviço, selecione o dia e receba a confirmação no WhatsApp.",
     url: "https://barberpro-rose.vercel.app",
-    siteName: "Barbearia Guga",
+    siteName: "Barbearia Guga Agendamento",
     locale: "pt_BR",
     type: "website",
     images: [
@@ -40,9 +41,16 @@ export const metadata: Metadata = {
         url: "https://barberpro-rose.vercel.app/images/og-barbearia-guga-v6.png",
         width: 1200,
         height: 630,
-        alt: "Barbearia Guga - Agendamento Online",
+        alt: "Barbearia Guga Agendamento",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "✂️ Barbearia Guga Agendamento",
+    description:
+      "Garanta seu horário na bancada em 30 segundos sem filas. Escolha o serviço, selecione o dia e receba a confirmação no WhatsApp.",
+    images: ["https://barberpro-rose.vercel.app/images/og-barbearia-guga-v6.png"],
   },
 };
 

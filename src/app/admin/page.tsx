@@ -26,6 +26,8 @@ import {
   ShieldAlert,
   KeyRound,
   Download,
+  Copy,
+  Check,
 } from "lucide-react";
 import BarberPole from "@/components/BarberPole";
 import BarberEmblem from "@/components/BarberEmblem";
@@ -201,6 +203,19 @@ export default function AdminDashboardPage() {
 
   // Toast
   const [toastMessage, setToastMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
+
+  // Compartilhamento do Link de Agendamento
+  const [copiedShareLink, setCopiedShareLink] = useState(false);
+
+  const handleCopyShareLink = () => {
+    const url = typeof window !== "undefined"
+      ? `${window.location.origin}/#agendar`
+      : "https://barberpro-rose.vercel.app/#agendar";
+    navigator.clipboard.writeText(url);
+    setCopiedShareLink(true);
+    showToast("Link de agendamento copiado! Pronto para enviar no WhatsApp.");
+    setTimeout(() => setCopiedShareLink(false), 3000);
+  };
 
   // Modal de Confirmação Customizado (Substitui confirm nativo)
   const [confirmDialog, setConfirmDialog] = useState<{
@@ -630,10 +645,24 @@ export default function AdminDashboardPage() {
 
           {/* Ações do Topo */}
           <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={handleCopyShareLink}
+              title="Copiar o link oficial de agendamento para enviar aos clientes"
+              className="flex items-center gap-1.5 text-xs text-[#0d0a08] bg-gradient-to-b from-[#f5d77f] via-[#d4af37] to-[#aa8022] hover:brightness-110 py-2 px-3.5 font-bold transition-all shadow-[2px_2px_0px_#000] border border-[#fff3cc] cursor-pointer"
+            >
+              {copiedShareLink ? (
+                <Check className="w-3.5 h-3.5 text-emerald-950 stroke-[3]" />
+              ) : (
+                <Copy className="w-3.5 h-3.5 text-[#0d0a08]" />
+              )}
+              <span>{copiedShareLink ? "Link Copiado!" : "Copiar Link do Site"}</span>
+            </button>
+
             <Link
               href="/"
               target="_blank"
-              className="flex items-center gap-1.5 text-xs text-[#f3d898] hover:text-white py-2 px-3.5 border border-[#6b4e2a] bg-[#1a130e] hover:bg-[#291b12] font-semibold transition-all shadow-sm"
+              className="hidden sm:flex items-center gap-1.5 text-xs text-[#f3d898] hover:text-white py-2 px-3.5 border border-[#6b4e2a] bg-[#1a130e] hover:bg-[#291b12] font-semibold transition-all shadow-sm"
             >
               <ExternalLink className="w-3.5 h-3.5 text-[#d4af37]" />
               <span>Ver Site Público</span>
@@ -706,6 +735,50 @@ export default function AdminDashboardPage() {
         {/* ================= ABA 1: AGENDA ================= */}
         {currentTab === "agenda" && (
           <div className="space-y-6">
+            {/* CARD RÁPIDO: LINK DE AGENDAMENTO PARA ENVIAR AOS CLIENTES */}
+            <div className="bg-gradient-to-r from-[#1c140d] via-[#140e0a] to-[#120d09] border-2 border-[#684928] p-4 sm:p-5 shadow-[3px_3px_0px_#000] flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <span className="text-[10px] font-condensed font-bold uppercase tracking-widest bg-[#2d1c10] text-[#f5c542] border border-[#7a582e] px-2 py-0.5">
+                    Link Oficial de Agendamento
+                  </span>
+                  <span className="text-xs text-[#d4c7b8]">Copie ou mande direto para os clientes agendarem</span>
+                </div>
+                <div className="flex items-center gap-2 pt-1 font-mono text-xs sm:text-sm text-[#fce289] font-bold">
+                  <span className="bg-[#0b0806] px-3 py-1.5 border border-[#3d2a1b] rounded-md truncate max-w-xs sm:max-w-md select-all">
+                    https://barberpro-rose.vercel.app/#agendar
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2.5 w-full md:w-auto">
+                <button
+                  type="button"
+                  onClick={handleCopyShareLink}
+                  className="flex-1 md:flex-initial flex items-center justify-center gap-1.5 text-xs font-oswald uppercase tracking-wider font-bold py-2.5 px-4 bg-gradient-to-b from-[#f5d77f] via-[#d4af37] to-[#aa8022] text-[#0d0a08] hover:brightness-110 border border-[#fff3cc] shadow-[2px_2px_0px_#000] transition-all cursor-pointer"
+                >
+                  {copiedShareLink ? (
+                    <Check className="w-4 h-4 text-emerald-950 stroke-[3]" />
+                  ) : (
+                    <Copy className="w-4 h-4 text-[#0d0a08]" />
+                  )}
+                  <span>{copiedShareLink ? "Copiado!" : "Copiar Link"}</span>
+                </button>
+
+                <a
+                  href={`https://wa.me/?text=${encodeURIComponent(
+                    "Olá! Segue o link para agendar seu corte na Barbearia Guga sem filas e com hora marcada:\nhttps://barberpro-rose.vercel.app/#agendar"
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 md:flex-initial flex items-center justify-center gap-1.5 text-xs font-oswald uppercase tracking-wider font-bold py-2.5 px-4 bg-[#1f6b3b] hover:bg-[#258548] text-white border border-[#2ecc71] shadow-[2px_2px_0px_#000] transition-all cursor-pointer"
+                >
+                  <MessageSquare className="w-4 h-4" />
+                  <span>Enviar no WhatsApp</span>
+                </a>
+              </div>
+            </div>
+
             {/* Cards de Métricas com Hierarquia Real e Paleta Preto/Dourado */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               
