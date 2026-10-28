@@ -10,6 +10,9 @@ import FeedbackSection from "@/components/landing/FeedbackSection";
 import CTAFooter from "@/components/landing/CTAFooter";
 import { db } from "@/lib/db";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export const metadata: Metadata = {
   title: "✂️ Barbearia Guga | Cortes Masculinos & Barba (Agendamento Online)",
   description:

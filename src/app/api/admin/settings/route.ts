@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { getCurrentBarber } from "@/lib/auth";
 import { BarberSettingsSchema, BarberPhoneSchema } from "@/lib/validations";
@@ -67,6 +68,9 @@ export async function PUT(request: NextRequest) {
       request
     );
 
+    revalidatePath("/");
+    revalidatePath("/admin");
+
     return NextResponse.json({
       success: true,
       message: "Configurações atualizadas com sucesso",
@@ -112,6 +116,9 @@ export async function PATCH(request: NextRequest) {
       `Número do WhatsApp atualizado para: ${phone}`,
       request
     );
+
+    revalidatePath("/");
+    revalidatePath("/admin");
 
     return NextResponse.json({
       success: true,

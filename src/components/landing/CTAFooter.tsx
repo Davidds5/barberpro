@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import BarberEmblem from "@/components/BarberEmblem";
 import { RevealOnScroll } from "./RevealOnScroll";
+import { maskPhone } from "@/lib/utils";
 
 const BARBER_ADDRESS =
   process.env.NEXT_PUBLIC_BARBER_ADDRESS || "Av. Principal, 1000 - Centro, São Paulo";
@@ -22,8 +23,7 @@ interface CTAFooterProps {
 
 export function CTAFooter({ barberPhone }: CTAFooterProps) {
   const rawPhone = (barberPhone ?? process.env.NEXT_PUBLIC_BARBER_PHONE ?? "11999998888").replace(/\D/g, "");
-  const displayPhone = rawPhone.replace(/^(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3")
-    || rawPhone.replace(/^(\d{2})(\d{4})(\d{4})$/, "($1) $2-$3");
+  const displayPhone = maskPhone(rawPhone);
   const currentYear = new Date().getFullYear();
 
   return (
