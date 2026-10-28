@@ -129,6 +129,37 @@ export default function AdminDashboardPage() {
   const [changingPassword, setChangingPassword] = useState(false);
   const [passwordMsg, setPasswordMsg] = useState<{ type: "success" | "error"; text: string } | null>(null);
 
+  // Estados de Alteração de Telefone/WhatsApp
+  const [phoneInput, setPhoneInput] = useState("");
+  const [changingPhone, setChangingPhone] = useState(false);
+  const [phoneMsg, setPhoneMsg] = useState<{ type: "success" | "error"; text: string } | null>(null);
+
+  const handleChangePhone = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setPhoneMsg(null);
+    try {
+      setChangingPhone(true);
+      const res = await fetch("/api/admin/settings", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone: phoneInput }),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        setPhoneMsg({ type: "success", text: "Número do WhatsApp atualizado com sucesso!" });
+        setPhoneInput(maskPhone(data.phone));
+        showToast("WhatsApp atualizado com sucesso!");
+        loadAuditLogs();
+      } else {
+        setPhoneMsg({ type: "error", text: data.error || "Erro ao atualizar número." });
+      }
+    } catch {
+      setPhoneMsg({ type: "error", text: "Falha de conexão ao atualizar número." });
+    } finally {
+      setChangingPhone(false);
+    }
+  };
+
   const handleChangePassword = async (e: React.FormEvent) => {
     e.preventDefault();
     setPasswordMsg(null);
@@ -270,6 +301,7 @@ export default function AdminDashboardPage() {
           bufferMinutes: data.bufferMinutes ?? 0,
           maxActiveBookingsPerPhone: data.maxActiveBookingsPerPhone ?? 2,
         });
+        if (data.phone) setPhoneInput(maskPhone(data.phone));
       }
     } catch (err) {
       console.error(err);
@@ -1685,6 +1717,61 @@ export default function AdminDashboardPage() {
                       )}
                       <span>Derrubar Outras Sessões</span>
                     </button>
+                  </div>
+
+                  {/* Card de Alteração de WhatsApp */}
+                  <div className="bg-[#121622] border border-[#222a3d] rounded-2xl p-5 space-y-4">
+                    <div className="flex items-center gap-2 border-b border-zinc-800/80 pb-3">
+                      <MessageSquare className="w-4 h-4 text-emerald-400" />
+                      <h3 className="text-sm font-bold text-white uppercase tracking-wider">
+                        Alterar WhatsApp do Barbeiro
+                      </h3>
+                    </div>
+
+                    {phoneMsg && (
+                      <div
+                        className={`p-3 rounded-lg text-xs flex items-center gap-2 ${
+                          phoneMsg.type === "success"
+                            ? "bg-emerald-950/40 border border-emerald-800/50 text-emerald-300"
+                            : "bg-rose-950/40 border border-rose-800/50 text-rose-300"
+                        }`}
+                      >
+                        <AlertCircle className="w-4 h-4 shrink-0" />
+                        <span>{phoneMsg.text}</span>
+                      </div>
+                    )}
+
+                    <form onSubmit={handleChangePhone} className="space-y-3">
+                      <div>
+                        <label className="block text-[11px] font-bold text-zinc-400 uppercase tracking-wider mb-1 font-oswald">
+                          Novo Número (com DDD)
+                        </label>
+                        <input
+                          type="tel"
+                          required
+                          value={phoneInput}
+                          onChange={(e) => setPhoneInput(e.target.value)}
+                          placeholder="Ex: (11) 99999-8888"
+                          className="w-full bg-zinc-950/70 border border-zinc-800 rounded-lg px-3 py-2 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-amber-500"
+                        />
+                        <p className="text-[11px] text-zinc-500 mt-1 leading-tight">
+                          Este é o número usado nos links de contato e no botão do WhatsApp do site público.
+                        </p>
+                      </div>
+
+                      <button
+                        type="submit"
+                        disabled={changingPhone}
+                        className="w-full py-2.5 px-3 rounded-lg bg-gradient-to-r from-emerald-700 to-emerald-800 hover:from-emerald-600 hover:to-emerald-700 text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-md disabled:opacity-50"
+                      >
+                        {changingPhone ? (
+                          <RefreshCw className="w-4 h-4 animate-spin" />
+                        ) : (
+                          <Save className="w-4 h-4" />
+                        )}
+                        <span>Salvar WhatsApp</span>
+                      </button>
+                    </form>
                   </div>
 
                   {/* Card de Alteração de Senha Segura */}

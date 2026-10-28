@@ -13,11 +13,17 @@ import {
 import BarberEmblem from "@/components/BarberEmblem";
 import { RevealOnScroll } from "./RevealOnScroll";
 
-const BARBER_PHONE = process.env.NEXT_PUBLIC_BARBER_PHONE || "(11) 99999-8888";
 const BARBER_ADDRESS =
   process.env.NEXT_PUBLIC_BARBER_ADDRESS || "Av. Principal, 1000 - Centro, São Paulo";
 
-export function CTAFooter() {
+interface CTAFooterProps {
+  barberPhone?: string;
+}
+
+export function CTAFooter({ barberPhone }: CTAFooterProps) {
+  const rawPhone = (barberPhone ?? process.env.NEXT_PUBLIC_BARBER_PHONE ?? "11999998888").replace(/\D/g, "");
+  const displayPhone = rawPhone.replace(/^(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3")
+    || rawPhone.replace(/^(\d{2})(\d{4})(\d{4})$/, "($1) $2-$3");
   const currentYear = new Date().getFullYear();
 
   return (
@@ -76,13 +82,13 @@ export function CTAFooter() {
             </a>
 
             <a
-              href={`https://wa.me/55${BARBER_PHONE.replace(/\D/g, "")}?text=Ol%C3%A1%2C%20gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20atendimento.`}
+              href={`https://wa.me/55${rawPhone}?text=Ol%C3%A1%2C%20gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20atendimento.`}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto px-5 py-3 rounded-xl border border-[#4a3625] bg-[#16120e] text-[#f5ede0] hover:border-[#25D366] hover:text-[#25D366] text-xs font-bold flex items-center justify-center gap-2 transition-colors"
             >
               <Phone className="w-3.5 h-3.5" />
-              <span>WhatsApp: {BARBER_PHONE}</span>
+              <span>WhatsApp: {displayPhone}</span>
             </a>
           </div>
         </RevealOnScroll>

@@ -8,6 +8,7 @@ import BookingSection from "@/components/landing/BookingSection";
 import FAQSection from "@/components/landing/FAQSection";
 import FeedbackSection from "@/components/landing/FeedbackSection";
 import CTAFooter from "@/components/landing/CTAFooter";
+import { db } from "@/lib/db";
 
 export const metadata: Metadata = {
   title: "✂️ Barbearia Guga | Cortes Masculinos & Barba (Agendamento Online)",
@@ -44,7 +45,11 @@ export const metadata: Metadata = {
 
 import { ScrollReveal } from "@/components/ScrollReveal";
 
-export default function Home() {
+export default async function Home() {
+  // Busca o número do WhatsApp diretamente do banco (sempre atualizado)
+  const barber = await db.barber.findFirst({ select: { phone: true } });
+  const barberPhone = barber?.phone ?? process.env.NEXT_PUBLIC_BARBER_PHONE ?? "11999998888";
+
   return (
     <div className="min-h-screen bg-[#09090a] text-[#f5ede0] selection:bg-[#d4af37] selection:text-[#0a0a0b] flex flex-col">
       {/* 1. Navbar Limpa e Refinada */}
@@ -81,13 +86,13 @@ export default function Home() {
 
         {/* 8. Avaliação Real & Contato / Suporte */}
         <ScrollReveal delay={0} offset={20}>
-          <FeedbackSection />
+          <FeedbackSection barberPhone={barberPhone} />
         </ScrollReveal>
       </main>
 
       {/* 9. CTA Final Compacto & Rodapé */}
       <ScrollReveal delay={0} offset={16}>
-        <CTAFooter />
+        <CTAFooter barberPhone={barberPhone} />
       </ScrollReveal>
     </div>
   );

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { getCurrentBarber } from "@/lib/auth";
-import { BarberSettingsSchema } from "@/lib/validations";
+import { BarberSettingsSchema, BarberPhoneSchema } from "@/lib/validations";
 import { logAdminAction } from "@/lib/audit";
 
 export async function GET() {
@@ -79,5 +79,47 @@ export async function PUT(request: NextRequest) {
   } catch (error) {
     console.error("Erro ao atualizar configurações:", error);
     return NextResponse.json({ error: "Erro ao salvar configurações" }, { status: 500 });
+  }
+}
+
+export async function PATCH(request: NextRequest) {
+  const current = await getCurrentBarber();
+  if (!current) {
+    return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
+  }
+
+  try {
+    const body = await request.json();
+    const parsed = BarberPhoneSchema.safeParse(body);
+
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: parsed.error.issues[0]?.message || "Número de telefone inválido" },
+        { status: 400 }
+      );
+    }
+
+    const { phone } = parsed.data;
+
+    await db.barber.update({
+      where: { id: current.barberId },
+      data: { phone },
+    });
+
+    await logAdminAction(
+      current.barberId,
+      "UPDATE_PHONE",
+      `Número do WhatsApp atualizado para: ${phone}`,
+      request
+    );
+
+    return NextResponse.json({
+      success: true,
+      message: "Número do WhatsApp atualizado com sucesso",
+      phone,
+    });
+  } catch (error) {
+    console.error("Erro ao atualizar telefone:", error);
+    return NextResponse.json({ error: "Erro ao salvar número" }, { status: 500 });
   }
 }

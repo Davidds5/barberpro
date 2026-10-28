@@ -93,3 +93,12 @@ export const BarberSettingsSchema = z.object({
 export const ClientCancelSchema = z.object({
   reason: z.string().trim().max(200).optional().nullable(),
 });
+
+export const BarberPhoneSchema = z.object({
+  phone: z
+    .string()
+    .refine((val) => isValidBrazilianPhone(val), {
+      message: "Informe um WhatsApp brasileiro válido com DDD (ex: 11 99999-8888)",
+    })
+    .transform((val) => normalizeBrazilianPhone(val)),
+});
