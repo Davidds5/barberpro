@@ -9,7 +9,9 @@ interface FeedbackSectionProps {
 }
 
 export function FeedbackSection({ barberPhone }: FeedbackSectionProps) {
-  const rawPhone = (barberPhone ?? process.env.NEXT_PUBLIC_BARBER_PHONE ?? "11999998888").replace(/\D/g, "");
+  const rawPhone = (barberPhone ?? process.env.NEXT_PUBLIC_BARBER_PHONE ?? "").replace(/\D/g, "");
+  const whatsappPhone = rawPhone.length === 10 || rawPhone.length === 11 ? `55${rawPhone}` : rawPhone;
+  const whatsappUrl = `https://wa.me/${whatsappPhone}`;
   const [rating, setRating] = useState<number>(5);
   const [hoverRating, setHoverRating] = useState<number>(0);
   const [comment, setComment] = useState("");
@@ -24,8 +26,7 @@ export function FeedbackSection({ barberPhone }: FeedbackSectionProps) {
     const text = encodeURIComponent(
       `Olá Barbearia Guga! Gostaria de enviar meu feedback sobre o atendimento:\n\nAvaliação: ${starsText} (${rating}/5 estrelas)\nComentário: "${comment}"`
     );
-    const cleanPhone = rawPhone;
-    window.open(`https://wa.me/55${cleanPhone}?text=${text}`, "_blank");
+    window.open(`${whatsappUrl}?text=${text}`, "_blank", "noopener,noreferrer");
     setSubmitted(true);
   };
 
@@ -133,13 +134,15 @@ export function FeedbackSection({ barberPhone }: FeedbackSectionProps) {
                   </button>
 
                   <a
-                    href="https://wa.me/5511999998888?text=Ol%C3%A1%2C%20encontrei%20um%20problema%20técnico%20no%20sistema%20da%20Barbearia%20Guga."
+                    href={`${whatsappUrl}?text=${encodeURIComponent(
+                      "Olá, encontrei um problema técnico no sistema da Barbearia Guga."
+                    )}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-[11px] text-[#8a7a6c] hover:text-[#d4af37] transition-colors flex items-center gap-1"
                   >
                     <ShieldAlert size={12} />
-                    <span>Relatar problema técnico com o desenvolvedor</span>
+                    <span>Relatar problema técnico</span>
                   </a>
                 </div>
               </form>

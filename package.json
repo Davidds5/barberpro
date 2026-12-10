@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test": "tsc --module commonjs --target es2022 --esModuleInterop --skipLibCheck --outDir .next/unit-tests src/lib/__tests__/schedule-engine.test.ts && node --test .next/unit-tests/__tests__/schedule-engine.test.js",
     "postinstall": "prisma generate",
     "db:seed": "prisma db seed",
     "db:migrate": "prisma migrate deploy",

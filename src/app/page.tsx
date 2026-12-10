@@ -59,7 +59,7 @@ import { ScrollReveal } from "@/components/ScrollReveal";
 export default async function Home() {
   // Busca o número do WhatsApp diretamente do banco (sempre atualizado)
   const barber = await db.barber.findFirst({ select: { phone: true } });
-  const barberPhone = barber?.phone ?? process.env.NEXT_PUBLIC_BARBER_PHONE ?? "11999998888";
+  const barberPhone = barber?.phone ?? process.env.NEXT_PUBLIC_BARBER_PHONE;
 
   return (
     <div className="min-h-screen bg-[#09090a] text-[#f5ede0] selection:bg-[#d4af37] selection:text-[#0a0a0b] flex flex-col">
